@@ -1,0 +1,3259 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5" id="metaTheme">
+<title>MON COFFRE V3 — Mes documents essentiels</title>
+<link id="appManifest" rel="manifest">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233730a3'/%3E%3Cstop offset='.55' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M256 96l120 51v86c0 78-51 138-120 171-69-33-120-93-120-171v-86z' fill='none' stroke='%23fff' stroke-width='28' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M204 252l36 36 68-76' fill='none' stroke='%23fff' stroke-width='28' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   MON COFFRE — Feuille de style (mobile-first)
+   Les couleurs sont pilotées par des variables CSS, ce qui
+   permet de changer de palette depuis les réglages.
+   ========================================================== */
+:root{
+  /* Palette par défaut : Indigo violet (remplacée par JS au besoin) */
+  --primary:#4f46e5;
+  --primary-deep:#3730a3;
+  --accent:#8b5cf6;
+  --primary-soft:#eef2ff;
+  --accent-soft:#ede9fe;
+  --tint:79,70,229;
+  --bg:#f5f6fc;
+  --ink:#211d47;
+  --muted:#6f6c8f;
+  --line:#e8e7f4;
+  --card:#ffffff;
+  --danger:#e11d48;
+  --danger-soft:#ffe4e9;
+  --warn:#b45309;
+  --warn-soft:#fef3c7;
+  --ok:#047857;
+  --ok-soft:#d1fae5;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(33,29,71,.05),0 8px 24px rgba(var(--tint),.08);
+  --nav-h:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Noto Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg);color:var(--ink);
+  min-height:100vh;font-size:15px;line-height:1.5;
+  transition:background .25s;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus{outline:none}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2.5px solid var(--primary);outline-offset:2px;border-radius:10px}
+input,select,textarea{font-family:inherit;font-size:1rem;color:var(--ink)}
+a{color:var(--primary);text-decoration:none}
+img{max-width:100%}
+svg{flex:none}
+
+/* ---------- Bannière mode aperçu ---------- */
+.preview-banner{
+  background:#fff7ed;color:#9a3412;border-bottom:1px solid #fed7aa;
+  padding:8px 16px;font-size:.82rem;text-align:center;
+}
+
+/* ---------- Structure ---------- */
+#topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;gap:10px;
+  padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));
+  background:rgba(255,255,255,.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+#topbar .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+#topbar .brand .logo{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+}
+#topbar .spacer{flex:1}
+main#view{max-width:1080px;margin:0 auto;padding:20px 16px calc(var(--nav-h) + 40px + env(safe-area-inset-bottom))}
+
+/* ---------- Navigation basse (mobile) ---------- */
+#bottomnav{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;height:calc(var(--nav-h) + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);
+  display:flex;justify-content:space-around;align-items:center;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+}
+#bottomnav .navitem{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:.68rem;font-weight:600;color:var(--muted);padding:8px 0;
+}
+#bottomnav .navitem svg{width:22px;height:22px}
+#bottomnav .navitem.active{color:var(--primary)}
+#bottomnav .navadd{flex:0 0 72px;position:relative;display:flex;justify-content:center}
+#bottomnav .navadd .fab{
+  position:absolute;top:-20px;width:48px;height:48px;border-radius:15px;
+  background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;
+  display:grid;place-items:center;box-shadow:0 8px 20px rgba(var(--tint),.4);
+}
+#bottomnav .navadd .fab svg{width:22px;height:22px}
+
+/* ---------- Barre latérale (desktop) ---------- */
+#sidebar{display:none}
+@media (min-width:960px){
+  #topbar{display:none}
+  main#view{margin-left:250px;padding-top:32px}
+  #sidebar{
+    display:flex;flex-direction:column;gap:6px;position:fixed;inset:0 auto 0 0;width:250px;
+    background:linear-gradient(180deg,var(--primary-deep),#1e1b4b);color:#e0e7ff;
+    padding:28px 16px;z-index:60;
+  }
+  #sidebar .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px;margin-bottom:28px;padding:0 8px}
+  #sidebar .brand .logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.18)}
+  #sidebar .sideitem{
+    display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;
+    font-weight:600;color:#c7d2fe;font-size:.95rem;text-align:left;width:100%;
+  }
+  #sidebar .sideitem svg{width:20px;height:20px}
+  #sidebar .sideitem:hover{background:rgba(255,255,255,.08)}
+  #sidebar .sideitem.active{background:rgba(255,255,255,.16);color:#fff}
+  #sidebar .sidebtn{
+    margin-top:18px;padding:13px;border-radius:14px;font-weight:700;color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--primary));
+    display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(0,0,0,.25);
+  }
+  #sidebar .sidefoot{margin-top:auto;font-size:.75rem;color:#a5b4fc;padding:0 8px}
+  #bottomnav{display:none}
+}
+
+/* ---------- Pilule de synchro ---------- */
+.sync-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
+  font-size:.75rem;font-weight:700;background:var(--primary-soft);color:var(--primary-deep);
+}
+.sync-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.sync-pill .dot.warn{background:var(--warn)}
+.sync-pill .dot.err{background:var(--danger)}
+.sync-pill .dot.off{background:var(--muted)}
+
+/* ---------- Composants ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+/* États de sélection / appui homogènes sur toute l'application */
+.foldercard:active,.doccard:active{transform:scale(.98)}
+.rowitem:active{background:var(--primary-soft)}
+.chip{transition:transform .1s,background .15s,border-color .15s,color .15s}
+.chip:active{transform:scale(.94)}
+.doccard,.foldercard,.rowitem,.btn{transition:transform .12s,box-shadow .15s,background .15s}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 18px;border-radius:12px;font-weight:700;font-size:.92rem;
+}
+.btn svg{width:17px;height:17px}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;box-shadow:0 6px 16px rgba(var(--tint),.3)}
+.btn-ghost{background:var(--primary-soft);color:var(--primary-deep)}
+.btn-danger{background:var(--danger-soft);color:var(--danger)}
+.btn-outline{border:1.5px solid var(--line);color:var(--muted);background:#fff}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px;font-size:1.02rem;font-weight:800}
+.section-title .more{font-size:.8rem;font-weight:600;color:var(--primary)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700}
+.badge.red{background:var(--danger-soft);color:var(--danger)}
+.badge.amber{background:var(--warn-soft);color:var(--warn)}
+.badge.green{background:var(--ok-soft);color:var(--ok)}
+.badge.muted{background:#f1f0f8;color:var(--muted)}
+.empty{text-align:center;padding:48px 20px;color:var(--muted)}
+.empty .big{color:var(--primary);opacity:.55;margin-bottom:10px}
+
+/* ---------- Couleurs de pastilles de catégorie ---------- */
+.ci0{background:#eef2ff;color:#4f46e5}
+.ci1{background:#e0f2fe;color:#0369a1}
+.ci2{background:#d1fae5;color:#047857}
+.ci3{background:#fef3c7;color:#b45309}
+.ci4{background:#ffe4e6;color:#be123c}
+.ci5{background:#f3e8ff;color:#7e22ce}
+
+/* ---------- Tableau de bord ---------- */
+.hero{
+  position:relative;overflow:hidden;border-radius:22px;color:#fff;
+  background:linear-gradient(120deg,var(--primary-deep),var(--primary) 55%,var(--accent));
+  padding:24px 22px;box-shadow:0 14px 34px rgba(var(--tint),.35);
+}
+.hero::after{
+  content:'';position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;
+  background:rgba(255,255,255,.12);
+}
+.hero::before{
+  content:'';position:absolute;right:30px;bottom:-90px;width:160px;height:160px;border-radius:50%;
+  background:rgba(255,255,255,.08);
+}
+.hero h1{font-size:1.35rem;font-weight:800;position:relative;z-index:1}
+.hero p{opacity:.85;font-size:.88rem;margin-top:4px;position:relative;z-index:1}
+.hero .hero-actions{margin-top:18px;display:flex;gap:10px;position:relative;z-index:1}
+.hero .hero-actions .btn{background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(4px)}
+.hero .hero-actions .btn.solid{background:#fff;color:var(--primary-deep)}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+@media (min-width:700px){.statgrid{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;position:relative;isolation:isolate;overflow:hidden;min-height:110px}
+/* Filigrane : grande icône décorative, entièrement contenue dans la carte */
+.wm{position:absolute;z-index:-1;pointer-events:none;opacity:.15}
+.wm svg{width:100%;height:100%}
+.stat .wm{right:14px;bottom:14px;width:64px;height:64px}
+.stat .s-value{font-size:1.5rem;font-weight:800;letter-spacing:-.5px}
+.stat .s-label{font-size:.76rem;color:var(--muted);font-weight:600}
+.foldergrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (min-width:700px){.foldergrid{grid-template-columns:repeat(4,1fr)}}
+/* Carte catégorie façon vrai dossier : onglet, feuilles qui dépassent,
+   volet avant en verre dépoli avec libellé et nombre. */
+.foldercard{
+  position:relative;border:none;border-radius:18px;min-height:132px;padding:0;cursor:pointer;
+  background:linear-gradient(155deg,var(--fg1),var(--fg2));
+  overflow:hidden;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;
+  transition:transform .15s,box-shadow .15s;
+}
+.foldercard:hover{transform:translateY(-3px)}
+.foldercard:active{transform:scale(.98)}
+.foldercard .f-tab{position:absolute;top:0;left:14px;width:56px;height:14px;background:var(--fg1);border-radius:9px 9px 0 0;opacity:.85}
+.foldercard .f-peek{position:absolute;top:20px;left:0;right:0;height:54px}
+.foldercard .f-peek i{position:absolute;top:0;left:19%;width:62%;height:100%;background:#fff;border-radius:9px;box-shadow:0 4px 12px rgba(15,10,60,.18)}
+.foldercard .f-peek i:nth-child(1){transform:rotate(-8deg) translateX(-11%);opacity:.5}
+.foldercard .f-peek i:nth-child(2){transform:rotate(5deg) translateX(10%);opacity:.72}
+.foldercard .f-peek i:nth-child(3){transform:rotate(-1deg);opacity:.95}
+.foldercard .f-flap{
+  position:relative;z-index:1;margin:0 9px 9px;border-radius:13px;padding:11px 13px;color:#fff;
+  background:rgba(255,255,255,.26);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+  border:1px solid rgba(255,255,255,.38);display:flex;flex-direction:column;gap:2px;
+}
+.foldercard .f-name{font-weight:800;font-size:.86rem;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;text-shadow:0 1px 2px rgba(15,10,60,.22);white-space:nowrap;overflow:hidden}
+.foldercard .f-name svg{flex:none;width:13px;height:13px;opacity:.9}
+.foldercard .f-name span{overflow:hidden;text-overflow:ellipsis}
+.foldercard .f-count{font-size:.72rem;font-weight:700;opacity:.85}
+.rowlist{display:flex;flex-direction:column}
+.rowitem{
+  display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);
+  width:100%;text-align:left;background:none;
+}
+.rowitem:last-child{border-bottom:none}
+.rowchip{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.rowchip svg{width:17px;height:17px}
+.rowitem .r-main{flex:1;min-width:0}
+.rowitem .r-title{font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rowitem .r-sub{font-size:.76rem;color:var(--muted)}
+.rowitem .r-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+
+/* ---------- Documents ---------- */
+.toolbar{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.searchbox{
+  display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);
+  border-radius:14px;padding:11px 14px;
+}
+.searchbox:focus-within{border-color:var(--primary)}
+.searchbox svg{width:18px;height:18px;color:var(--muted)}
+.searchbox input{border:none;outline:none;flex:1;background:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:.8rem;font-weight:700;
+  background:#fff;border:1.5px solid var(--line);color:var(--muted);white-space:nowrap;
+}
+.chip svg{width:14px;height:14px}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.docgrid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:600px){.docgrid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:960px){.docgrid{grid-template-columns:repeat(3,1fr)}}
+.doccard{overflow:hidden;display:flex;flex-direction:column;text-align:left;transition:transform .15s;padding:0}
+.doccard:hover{transform:translateY(-3px)}
+/* En-tête du fichier : miniature image ou tuile de type sur fond coloré
+   selon le type (PDF rouge, Word bleu, Excel vert, etc.). */
+.doccard .dhead{height:120px;display:grid;place-items:center;position:relative;background:linear-gradient(155deg,var(--fc1),var(--fc2))}
+.doccard .dhead img{width:100%;height:100%;object-fit:cover}
+.doccard .type-tile{width:58px;height:58px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(10,5,50,.22)}
+.doccard .type-tile svg{width:30px;height:30px}
+.doccard .ext-badge{position:absolute;top:9px;right:9px;background:rgba(255,255,255,.92);color:#1e1b4b;font-size:.62rem;font-weight:800;letter-spacing:.6px;padding:3px 9px;border-radius:99px;box-shadow:0 2px 8px rgba(10,5,50,.15)}
+.doccard .body{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.doccard .d-title{font-weight:700;font-size:.92rem;line-height:1.3}
+.doccard .d-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.doccard .d-cat{font-size:.72rem;font-weight:700;color:var(--primary-deep);background:var(--primary-soft);padding:3px 9px;border-radius:99px}
+
+/* ---------- Formulaire ---------- */
+.form{display:flex;flex-direction:column;gap:16px;padding:22px 18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.8rem;font-weight:700;color:var(--muted)}
+.field input,.field select,.field textarea{
+  border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;outline:none;
+  width:100%;min-width:0;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary)}
+.field textarea{resize:vertical;min-height:80px}
+.dropzone{
+  border:2px dashed #c7c6e6;border-radius:14px;padding:26px 16px;text-align:center;color:var(--muted);
+  background:#fbfbff;transition:border-color .15s;cursor:pointer;display:block;
+}
+.dropzone.drag{border-color:var(--primary);background:var(--primary-soft)}
+.dropzone .dz-icon{color:var(--primary);margin-bottom:6px}
+.dropzone .dz-name{margin-top:8px;font-weight:700;color:var(--primary-deep);word-break:break-all}
+.formrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px}
+.formrow > .field{min-width:0}
+.form-actions{display:flex;gap:10px;margin-top:4px}
+.form-actions .btn{flex:1}
+
+/* ---------- Sélecteur d'icônes ---------- */
+.iconpicker{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+@media (max-width:400px){.iconpicker{grid-template-columns:repeat(6,1fr)}}
+.ipick{
+  aspect-ratio:1;border-radius:10px;border:1.5px solid var(--line);background:#fff;
+  display:grid;place-items:center;color:var(--muted);transition:all .12s;
+}
+.ipick svg{width:19px;height:19px}
+.ipick:hover{border-color:var(--primary);color:var(--primary)}
+.ipick.active{background:var(--primary);border-color:var(--primary);color:#fff}
+
+/* Sélecteur de palette : grandes tuiles arrondies façon iOS,
+   anneau blanc + pointillé de la couleur quand actives. */
+.palette-row{display:flex;gap:12px;flex-wrap:wrap;padding:4px 0}
+.pswatch{
+  display:flex;flex-direction:column;align-items:center;gap:7px;width:70px;
+}
+.pswatch .sw{
+  width:54px;height:54px;border-radius:17px;border:none;position:relative;
+  box-shadow:0 6px 16px rgba(31,25,80,.18),inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform .12s,box-shadow .15s;
+}
+.pswatch:active .sw{transform:scale(.93)}
+.pswatch.active .sw{
+  box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--primary),0 6px 16px rgba(31,25,80,.18);
+}
+.pswatch.active .sw::after{
+  content:'';position:absolute;right:6px;bottom:6px;width:9px;height:9px;border-radius:50%;
+  background:#fff;box-shadow:0 0 0 2px rgba(31,25,80,.25);
+}
+.pswatch .sw-label{
+  font-size:.68rem;font-weight:700;color:var(--muted);text-align:center;
+  padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.7);
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.pswatch.active .sw-label{color:var(--primary-deep)}
+
+/* ---------- Détail ---------- */
+.detail-preview{
+  height:340px;border-radius:var(--radius);overflow:hidden;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--primary-soft),var(--accent-soft));border:1px solid var(--line);
+}
+.detail-preview img{width:100%;height:100%;object-fit:contain}
+.detail-preview iframe{width:100%;height:100%;border:none;background:#fff}
+.meta-list{display:flex;flex-direction:column}
+.meta-row{display:flex;justify-content:space-between;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.88rem}
+.meta-row:last-child{border-bottom:none}
+.meta-row .k{color:var(--muted);font-weight:600}
+.meta-row .v{font-weight:700;text-align:right;word-break:break-word}
+
+/* ---------- Réglages ---------- */
+.settings-group{margin-bottom:20px}
+.settings-group .sg-title{font-size:.78rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:20px 0 8px;padding-left:4px}
+.sqlbox{
+  background:#211d47;color:#e0e7ff;border-radius:12px;padding:14px;font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:.7rem;line-height:1.5;overflow:auto;max-height:320px;white-space:pre;
+}
+
+/* ---------- Écrans de bienvenue / connexion ---------- */
+body[data-chrome="bare"] #bottomnav,
+body[data-chrome="bare"] #topbar,
+body[data-chrome="bare"] #sidebar{display:none}
+body[data-chrome="bare"] main#view{max-width:none;margin:0;padding:0}
+.welcome{
+  min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,var(--primary-deep),var(--primary) 55%,var(--accent));
+  color:#fff;padding:32px 24px;text-align:center;position:relative;overflow:hidden;
+}
+.welcome .w-orb{position:absolute;border-radius:50%;background:rgba(255,255,255,.09)}
+.welcome .w-orb.o1{width:260px;height:260px;top:-90px;right:-80px}
+.welcome .w-orb.o2{width:180px;height:180px;bottom:-70px;left:-60px}
+.welcome .w-icon{
+  width:104px;height:104px;border-radius:32px;display:grid;place-items:center;margin-bottom:22px;
+  background:rgba(255,255,255,.14);backdrop-filter:blur(6px);animation:iconPop .5s ease;
+}
+.welcome .w-icon svg{width:52px;height:52px}
+@keyframes iconPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.welcome h1{font-size:1.5rem;font-weight:800;animation:fadeUp .45s ease;position:relative}
+.welcome p{opacity:.85;font-size:.92rem;max-width:340px;margin-top:8px;animation:fadeUp .55s ease;position:relative}
+@keyframes fadeUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.welcome .dots{display:flex;gap:8px;margin:26px 0 22px}
+.welcome .dots span{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.35);transition:all .25s}
+.welcome .dots span.on{width:24px;background:#fff}
+.welcome .w-actions{display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px;position:relative}
+.welcome .w-actions .btn.solid{background:#fff;color:var(--primary-deep);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.welcome .w-actions .btn.ghost{background:rgba(255,255,255,.14);color:#fff}
+.authwrap{
+  min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,var(--primary-deep),var(--primary) 55%,var(--accent));padding:24px 16px;
+}
+.authcard{background:#fff;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.35);width:100%;max-width:400px;padding:26px 22px;animation:sheetUp .3s ease}
+.authtabs{display:flex;background:var(--primary-soft);border-radius:12px;padding:4px;margin-bottom:18px}
+.authtabs button{flex:1;padding:9px;border-radius:9px;font-weight:700;font-size:.88rem;color:var(--muted)}
+.authtabs button.on{background:#fff;color:var(--primary-deep);box-shadow:0 2px 8px rgba(var(--tint),.18)}
+.authcard .field input{background:var(--bg)}
+.authlink{font-size:.82rem;font-weight:700;color:var(--primary);text-align:center;margin-top:12px;width:100%}
+.authsep{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.75rem;margin:16px 0 10px}
+.authsep::before,.authsep::after{content:'';flex:1;height:1px;background:var(--line)}
+.w-note{font-size:.78rem;color:var(--muted);text-align:center;margin-top:12px}
+
+/* ---------- Modale ---------- */
+#modalRoot:not(:empty){
+  position:fixed;inset:0;z-index:100;background:rgba(30,25,80,.45);backdrop-filter:blur(3px);
+  display:flex;align-items:flex-end;justify-content:center;
+}
+@media (min-width:600px){#modalRoot:not(:empty){align-items:center}}
+.modal{
+  background:#fff;border-radius:22px 22px 0 0;width:100%;max-width:460px;padding:24px 20px;
+  animation:sheetUp .22s ease;max-height:90vh;overflow:auto;
+}
+@media (min-width:600px){.modal{border-radius:20px;margin:20px}}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.modal h3{font-size:1.05rem;margin-bottom:8px}
+.modal p{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.modal .m-actions{display:flex;gap:10px}
+.modal .m-actions .btn{flex:1}
+
+/* ---------- Toast ---------- */
+#toastRoot{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + 20px);z-index:120;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+@media (min-width:960px){#toastRoot{bottom:28px}}
+.toast{
+  background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-size:.85rem;font-weight:600;
+  box-shadow:0 10px 30px rgba(33,29,71,.35);animation:toastIn .2s ease;max-width:90%;
+}
+@keyframes toastIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+
+.pagehead{margin-bottom:18px}
+.pagehead h2{font-size:1.25rem;font-weight:800}
+.pagehead p{color:var(--muted);font-size:.85rem;margin-top:2px}
+@media (min-width:960px){.pagehead h2{font-size:1.5rem}}
+
+/* ==========================================================
+   MON COFFRE V3 — finition premium
+   ========================================================== */
+:root{
+  --radius:20px;
+  --shadow:0 2px 5px rgba(28,25,70,.035),0 14px 34px rgba(50,45,110,.075);
+}
+body{letter-spacing:-.01em;background:
+  radial-gradient(ellipse at 8% 0%,rgba(var(--tint),.055),transparent 34%),
+  var(--bg);}
+#topbar{box-shadow:0 4px 24px rgba(30,27,75,.035)}
+#topbar .brand{letter-spacing:.7px}
+main#view{padding-top:24px}
+.card{border-color:rgba(120,116,170,.16);box-shadow:var(--shadow)}
+.btn{min-height:43px;border-radius:13px;letter-spacing:0}
+.btn-primary{box-shadow:0 8px 20px rgba(var(--tint),.22)}
+.btn-primary:hover{filter:brightness(1.035);transform:translateY(-1px)}
+.btn-outline:hover,.btn-ghost:hover{border-color:rgba(var(--tint),.28);filter:brightness(.985)}
+.hero{border-radius:26px;padding:28px 26px;box-shadow:0 18px 42px rgba(var(--tint),.24)}
+.hero h1{font-size:clamp(1.35rem,3vw,1.8rem);letter-spacing:-.04em}
+.hero p{max-width:540px}
+.stat{border-radius:18px;min-height:116px;padding:18px}
+.stat .s-value{font-size:1.7rem;letter-spacing:-.06em}
+.foldercard{border-radius:18px;min-height:148px;box-shadow:0 14px 30px rgba(15,10,60,.16)}
+.foldercard .f-flap{padding:13px 14px}
+.foldercard .f-name{font-size:.92rem}
+.section-title{margin-top:32px;letter-spacing:-.02em}
+.doccard{border-radius:19px;overflow:hidden}
+.doccard .dhead{height:146px}
+.doccard .type-tile{width:64px;height:64px}
+.doccard .type-tile svg{width:34px;height:34px}
+.doccard .body{padding:15px 16px;gap:9px}
+.doccard .d-title{font-size:.95rem;letter-spacing:-.02em}
+.doccard:hover{box-shadow:0 14px 30px rgba(35,30,90,.11)}
+.searchbox{border-radius:15px;box-shadow:0 4px 16px rgba(35,30,90,.035)}
+.chip{padding:8px 15px}
+.form{border-radius:22px;padding:24px}
+.field input,.field select,.field textarea{border-radius:13px;min-height:46px}
+.field textarea{min-height:100px}
+.dropzone{border-radius:17px;background:linear-gradient(135deg,#fbfbff,#f6f4ff);padding:30px 18px}
+.detail-preview{border-radius:20px;box-shadow:var(--shadow)}
+.meta-row{padding:14px 18px}
+.authwrap{background:
+  radial-gradient(circle at 15% 12%,rgba(255,255,255,.17),transparent 26%),
+  linear-gradient(145deg,var(--primary-deep),var(--primary) 58%,var(--accent));}
+.authcard{border:1px solid rgba(255,255,255,.55);box-shadow:0 28px 80px rgba(19,16,61,.28)}
+#sidebar{background:linear-gradient(165deg,#25205f 0%,#312b7c 58%,#211d56 100%)}
+#sidebar .sideitem{border:1px solid transparent}
+#sidebar .sideitem.active{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.12)}
+#sidebar .sidebtn{border:1px solid rgba(255,255,255,.2)}
+#bottomnav{box-shadow:0 -8px 28px rgba(32,27,80,.055)}
+#bottomnav .navitem{min-height:58px}
+.sync-pill{padding:7px 13px;border:1px solid rgba(var(--tint),.1)}
+.badge{letter-spacing:0}
+.empty{border-radius:20px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline-offset:3px}
+@media (min-width:960px){
+  main#view{padding:34px 34px 50px;max-width:1240px}
+  #sidebar{width:264px;padding:30px 18px}
+  main#view{margin-left:264px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* ==========================================================
+   MON COFFRE V3.2 — Design verre dépoli, inspiration iOS
+   Fond aurore fixe, surfaces translucides floutées, bordures
+   lumineuses, ombres douces et grands arrondis.
+   ========================================================== */
+:root{
+  --glass:rgba(255,255,255,.58);
+  --glass-strong:rgba(255,255,255,.74);
+  --glass-border:rgba(255,255,255,.65);
+}
+html{background:#eef0fa}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Noto Sans','Segoe UI',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 620px at 88% -12%,rgba(139,92,246,.22),transparent 60%),
+    radial-gradient(820px 540px at -12% 18%,rgba(59,130,246,.17),transparent 55%),
+    radial-gradient(760px 520px at 50% 112%,rgba(236,72,153,.11),transparent 60%),
+    linear-gradient(180deg,#f3f2fb 0%,#edeffa 100%);
+  background-attachment:fixed;
+}
+
+/* --- Surfaces en verre : cartes, formulaires, modales --- */
+.card,.form,.authcard{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--glass-border);
+  box-shadow:0 8px 32px rgba(31,25,80,.10),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.modal{
+  background:var(--glass-strong);
+  -webkit-backdrop-filter:blur(32px) saturate(180%);
+  backdrop-filter:blur(32px) saturate(180%);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 24px 70px rgba(19,16,61,.30),inset 0 1px 0 rgba(255,255,255,.55);
+}
+#modalRoot:not(:empty){background:rgba(30,25,80,.32);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+/* --- Barres de navigation en verre --- */
+#topbar{
+  background:rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);
+  backdrop-filter:blur(28px) saturate(180%);
+  border-bottom:1px solid rgba(255,255,255,.5);
+  box-shadow:none;
+}
+#bottomnav{
+  background:rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);
+  backdrop-filter:blur(28px) saturate(180%);
+  border-top:1px solid rgba(255,255,255,.5);
+  box-shadow:0 -8px 40px rgba(31,25,80,.07);
+}
+#bottomnav .navadd .fab{border:1px solid rgba(255,255,255,.35)}
+#sidebar{
+  background:rgba(28,24,70,.55);
+  -webkit-backdrop-filter:blur(28px) saturate(160%);
+  backdrop-filter:blur(28px) saturate(160%);
+}
+
+/* --- Boutons --- */
+.btn{border-radius:15px;font-weight:600}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--accent));border:1px solid rgba(255,255,255,.28)}
+.btn-outline{
+  background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.72);color:var(--ink);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.btn-ghost{background:rgba(var(--tint),.10);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn-danger{background:rgba(225,29,72,.12)}
+
+/* --- Champs, recherche, pastilles --- */
+.field input,.field select,.field textarea{
+  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.72);border-radius:14px;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.field input:focus,.field select:focus,.field textarea:focus{background:rgba(255,255,255,.78)}
+.searchbox{
+  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.72);border-radius:16px;box-shadow:none;
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+}
+.chip{
+  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.chip.active{background:var(--primary);border-color:rgba(255,255,255,.25)}
+.dropzone{background:rgba(255,255,255,.42);border-color:rgba(var(--tint),.32)}
+.ipick{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.72)}
+
+/* --- Héros et bandeaux --- */
+.hero{
+  background:linear-gradient(140deg,rgba(var(--tint),.72),rgba(139,92,246,.52));
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  backdrop-filter:blur(24px) saturate(160%);
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:28px;
+  box-shadow:0 16px 40px rgba(var(--tint),.26),inset 0 1px 0 rgba(255,255,255,.32);
+}
+.hero .hero-actions .btn{background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.welcome .w-actions .btn.ghost,.welcome .w-icon{
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+
+/* --- Écran de connexion --- */
+.authcard{
+  background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(32px) saturate(180%);
+  backdrop-filter:blur(32px) saturate(180%);
+}
+.authtabs{background:rgba(var(--tint),.10)}
+.authtabs button.on{background:rgba(255,255,255,.9)}
+.authcard .field input{background:rgba(255,255,255,.6)}
+
+/* --- Divers --- */
+.toast{
+  background:rgba(30,27,75,.72);color:#fff;
+  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
+  border:1px solid rgba(255,255,255,.16);
+}
+.sqlbox{background:rgba(30,27,75,.88)}
+.sync-pill{
+  background:rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.7);
+}
+.badge.muted{background:rgba(120,116,170,.14)}
+.badge.red{background:rgba(225,29,72,.12)}
+.badge.amber{background:rgba(180,83,9,.12)}
+.badge.green{background:rgba(4,120,87,.12)}
+
+/* ==========================================================
+   MON COFFRE V3.2.1 — Verre étendu à tous les écrans
+   ========================================================== */
+
+/* --- Détail d'un document --- */
+.detail-preview{
+  background:rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid rgba(255,255,255,.65);
+}
+.detail-preview iframe{background:transparent}
+.meta-row{border-bottom:1px solid rgba(120,116,170,.15)}
+
+/* --- Listes et lignes --- */
+.rowitem{border-bottom:1px solid rgba(120,116,170,.14)}
+.rowitem:active{background:rgba(var(--tint),.07)}
+.doccard .d-cat{background:rgba(var(--tint),.12)}
+
+/* --- Bandeau mode aperçu --- */
+.preview-banner{
+  background:rgba(255,247,237,.75);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(254,215,170,.6);
+}
+
+/* --- Écran de bienvenue : panneau de verre pour les slides --- */
+.welcome .w-orb{filter:blur(34px)}
+.welcome .w-orb.o1{background:rgba(255,255,255,.16)}
+.welcome .w-orb.o2{background:rgba(255,255,255,.13)}
+#slideHost{
+  position:relative;display:flex;flex-direction:column;align-items:center;
+  background:rgba(255,255,255,.13);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  backdrop-filter:blur(20px) saturate(150%);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:30px;padding:34px 26px;max-width:360px;
+  box-shadow:0 18px 46px rgba(19,16,61,.28),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.welcome .dots{
+  padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.10);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.18);
+}
+
+/* --- Écran de connexion --- */
+.authtabs{background:rgba(var(--tint),.10);border:1px solid rgba(255,255,255,.5)}
+
+</style>
+</head>
+<body>
+
+<div id="previewBanner" hidden>
+  Mode aperçu : stockage temporaire de la session. Téléchargez ce fichier et ouvrez-le dans votre navigateur pour activer la persistance IndexedDB.
+</div>
+
+<!-- Barre latérale (desktop) -->
+<aside id="sidebar">
+  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.5 12l1.8 1.8L14.8 10"/></svg></span> MON COFFRE</div>
+  <button class="sideitem" data-nav="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Accueil</button>
+  <button class="sideitem" data-nav="#/documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Documents</button>
+  <button class="sideitem" data-nav="#/trash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 4h4M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>Corbeille</button>
+  <button class="sideitem" data-nav="#/settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg>Réglages</button>
+  <button class="sidebtn" data-nav="#/add"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Ajouter un document</button>
+  <div class="sidefoot">V3.0 · Coffre privé synchronisé<br>Mode invité disponible</div>
+</aside>
+
+<!-- Barre supérieure (mobile) -->
+<header id="topbar">
+  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.5 12l1.8 1.8L14.8 10"/></svg></span> MON COFFRE</div>
+  <div class="spacer"></div>
+  <button class="sync-pill" id="syncPill" data-nav="#/settings"><span class="dot" id="syncDot"></span><span id="syncLabel">Local</span></button>
+</header>
+
+<main id="view"></main>
+
+<!-- Navigation basse (mobile) -->
+<nav id="bottomnav">
+  <button class="navitem" data-nav="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Accueil</button>
+  <button class="navitem" data-nav="#/documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Documents</button>
+  <div class="navadd"><button class="fab" data-nav="#/add" aria-label="Ajouter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  <button class="navitem" data-nav="#/trash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 4h4M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>Corbeille</button>
+  <button class="navitem" data-nav="#/settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg>Réglages</button>
+</nav>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<script>
+'use strict';
+/* ============================================================
+   MON COFFRE — V3.0 (Supabase)
+   Architecture modulaire en sections :
+     1.  CONFIG       — constantes, palettes, catégories
+     2.  ICONS        — bibliothèque d'icônes SVG
+     3.  UTILS        — helpers dates, tailles, DOM
+     4.  DB           — stockage local (IndexedDB + repli mémoire)
+     5.  CLOUD        — client Supabase REST natif (Auth, PostgREST, Storage)
+     6.  SYNC         — moteur de synchronisation (file d'attente, conflits, reprises)
+     7.  REPOSITORIES — accès aux données (documents, catégories, palette)
+     8.  UI           — composants (modale, toast, vignettes)
+     9.  VIEWS        — vues
+     10. ROUTER       — navigation + démarrage
+
+   SÉCURITÉ :
+   - Seule la clé publishable (anon) est utilisée côté client ; elle est
+     saisie par l'utilisateur et stockée uniquement dans IndexedDB local.
+   - La clé service_role ne doit JAMAIS figurer dans ce fichier ni être
+     saisie dans l'application.
+   - Les fichiers ne sont jamais publics : bucket privé + RLS stricte.
+   - Un document n'est marqué "synchronisé" qu'après confirmation du
+     stockage distant (ligne PostgreSQL + objet Storage).
+   ============================================================ */
+
+/* ============ 1. CONFIG ============ */
+const APP = { name:'MON COFFRE', version:'3.2.1' };
+
+/* ===== CONFIGURATION SUPABASE =====
+   Projet MON COFFRE. La clé publishable peut être exposée dans le navigateur.
+   IMPORTANT : n'utilisez JAMAIS une clé secret/service_role dans ce fichier. */
+const SUPABASE_URL = 'https://vwdnyrhijnoujbcwntcc.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_jOE6eetZdvE4IACTtbZhIQ_Sguuf4EJ';
+
+const PALETTES = ['indigo','ocean','emeraude','framboise','ardoise','ambre'];
+
+const PALETTE_VARS = {
+  indigo: {
+    '--primary':'#4f46e5','--primary-deep':'#3730a3','--accent':'#8b5cf6',
+    '--primary-soft':'#eef2ff','--accent-soft':'#ede9fe','--tint':'79,70,229',
+    '--bg':'#f5f6fc','--ink':'#211d47','--muted':'#6f6c8f','--line':'#e8e7f4',
+  },
+  ocean: {
+    '--primary':'#0369a1','--primary-deep':'#075985','--accent':'#06b6d4',
+    '--primary-soft':'#e0f2fe','--accent-soft':'#cffafe','--tint':'2,132,199',
+    '--bg':'#f2f9fd','--ink':'#12324a','--muted':'#5f7d94','--line':'#d8e9f5',
+  },
+  emeraude: {
+    '--primary':'#047857','--primary-deep':'#065f46','--accent':'#10b981',
+    '--primary-soft':'#d1fae5','--accent-soft':'#ccfbf1','--tint':'5,150,105',
+    '--bg':'#f2faf6','--ink':'#12332a','--muted':'#5f7d72','--line':'#d7e9e0',
+  },
+  framboise: {
+    '--primary':'#be123c','--primary-deep':'#9f1239','--accent':'#f472b6',
+    '--primary-soft':'#ffe4e6','--accent-soft':'#fce7f3','--tint':'190,18,60',
+    '--bg':'#fdf3f6','--ink':'#3f1d2b','--muted':'#97707e','--line':'#f3dbe2',
+  },
+  ardoise: {
+    '--primary':'#475569','--primary-deep':'#334155','--accent':'#64748b',
+    '--primary-soft':'#f1f5f9','--accent-soft':'#e2e8f0','--tint':'71,85,105',
+    '--bg':'#f4f6f9','--ink':'#1e293b','--muted':'#64748b','--line':'#e2e8f0',
+  },
+  ambre: {
+    '--primary':'#b45309','--primary-deep':'#92400e','--accent':'#f59e0b',
+    '--primary-soft':'#fef3c7','--accent-soft':'#ffedd5','--tint':'180,83,9',
+    '--bg':'#fdf9f1','--ink':'#3f2d12','--muted':'#8a7757','--line':'#f0e6d2',
+  },
+};
+const PALETTE_LABELS = {
+  indigo:'Indigo violet', ocean:'Océan', emeraude:'Émeraude',
+  framboise:'Framboise', ardoise:'Ardoise', ambre:'Ambre',
+};
+
+const DEFAULT_CATEGORIES = [
+  { id:'identite',   label:'Identité',   icon:'id-card' },
+  { id:'famille',    label:'Famille',    icon:'users' },
+  { id:'etudes',     label:'Études',     icon:'graduation' },
+  { id:'travail',    label:'Travail',    icon:'briefcase' },
+  { id:'finances',   label:'Finances',   icon:'wallet' },
+  { id:'sante',      label:'Santé',      icon:'health' },
+  { id:'propriete',  label:'Propriété',  icon:'building' },
+  { id:'vehicules',  label:'Véhicules',  icon:'car' },
+  { id:'assurances', label:'Assurances', icon:'umbrella' },
+  { id:'voyages',    label:'Voyages',    icon:'plane' },
+  { id:'contrats',   label:'Contrats',   icon:'file-text' },
+  { id:'autres',     label:'Autres',     icon:'box' },
+];
+const FALLBACK_CATEGORY = 'autres';
+
+const PICKER_ICONS = [
+  'id-card','users','graduation','briefcase','wallet','health','building','car',
+  'umbrella','plane','file-text','file','image','shield','box','clock',
+];
+
+/* Manifeste PWA : fichier séparé (manifest.webmanifest) fourni dans le pack
+   de déploiement. Le lien relatif ne s'active qu'une fois hébergé. */
+document.getElementById('appManifest').href = './manifest.webmanifest';
+
+/* Enregistrement du service worker : effectif uniquement une fois le fichier
+   hébergé (HTTPS ou localhost) avec un sw.js présent à côté. Sinon, ignoré. */
+if ('serviceWorker' in navigator &&
+    (location.protocol === 'https:' || ['localhost','127.0.0.1'].includes(location.hostname))) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+/* ============ 2. ICONS — bibliothèque SVG ============ */
+const ICONS = {
+  'shield':     '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.5 12l1.8 1.8L14.8 10"/>',
+  'home':       '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+  'folder':     '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  'trash':      '<path d="M4 7h16M10 4h4M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/>',
+  'settings':   '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/>',
+  'plus':       '<path d="M12 5v14M5 12h14"/>',
+  'search':     '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  'download':   '<path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/>',
+  'upload':     '<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/>',
+  'pencil':     '<path d="M17 3a2.8 2.8 0 0 1 4 4L7 21l-4 1 1-4z"/>',
+  'arrow-left': '<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
+  'file':       '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+  'file-plus':  '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 12v6M9 15h6"/>',
+  'file-text':  '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/>',
+  'image':      '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4-4-9 9"/>',
+  'id-card':    '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16.2c.6-1.7 1.7-2.5 3-2.5s2.4.8 3 2.5"/><path d="M14 9.5h5M14 13h5M14 16.5h3"/>',
+  'users':      '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3 3.4-4.7 6.5-4.7s5.7 1.7 6.5 4.7"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.5 15.4c2.6.3 4.4 1.8 5 4.6"/>',
+  'graduation': '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v5"/>',
+  'briefcase':  '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/>',
+  'wallet':     '<path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v2"/><path d="M3 7v10a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><path d="M16.5 13.5h.01"/><path d="M13.5 13.5h.01"/>',
+  'health':     '<path d="M12 20.5C7 16.5 3 13 3 9a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 4-4 7.5-9 11.5z"/><path d="M7.5 12h2l1.5-2 2 4 1.5-2h2"/>',
+  'building':   '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',
+  'car':        '<path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><rect x="3" y="11" width="18" height="6" rx="2"/><path d="M7.5 19.5h.01M16.5 19.5h.01"/><path d="M6 17h.01M18 17h.01"/>',
+  'umbrella':   '<path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6a2 2 0 0 0 4 0"/>',
+  'plane':      '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',
+  'box':        '<path d="M21 8.5v7a2 2 0 0 1-1 1.7l-6 3.5a2 2 0 0 1-2 0l-6-3.5a2 2 0 0 1-1-1.7v-7a2 2 0 0 1 1-1.7l6-3.5a2 2 0 0 1 2 0l6 3.5a2 2 0 0 1 1 1.7z"/><path d="M3.5 7.5 12 12l8.5-4.5"/><path d="M12 12v9.5"/>',
+  'clock':      '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  'alert':      '<path d="M12 3 2.5 20h19z"/><path d="M12 9.5V14"/><path d="M12 17h.01"/>',
+  'database':   '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  'compass':    '<circle cx="12" cy="12" r="9"/><path d="m15 9-2 5-4 1 2-5z"/>',
+  'help':       '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 1.8"/><path d="M12 17h.01"/>',
+  'cloud':      '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+  'cloud-off':  '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="m3 3 18 18"/>',
+  'refresh':    '<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>',
+  'log-out':    '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+  'key':        '<circle cx="8" cy="15" r="4"/><path d="m10.9 12.1 8.6-8.6"/><path d="m17 5 2 2"/><path d="m14 8 2 2"/>',
+  'info':       '<circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M11 12h1v5h1"/>',
+  'user':       '<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/>',
+  'table':      '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9.5 10v10M15.5 10v10"/>',
+  'presentation':'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v2.5"/><path d="M8 21.5l4-3 4 3"/><path d="M7 9.5h6M7 12.5h4"/>',
+};
+
+/** Génère une icône SVG. size = hauteur/largeur en px (optionnel). */
+function ic(name, size){
+  const body = ICONS[name] || ICONS.file;
+  const style = size ? ' style="width:' + size + 'px;height:' + size + 'px"' : '';
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' + style + '>' + body + '</svg>';
+}
+
+/* ============ 3. UTILS ============ */
+const $  = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+function esc(str){
+  return String(str ?? '').replace(/[&<>"']/g, c => (
+    {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]
+  ));
+}
+
+function uid(){
+  return (crypto && crypto.randomUUID) ? crypto.randomUUID()
+    : 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+}
+
+const DAY_MS = 86400000;
+function daysUntil(iso){
+  if (!iso) return null;
+  const d = new Date(iso + 'T00:00:00');
+  const t = new Date(); t.setHours(0,0,0,0);
+  return Math.round((d - t) / DAY_MS);
+}
+function formatDate(iso){
+  if (!iso) return '—';
+  return new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', { day:'numeric', month:'short', year:'numeric' });
+}
+function formatDateTime(isoTs){
+  if (!isoTs) return '—';
+  return new Date(isoTs).toLocaleDateString('fr-FR', { day:'numeric', month:'short', year:'numeric' });
+}
+function formatBytes(n){
+  if (!n) return '0 o';
+  const units = ['o','Ko','Mo','Go'];
+  let i = 0, v = n;
+  while (v >= 1024 && i < units.length - 1){ v /= 1024; i++; }
+  return v.toFixed(v >= 10 || i === 0 ? 0 : 1) + ' ' + units[i];
+}
+
+function expiryBadge(iso){
+  const d = daysUntil(iso);
+  if (d === null) return null;
+  if (d < 0)   return { cls:'red',   txt:'Expiré depuis ' + Math.abs(d) + ' j' };
+  if (d === 0) return { cls:'red',   txt:'Expire aujourd\u2019hui' };
+  if (d <= 30) return { cls:'amber', txt:'Dans ' + d + ' j' };
+  return { cls:'muted', txt:'Dans ' + d + ' j' };
+}
+
+/** Badge d'état de synchronisation d'un document. */
+function syncBadge(doc){
+  switch (doc.syncState){
+    case 'synced':    return '<span class="badge green">À jour</span>';
+    case 'pending':   return '<span class="badge amber">En attente</span>';
+    case 'conflict':  return '<span class="badge red">Conflit</span>';
+    default:          return '<span class="badge muted">Local</span>';
+  }
+}
+
+/* Couples [fond, couleur] des pastilles ; la couleur sert aussi au filigrane. */
+const CHIP_COLORS = [
+  ['#eef2ff','#4f46e5'],['#e0f2fe','#0369a1'],['#d1fae5','#047857'],
+  ['#fef3c7','#b45309'],['#ffe4e6','#be123c'],['#f3e8ff','#7e22ce'],
+];
+function catChipIndex(cats, id){
+  const i = cats.findIndex(c => c.id === id);
+  return (i < 0 ? cats.length - 1 : i) % CHIP_COLORS.length;
+}
+function catChipClass(cats, id){ return 'ci' + catChipIndex(cats, id); }
+function catColor(cats, id){ return CHIP_COLORS[catChipIndex(cats, id)][1]; }
+
+/* Dégradés [haut, bas] des dossiers de l'accueil, cyclés par catégorie. */
+const FOLDER_STYLES = [
+  ['#93c5fd','#2563eb'], /* bleu */
+  ['#c4b5fd','#7c3aed'], /* violet */
+  ['#6ee7b7','#059669'], /* vert */
+  ['#fdba74','#ea580c'], /* orange */
+  ['#f9a8d4','#db2777'], /* rose */
+  ['#fca5a5','#dc2626'], /* rouge */
+  ['#a5b4fc','#4f46e5'], /* indigo */
+  ['#5eead4','#0d9488'], /* turquoise */
+  ['#fde68a','#d97706'], /* ambre */
+  ['#94a3b8','#475569'], /* ardoise */
+];
+function folderStyle(cats, id){ return FOLDER_STYLES[catChipIndex(cats, id) % FOLDER_STYLES.length]; }
+
+/* Style du fichier selon son type : dégradé, icône et étiquette. */
+const FILE_TYPES = [
+  { exts:['pdf'],                          c1:'#f87171', c2:'#dc2626', icon:'file-text',      label:'PDF' },
+  { exts:['doc','docx','odt','rtf'],       c1:'#60a5fa', c2:'#2563eb', icon:'file-text',      label:'WORD' },
+  { exts:['xls','xlsx','ods','csv'],       c1:'#4ade80', c2:'#16a34a', icon:'table',          label:'EXCEL' },
+  { exts:['ppt','pptx','odp'],             c1:'#fbbf24', c2:'#ea580c', icon:'presentation',   label:'PPT' },
+  { exts:['txt','md'],                     c1:'#94a3b8', c2:'#64748b', icon:'file-text',      label:'TXT' },
+  { exts:['jpg','jpeg','png','gif','webp','heic','bmp','svg'], c1:'#a78bfa', c2:'#7c3aed', icon:'image', label:'IMAGE' },
+];
+function fileTypeStyle(doc){
+  const name = String(doc.fileName || doc.title || '').toLowerCase();
+  const mime = String(doc.mime || '').toLowerCase();
+  const ext  = name.includes('.') ? name.split('.').pop() : '';
+  for (const t of FILE_TYPES){
+    if (ext && t.exts.includes(ext)) return { c1:t.c1, c2:t.c2, icon:t.icon, label:t.label };
+  }
+  if (mime.startsWith('image/'))     return { c1:'#a78bfa', c2:'#7c3aed', icon:'image',     label:'IMAGE' };
+  if (mime === 'application/pdf')    return { c1:'#f87171', c2:'#dc2626', icon:'file-text', label:'PDF' };
+  return { c1:'#818cf8', c2:'#4f46e5', icon:'file', label:(ext || 'DOC').toUpperCase() };
+}
+
+/* --- Profil utilisateur : prénom, nom, nom d'utilisateur ---
+   Source de vérité locale (kv 'profile'), enrichie des métadonnées
+   du compte Supabase quand une session existe. */
+async function getProfile(){
+  const local = (await DB.kvGet('profile', null)) || {};
+  const meta  = Cloud.userMeta();
+  return {
+    firstName: String(meta.first_name || local.firstName || '').trim(),
+    lastName:  String(meta.last_name  || local.lastName  || '').trim(),
+    username:  String(meta.username   || local.username  || '').trim(),
+  };
+}
+async function saveProfileLocal(p){ await DB.kvSet('profile', p); }
+
+/* ============ 4. DB — couche de stockage locale ============ */
+/* API identique quel que soit le mode : IndexedDB (normal) ou mémoire
+   (aperçu sandboxé). Toutes les méthodes sont asynchrones. */
+const DB = (() => {
+  const DB_NAME = 'moncoffre';
+  const DB_VERSION = 1;
+  const STORE_DOCS = 'documents';
+  const STORE_KV   = 'kv';
+  let idb = null;
+  let memoryMode = false;
+  const memDocs = new Map();
+  const memKV   = new Map();
+
+  function openDB(){
+    return new Promise((resolve) => {
+      if (!('indexedDB' in window)){ resolve(false); return; }
+      let req;
+      try { req = indexedDB.open(DB_NAME, DB_VERSION); }
+      catch { resolve(false); return; }
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(STORE_DOCS)){
+          const s = db.createObjectStore(STORE_DOCS, { keyPath:'id' });
+          s.createIndex('category', 'category');
+          s.createIndex('deleted',  'deleted');
+        }
+        if (!db.objectStoreNames.contains(STORE_KV)){
+          db.createObjectStore(STORE_KV, { keyPath:'key' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror   = () => resolve(false);
+      req.onblocked = () => resolve(false);
+    });
+  }
+
+  function tx(store, mode, fn){
+    return new Promise((resolve, reject) => {
+      const t = idb.transaction(store, mode);
+      const s = t.objectStore(store);
+      fn(s);
+      t.oncomplete = () => resolve(undefined);
+      t.onerror = () => reject(t.error);
+      t.onabort = () => reject(t.error);
+    });
+  }
+
+  function reqAsPromise(r){ return new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+
+  return {
+    async init(){
+      idb = await openDB();
+      memoryMode = !idb;
+      if (memoryMode){
+        const b = document.getElementById('previewBanner');
+        if (b) b.hidden = false;
+      }
+      return !memoryMode;
+    },
+    get persistent(){ return !memoryMode; },
+
+    /* --- documents --- */
+    async putDoc(doc){
+      if (memoryMode){ memDocs.set(doc.id, doc); return doc; }
+      await tx(STORE_DOCS, 'readwrite', s => s.put(doc));
+      return doc;
+    },
+    async getDoc(id){
+      if (memoryMode) return memDocs.get(id) || null;
+      return reqAsPromise(idb.transaction(STORE_DOCS).objectStore(STORE_DOCS).get(id));
+    },
+    async allDocs(){
+      if (memoryMode) return Array.from(memDocs.values());
+      return reqAsPromise(idb.transaction(STORE_DOCS).objectStore(STORE_DOCS).getAll());
+    },
+    async deleteDoc(id){
+      if (memoryMode){ memDocs.delete(id); return; }
+      await tx(STORE_DOCS, 'readwrite', s => s.delete(id));
+    },
+    async clearDocs(){
+      if (memoryMode){ memDocs.clear(); return; }
+      await tx(STORE_DOCS, 'readwrite', s => s.clear());
+    },
+
+    /* --- réglages et état (clé/valeur) --- */
+    async kvGet(key, fallback = null){
+      if (memoryMode) return memKV.has(key) ? memKV.get(key) : fallback;
+      const row = await reqAsPromise(idb.transaction(STORE_KV).objectStore(STORE_KV).get(key));
+      return row ? row.value : fallback;
+    },
+    async kvSet(key, value){
+      if (memoryMode){ memKV.set(key, value); return; }
+      await tx(STORE_KV, 'readwrite', s => s.put({ key, value }));
+    },
+    async kvDelete(key){
+      if (memoryMode){ memKV.delete(key); return; }
+      await tx(STORE_KV, 'readwrite', s => s.delete(key));
+    },
+    async clearAll(){
+      await this.clearDocs();
+      if (memoryMode){ memKV.clear(); return; }
+      await tx(STORE_KV, 'readwrite', s => s.clear());
+    }
+  };
+})();
+
+/* ============ 5. CLOUD — client Supabase REST natif ============ */
+/* Implémentation minimale sans dépendance :
+   - Auth    : /auth/v1  (GoTrue) — signup, login, refresh, logout
+   - Données : /rest/v1  (PostgREST) — table "documents"
+   - Fichiers: /storage/v1 — bucket privé "mon-coffre-documents"
+   L'URL et la clé publishable du projet sont intégrées ci-dessous.
+   La clé publishable est publique par conception ; RLS protège les données. */
+
+const CloudError = class extends Error {
+  constructor(code, message){ super(message); this.code = code; }
+};
+
+const Cloud = (() => {
+  const BUCKET = 'mon-coffre-documents';
+  let config = null;    // { url, key }
+  let session = null;   // { access_token, refresh_token, expires_at, user }
+
+  async function load(){
+    /* La configuration vient des constantes du code, plus des réglages utilisateur. */
+    const url = String(SUPABASE_URL || '').trim();
+    const key = String(SUPABASE_PUBLISHABLE_KEY || '').trim();
+    config = (url && key && !url.includes('VOTRE-') && !key.includes('VOTRE-'))
+      ? { url: url.replace(/\/+$/, ''), key }
+      : null;
+    session = await DB.kvGet('cloudSession', null);
+  }
+
+  function isConfigured(){ return !!config; }
+  function isSignedIn(){ return !!(session && session.access_token && session.user); }
+  function userEmail(){ return session && session.user ? (session.user.email || '') : ''; }
+  function userId(){ return session && session.user ? session.user.id : null; }
+
+  function baseHeaders(){
+    const h = { apikey: config.key };
+    if (session && session.access_token) h['Authorization'] = 'Bearer ' + session.access_token;
+    return h;
+  }
+
+  async function raw(path, opts = {}){
+    if (!isConfigured()) throw new CloudError('CONFIG', 'Cloud non configuré.');
+    let res;
+    try {
+      res = await fetch(config.url + path, { ...opts, headers: { ...baseHeaders(), ...(opts.headers || {}) } });
+    } catch {
+      throw new CloudError('NETWORK', 'Réseau indisponible.');
+    }
+    return res;
+  }
+
+  async function json(path, opts = {}){
+    const res = await raw(path, opts);
+    const text = await res.text();
+    let data = null;
+    try { data = text ? JSON.parse(text) : null; } catch { data = null; }
+    if (!res.ok){
+      const msg = data && (data.error_description || data.message || data.msg)
+        ? (data.error_description || data.message || data.msg)
+        : ('Erreur HTTP ' + res.status);
+      throw new CloudError(res.status === 401 || res.status === 403 ? 'AUTH' : 'HTTP', msg);
+    }
+    return data;
+  }
+
+  /* --- Auth (GoTrue) --- */
+  function setSession(data){
+    session = {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token,
+      expires_at: data.expires_at || Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
+      user: data.user || null,
+    };
+    DB.kvSet('cloudSession', session);
+  }
+
+  async function signUp(email, password, data){
+    const body = data ? { email, password, data } : { email, password };
+    const res = await json('/auth/v1/signup', {
+      method:'POST', headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (res && res.access_token){ setSession(res); return { ok:true, needsConfirmation:false }; }
+    return { ok:true, needsConfirmation:true }; // confirmation par e-mail requise
+  }
+
+  async function signIn(email, password){
+    const data = await json('/auth/v1/token?grant_type=password', {
+      method:'POST', headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+    setSession(data);
+    return { ok:true };
+  }
+
+  async function ensureSession(){
+    if (!session) return false;
+    const expiresMs = (session.expires_at || 0) * 1000;
+    if (Date.now() < expiresMs - 60000) return true;
+    try {
+      const data = await json('/auth/v1/token?grant_type=refresh_token', {
+        method:'POST', headers:{ 'Content-Type':'application/json' },
+        body: JSON.stringify({ refresh_token: session.refresh_token }),
+      });
+      setSession(data);
+      return true;
+    } catch (e){
+      if (e.code === 'AUTH'){ session = null; await DB.kvDelete('cloudSession'); }
+      return false;
+    }
+  }
+
+  async function signOut(){
+    try { await json('/auth/v1/logout?scope=global', { method:'POST' }); } catch { /* best effort */ }
+    session = null;
+    await DB.kvDelete('cloudSession');
+  }
+
+  async function resetPassword(email){
+    await json('/auth/v1/recover', {
+      method:'POST', headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify({ email }),
+    });
+    return true;
+  }
+
+  /* Métadonnées du compte (prénom, nom, nom d'utilisateur). */
+  function userMeta(){
+    return (session && session.user && session.user.user_metadata) || {};
+  }
+  async function updateUserMeta(data){
+    const out = await json('/auth/v1/user', {
+      method:'PUT', headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify({ data }),
+    });
+    if (session && session.user){
+      session.user = { ...session.user, user_metadata: (out && out.user_metadata) || data };
+      DB.kvSet('cloudSession', session);
+    }
+    return true;
+  }
+
+  /* --- Données (PostgREST) --- */
+  async function restSelect(table, query){
+    const rows = await json('/rest/v1/' + table + '?' + query);
+    return Array.isArray(rows) ? rows : [];
+  }
+  async function restInsert(table, row){
+    const rows = await json('/rest/v1/' + table, {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json', 'Prefer':'return=representation' },
+      body: JSON.stringify(row),
+    });
+    return Array.isArray(rows) ? rows[0] : rows;
+  }
+  async function restUpdate(table, filters, patch){
+    const q = Object.entries(filters).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+    const rows = await json('/rest/v1/' + table + '?' + q, {
+      method:'PATCH',
+      headers:{ 'Content-Type':'application/json', 'Prefer':'return=representation' },
+      body: JSON.stringify(patch),
+    });
+    return Array.isArray(rows) ? rows : [];
+  }
+  async function restDelete(table, filters){
+    const q = Object.entries(filters).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+    await json('/rest/v1/' + table + '?' + q, { method:'DELETE' });
+  }
+
+  /* --- Fichiers (Storage) --- */
+  function storageObjectUrl(path){
+    return '/storage/v1/object/' + BUCKET + '/' +
+      String(path).split('/').map(part => encodeURIComponent(decodeURIComponent(part))).join('/');
+  }
+  async function storageUpload(path, blob){
+    const res = await raw(storageObjectUrl(path), {
+      method:'POST',
+      headers:{ 'Content-Type': blob.type || 'application/octet-stream', 'x-upsert':'true' },
+      body: blob,
+    });
+    if (!res.ok) throw new CloudError('STORAGE', 'Envoi du fichier échoué (HTTP ' + res.status + ').');
+    return true; // confirmation du stockage distant
+  }
+  async function storageDownload(path){
+    const res = await raw(storageObjectUrl(path));
+    if (!res.ok) throw new CloudError('STORAGE', 'Téléchargement du fichier échoué (HTTP ' + res.status + ').');
+    return res.blob();
+  }
+  async function storageRemove(path){
+    const res = await raw('/storage/v1/object/' + BUCKET, {
+      method:'DELETE', headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify({ prefixes:[path] }),
+    });
+    if (!res.ok && res.status !== 404) throw new CloudError('STORAGE', 'Suppression distante échouée (HTTP ' + res.status + ').');
+  }
+
+  return {
+    BUCKET, load, isConfigured, isSignedIn, userEmail, userId,
+    signUp, signIn, signOut, resetPassword, ensureSession, userMeta, updateUserMeta,
+    restSelect, restInsert, restUpdate, restDelete,
+    storageUpload, storageDownload, storageRemove,
+  };
+})();
+
+/* SQL de préparation du projet Supabase (tables + droits + RLS + bucket privé).
+   Script idempotent : peut être exécuté plusieurs fois sans recréer les policies. */
+const SETUP_SQL = String.raw`-- ============================================================
+-- MON COFFRE — configuration Supabase complète
+-- À exécuter dans Supabase > SQL Editor > New query > Run
+-- Projet : vwdnyrhijnoujbcwntcc
+-- ============================================================
+
+-- 1. Table des métadonnées des documents
+create table if not exists public.documents (
+  id uuid primary key,
+  user_id uuid not null default auth.uid(),
+  title text not null,
+  category text not null default 'autres',
+  file_name text,
+  mime text,
+  size bigint not null default 0,
+  issue_date date,
+  expiry_date date,
+  notes text,
+  storage_path text,
+  deleted boolean not null default false,
+  version bigint not null default 1,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- Complète une table préexistante si elle est déjà créée.
+alter table public.documents add column if not exists user_id uuid default auth.uid();
+alter table public.documents add column if not exists title text;
+alter table public.documents add column if not exists category text not null default 'autres';
+alter table public.documents add column if not exists file_name text;
+alter table public.documents add column if not exists mime text;
+alter table public.documents add column if not exists size bigint not null default 0;
+alter table public.documents add column if not exists issue_date date;
+alter table public.documents add column if not exists expiry_date date;
+alter table public.documents add column if not exists notes text;
+alter table public.documents add column if not exists storage_path text;
+alter table public.documents add column if not exists deleted boolean not null default false;
+alter table public.documents add column if not exists version bigint not null default 1;
+alter table public.documents add column if not exists created_at timestamptz not null default now();
+alter table public.documents add column if not exists updated_at timestamptz not null default now();
+
+create index if not exists documents_user_updated_idx
+  on public.documents (user_id, updated_at);
+
+-- 2. Droits SQL : aucun accès anonyme ; CRUD réservé aux comptes connectés.
+alter table public.documents enable row level security;
+revoke all on table public.documents from public, anon;
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on table public.documents to authenticated;
+
+-- 3. Politiques RLS : chaque compte ne manipule que ses propres documents.
+drop policy if exists documents_select_own on public.documents;
+drop policy if exists documents_insert_own on public.documents;
+drop policy if exists documents_update_own on public.documents;
+drop policy if exists documents_delete_own on public.documents;
+
+create policy documents_select_own
+  on public.documents for select to authenticated
+  using ((select auth.uid()) = user_id);
+
+create policy documents_insert_own
+  on public.documents for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+
+create policy documents_update_own
+  on public.documents for update to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
+create policy documents_delete_own
+  on public.documents for delete to authenticated
+  using ((select auth.uid()) = user_id);
+
+-- 4. Bucket privé pour les fichiers (jamais accessible publiquement).
+insert into storage.buckets (id, name, public)
+values ('mon-coffre-documents', 'mon-coffre-documents', false)
+on conflict (id) do update set public = false;
+
+-- 5. Politiques Storage : les fichiers sont rangés dans
+--    <identifiant_utilisateur>/<identifiant_document>/<nom_fichier>.
+--    SELECT + INSERT + UPDATE sont nécessaires à l'upload avec upsert.
+-- Nettoyage des anciens noms de politiques de la première version du SQL.
+drop policy if exists storage_own_select on storage.objects;
+drop policy if exists storage_own_insert on storage.objects;
+drop policy if exists storage_own_update on storage.objects;
+drop policy if exists storage_own_delete on storage.objects;
+drop policy if exists mon_coffre_storage_select_own on storage.objects;
+drop policy if exists mon_coffre_storage_insert_own on storage.objects;
+drop policy if exists mon_coffre_storage_update_own on storage.objects;
+drop policy if exists mon_coffre_storage_delete_own on storage.objects;
+
+create policy mon_coffre_storage_select_own
+  on storage.objects for select to authenticated
+  using (
+    bucket_id = 'mon-coffre-documents'
+    and (storage.foldername(name))[1] = (select auth.uid())::text
+  );
+
+create policy mon_coffre_storage_insert_own
+  on storage.objects for insert to authenticated
+  with check (
+    bucket_id = 'mon-coffre-documents'
+    and (storage.foldername(name))[1] = (select auth.uid())::text
+  );
+
+create policy mon_coffre_storage_update_own
+  on storage.objects for update to authenticated
+  using (
+    bucket_id = 'mon-coffre-documents'
+    and (storage.foldername(name))[1] = (select auth.uid())::text
+  )
+  with check (
+    bucket_id = 'mon-coffre-documents'
+    and (storage.foldername(name))[1] = (select auth.uid())::text
+  );
+
+create policy mon_coffre_storage_delete_own
+  on storage.objects for delete to authenticated
+  using (
+    bucket_id = 'mon-coffre-documents'
+    and (storage.foldername(name))[1] = (select auth.uid())::text
+  );
+
+-- Fin du script. Les utilisateurs doivent créer un compte dans MON COFFRE.
+`;
+
+/* ============ 6. SYNC — moteur de synchronisation ============ */
+/* Principes :
+   - LOCAL D'ABORD : toute écriture passe par IndexedDB, puis mise en file.
+   - FILE D'ATTENTE : chaque modification locale crée une opération
+     (upsert / delete) conservée jusqu'à confirmation distante.
+   - CONFIRMATION : un document n'est "synced" qu'après succès de la ligne
+     PostgreSQL ET, s'il a un fichier, de l'upload Storage.
+   - RIEN N'EST SUPPRIMÉ LOCALEMENT après synchronisation.
+   - CONFLITS : si la version distante a avancé alors qu'une modification
+     locale est en attente, l'état passe à "conflict" et l'utilisateur
+     tranche (garder ma version / prendre la version distante).
+   - REPRISES : back-off exponentiel par opération, relance automatique
+     (démarrage, retour en ligne, minuteur). */
+
+const SyncState = Object.freeze({
+  LOCAL_ONLY: 'local_only',   // cloud non configuré
+  SIGNED_OUT: 'signed_out',   // cloud configuré, non connecté
+  OFFLINE:    'offline',
+  PENDING:    'pending',      // opérations locales en attente d'envoi
+  SYNCING:    'syncing',
+  SYNCED:     'synced',
+  ERROR:      'error',
+});
+
+const SyncService = (() => {
+  const TABLE = 'documents';
+  let syncing = false;
+  let lastError = '';
+  let lastStatus = SyncState.LOCAL_ONLY;
+  let lastSyncAt = null;
+  let kickTimer = null;
+
+  const LABELS = {
+    local_only: 'Local',
+    signed_out: 'Non connecté',
+    offline:    'Hors ligne',
+    pending:    'En attente',
+    syncing:    'Synchronisation…',
+    synced:     'À jour',
+    error:      'Erreur',
+  };
+
+  /* --- file d'attente --- */
+  async function getQueue(){ return DB.kvGet('syncQueue', []); }
+  async function setQueue(q){ await DB.kvSet('syncQueue', q); }
+
+  async function enqueue(docId, op, payload){
+    const q = await getQueue();
+    const existing = q.find(x => x.docId === docId && x.op === op);
+    if (existing){
+      existing.queuedAt = Date.now();
+      existing.nextAttempt = 0;
+      if (payload) existing.payload = payload;
+    } else {
+      q.push({ docId, op, payload: payload || null, queuedAt: Date.now(), attempts: 0, nextAttempt: 0, lastError: '' });
+    }
+    await setQueue(q);
+  }
+  async function dequeue(docId, op){
+    const q = (await getQueue()).filter(x => !(x.docId === docId && (!op || x.op === op)));
+    await setQueue(q);
+  }
+  async function queueCount(){ return (await getQueue()).length; }
+
+  /* --- état global --- */
+  async function refreshStatus(){
+    if (!Cloud.isConfigured()) lastStatus = SyncState.LOCAL_ONLY;
+    else if (Cloud.isSignedIn()){
+      if (!navigator.onLine) lastStatus = SyncState.OFFLINE;
+      else lastStatus = (await queueCount()) > 0 ? SyncState.PENDING : SyncState.SYNCED;
+    } else {
+      lastStatus = (await DB.kvGet('guestMode', false)) ? SyncState.LOCAL_ONLY : SyncState.SIGNED_OUT;
+    }
+    UI.refreshSyncPill();
+    return lastStatus;
+  }
+  function getStatus(){ return lastStatus; }
+  function getLabel(){ return LABELS[lastStatus] || lastStatus; }
+  function getLastError(){ return lastError; }
+  function getLastSyncAt(){ return lastSyncAt; }
+
+  /* --- mapping local <-> distant --- */
+  function toRow(doc){
+    return {
+      id: doc.id,
+      user_id: Cloud.userId(),
+      title: doc.title,
+      category: doc.category,
+      file_name: doc.fileName || null,
+      mime: doc.mime || null,
+      size: doc.size || 0,
+      issue_date: doc.issueDate || null,
+      expiry_date: doc.expiryDate || null,
+      notes: doc.notes || null,
+      storage_path: doc.storagePath || null,
+      deleted: !!doc.deleted,
+      version: (doc.cloudVersion || 0) + 1,
+      created_at: new Date(doc.createdAt || Date.now()).toISOString(),
+      updated_at: new Date(doc.updatedAt || Date.now()).toISOString(),
+    };
+  }
+  function fromRow(row){
+    return {
+      title: row.title || 'Sans titre',
+      category: row.category || FALLBACK_CATEGORY,
+      fileName: row.file_name || '',
+      mime: row.mime || '',
+      size: row.size || 0,
+      issueDate: row.issue_date || '',
+      expiryDate: row.expiry_date || '',
+      notes: row.notes || '',
+      deleted: !!row.deleted,
+    };
+  }
+  function storagePathFor(doc){
+    return Cloud.userId() + '/' + doc.id + '/' + encodeURIComponent(doc.fileName || 'document');
+  }
+
+  async function markConflict(local, row){
+    local.syncState = 'conflict';
+    local.syncError = 'Modifié sur un autre appareil.';
+    local.conflictRemote = { ...fromRow(row), version: row.version, updatedAt: row.updated_at, storagePath: row.storage_path || '' };
+    await DB.putDoc(local);
+  }
+
+  /* --- PUSH d'une opération --- */
+  async function pushOp(item, force){
+    /* La suppression définitive doit fonctionner même si la copie locale
+       a déjà été effacée : le payload de la file contient les chemins utiles. */
+    if (item.op === 'delete'){
+      const p = item.payload || {};
+      if (p.storagePath) await Cloud.storageRemove(p.storagePath);
+      if (p.hadRemote) await Cloud.restDelete(TABLE, { id: 'eq.' + item.docId });
+      await dequeue(item.docId, item.op);
+      return;
+    }
+
+    const doc = await DB.getDoc(item.docId);
+    if (!doc){ await dequeue(item.docId, item.op); return; }
+
+    /* IMPORTANT : le fichier est envoyé AVANT les métadonnées.
+       Ainsi, la ligne PostgreSQL publiée contient toujours le storage_path
+       correspondant au fichier effectivement présent dans le bucket. */
+    const oldStoragePath = doc.storagePath || '';
+    if (doc.file instanceof Blob){
+      const needsUpload = !doc.storagePath || (doc.fileSyncedAt || 0) < (doc.fileUpdatedAt || 0);
+      if (needsUpload){
+        const path = storagePathFor(doc);
+        await Cloud.storageUpload(path, doc.file);
+        doc.storagePath = path;
+        doc.fileSyncedAt = Date.now();
+        await DB.putDoc(doc); // conserve le chemin si l'upsert des métadonnées échoue
+      }
+    }
+
+    /* Upsert des métadonnées avec détection de modifications concurrentes. */
+    const row = toRow(doc);
+    let remoteRow = null;
+
+    if (doc.cloudVersion != null){
+      let rows = await Cloud.restUpdate(TABLE,
+        { id: 'eq.' + doc.id, version: 'eq.' + doc.cloudVersion },
+        { ...row, version: doc.cloudVersion + 1 });
+      if (!rows.length){
+        if (!force){
+          const remote = await Cloud.restSelect(TABLE, 'select=*&id=eq.' + doc.id + '&limit=1');
+          if (remote.length) await markConflict(doc, remote[0]);
+          throw new CloudError('CONFLICT', 'Modifié sur un autre appareil.');
+        }
+        rows = await Cloud.restUpdate(TABLE, { id: 'eq.' + doc.id },
+          { ...row, version: doc.cloudVersion + 1 });
+        remoteRow = rows[0] || null;
+      } else {
+        remoteRow = rows[0];
+      }
+    } else {
+      try {
+        remoteRow = await Cloud.restInsert(TABLE, row);
+      } catch (e){
+        if (e.code === 'HTTP' && /duplicate|409/i.test(e.message)){
+          const remote = await Cloud.restSelect(TABLE, 'select=*&id=eq.' + doc.id + '&limit=1');
+          if (remote.length){ await markConflict(doc, remote[0]); throw new CloudError('CONFLICT', 'Déjà présent sur le cloud.'); }
+        }
+        throw e;
+      }
+    }
+
+    /* L'ancien objet n'est supprimé qu'après confirmation des métadonnées. */
+    if (oldStoragePath && doc.storagePath && oldStoragePath !== doc.storagePath){
+      await Cloud.storageRemove(oldStoragePath);
+    }
+
+    doc.syncState = 'synced';
+    doc.syncError = '';
+    doc.cloudVersion = remoteRow && remoteRow.version != null ? remoteRow.version : (doc.cloudVersion || 0) + 1;
+    doc.remoteUpdatedAt = remoteRow && remoteRow.updated_at ? remoteRow.updated_at : new Date().toISOString();
+    await DB.putDoc(doc);
+    await dequeue(item.docId, item.op);
+  }
+
+  /* --- PULL : récupération et fusion des changements distants --- */
+  async function pull(){
+    const lastPull = await DB.kvGet('lastPullAt', null);
+    const query = lastPull
+      ? 'select=*&updated_at=gt.' + encodeURIComponent(lastPull) + '&order=updated_at.asc'
+      : 'select=*&order=updated_at.asc';
+    const rows = await Cloud.restSelect(TABLE, query);
+
+    for (const row of rows){
+      if (!row.id) continue;
+      const local = await DB.getDoc(row.id);
+
+      if (!local){
+        /* Document créé sur un autre appareil : récupération complète. */
+        const doc = {
+          id: row.id,
+          ...fromRow(row),
+          file: null,
+          fileUpdatedAt: 0,
+          fileSyncedAt: 0,
+          storagePath: row.storage_path || '',
+          syncState: 'synced',
+          cloudVersion: row.version,
+          remoteUpdatedAt: row.updated_at,
+          syncError: '',
+          createdAt: row.created_at ? new Date(row.created_at).getTime() : Date.now(),
+          updatedAt: row.updated_at ? new Date(row.updated_at).getTime() : Date.now(),
+        };
+        if (row.storage_path){
+          try {
+            doc.file = await Cloud.storageDownload(row.storage_path);
+            doc.fileSyncedAt = Date.now();
+          } catch { doc.needsFileDownload = true; }
+        }
+        await DB.putDoc(doc);
+        continue;
+      }
+
+      if (local.syncState === 'pending'){
+        /* Modification locale en attente ET version distante inconnue :
+           modifications concurrentes -> conflit à résoudre. */
+        if (local.cloudVersion == null || row.version !== local.cloudVersion){
+          await markConflict(local, row);
+        }
+        continue;
+      }
+
+      if (local.syncState === 'conflict') continue; // résolution manuelle en cours
+
+      /* Document déjà synchronisé : appliquer la version distante si plus récente. */
+      if (local.cloudVersion == null || row.version !== local.cloudVersion){
+        Object.assign(local, fromRow(row));
+        local.cloudVersion = row.version;
+        local.remoteUpdatedAt = row.updated_at;
+        local.updatedAt = Math.max(local.updatedAt || 0, row.updated_at ? new Date(row.updated_at).getTime() : 0);
+        if (row.storage_path){
+          const remoteFileChanged = local.storagePath !== row.storage_path;
+          local.storagePath = row.storage_path;
+          if (remoteFileChanged || !local.file){
+            try {
+              local.file = await Cloud.storageDownload(row.storage_path);
+              local.fileSyncedAt = Date.now();
+              local.fileUpdatedAt = local.fileSyncedAt;
+              local.needsFileDownload = false;
+            } catch { local.needsFileDownload = true; }
+          }
+        } else {
+          local.storagePath = '';
+          local.file = null;
+          local.needsFileDownload = false;
+        }
+        local.syncState = 'synced';
+        await DB.putDoc(local);
+      }
+    }
+    await DB.kvSet('lastPullAt', new Date().toISOString());
+  }
+
+  /* --- Cycle principal --- */
+  async function run(opts = {}){
+    if (syncing) return;
+    if (!Cloud.isConfigured() || !Cloud.isSignedIn() || !navigator.onLine){
+      await refreshStatus();
+      return;
+    }
+    syncing = true;
+    lastError = '';
+    lastStatus = SyncState.SYNCING;
+    UI.refreshSyncPill();
+
+    let newConflicts = 0;
+    try {
+      const ok = await Cloud.ensureSession();
+      if (!ok || !Cloud.isSignedIn()) throw new CloudError('AUTH', 'Session expirée, reconnectez-vous.');
+
+      if (!opts.pushOnly) await pull();
+
+      const q = (await getQueue()).slice().sort((a, b) => a.queuedAt - b.queuedAt);
+      const now = Date.now();
+      for (const item of q){
+        /* L'opération peut avoir été retirée par une action précédente. */
+        const currentQueue = await getQueue();
+        const stillQueued = currentQueue.find(x => x.docId === item.docId && x.op === item.op);
+        if (!stillQueued) continue;
+        if (!opts.force && stillQueued.nextAttempt && stillQueued.nextAttempt > now) continue;
+        try {
+          await pushOp(stillQueued, !!opts.force);
+        } catch (e){
+          const latest = await getQueue();
+          const queuedItem = latest.find(x => x.docId === item.docId && x.op === item.op);
+          if (queuedItem){
+            queuedItem.attempts = (queuedItem.attempts || 0) + 1;
+            queuedItem.lastError = e.message;
+            queuedItem.nextAttempt = Date.now() + Math.min(300000, 5000 * Math.pow(2, Math.min(queuedItem.attempts, 5)));
+            await setQueue(latest);
+          }
+          if (e.code === 'CONFLICT'){ newConflicts++; continue; }
+          if (e.code === 'NETWORK'){ lastStatus = SyncState.OFFLINE; break; }
+          lastError = e.message;
+          lastStatus = SyncState.ERROR;
+        }
+      }
+
+      await refreshStatus();
+      lastSyncAt = Date.now();
+      await DB.kvSet('lastSyncAt', lastSyncAt);
+      if (newConflicts > 0) UI.toast(newConflicts + ' conflit(s) à résoudre (voir le document).');
+    } catch (e){
+      lastError = e.message;
+      if (lastStatus !== SyncState.OFFLINE) lastStatus = SyncState.ERROR;
+    } finally {
+      syncing = false;
+      UI.refreshSyncPill();
+    }
+  }
+
+  /* Relance différée après une écriture locale. */
+  function kick(){
+    if (kickTimer) clearTimeout(kickTimer);
+    kickTimer = setTimeout(() => { run(); }, 2000);
+  }
+
+  /* Résolution de conflits. */
+  async function resolveKeepLocal(docId){
+    await enqueue(docId, 'upsert');
+    await run({ force:true, pushOnly:true });
+  }
+  async function resolveTakeRemote(docId){
+    const doc = await DB.getDoc(docId);
+    if (!doc || !doc.conflictRemote) return;
+    const remote = doc.conflictRemote;
+    Object.assign(doc, {
+      title: remote.title, category: remote.category, fileName: remote.fileName,
+      mime: remote.mime, size: remote.size, issueDate: remote.issueDate,
+      expiryDate: remote.expiryDate, notes: remote.notes, deleted: remote.deleted,
+      cloudVersion: remote.version,
+      remoteUpdatedAt: remote.updatedAt,
+      updatedAt: remote.updatedAt ? new Date(remote.updatedAt).getTime() : Date.now(),
+      syncState: 'synced', syncError: '', conflictRemote: null,
+    });
+    if (remote.storagePath && remote.storagePath !== doc.storagePath){
+      doc.storagePath = remote.storagePath;
+      try {
+        doc.file = await Cloud.storageDownload(remote.storagePath);
+        doc.fileSyncedAt = Date.now();
+        doc.fileUpdatedAt = doc.fileSyncedAt;
+        doc.needsFileDownload = false;
+      } catch { doc.needsFileDownload = true; }
+    } else if (!remote.storagePath){
+      doc.storagePath = '';
+      doc.file = null;
+      doc.needsFileDownload = false;
+    }
+    await DB.putDoc(doc);
+    await dequeue(docId, 'upsert');
+    await refreshStatus();
+  }
+
+  /* Initialisation : minuteur + événements réseau. */
+  function init(){
+    refreshStatus();
+    setInterval(() => { run(); }, 45000);
+    window.addEventListener('online',  () => { run(); });
+    window.addEventListener('offline', () => { refreshStatus(); });
+    if (Cloud.isSignedIn()) run();
+  }
+
+  return {
+    SyncState, init, run, kick, enqueue, dequeue, queueCount,
+    refreshStatus, getStatus, getLabel, getLastError, getLastSyncAt,
+    resolveKeepLocal, resolveTakeRemote,
+    /** Alias de compatibilité pour les écritures locales. */
+    afterLocalWrite: async () => { await refreshStatus(); kick(); },
+  };
+})();
+
+/* ============ 7. REPOSITORIES ============ */
+const DocumentsRepo = {
+  /** Crée ou met à jour un document (local d'abord, puis file d'attente). */
+  async save(data, file){
+    const now = Date.now();
+    const existing = data.id ? await DB.getDoc(data.id) : null;
+    const doc = {
+      id: existing ? existing.id : uid(),
+      title:        data.title.trim(),
+      category:     data.category || FALLBACK_CATEGORY,
+      fileName:     file ? file.name : (existing ? existing.fileName : ''),
+      mime:         file ? file.type : (existing ? existing.mime : ''),
+      size:         file ? file.size : (existing ? existing.size : 0),
+      issueDate:    data.issueDate || '',
+      expiryDate:   data.expiryDate || '',
+      notes:        (data.notes || '').trim(),
+      file:         file || (existing ? existing.file : null),
+      deleted:      false,
+      createdAt:    existing ? existing.createdAt : now,
+      updatedAt:    now,
+      /* --- état de synchronisation --- */
+      syncState:      Cloud.isConfigured() ? 'pending' : 'local_only',
+      syncError:      '',
+      cloudVersion:   existing ? existing.cloudVersion ?? null : null,
+      remoteUpdatedAt: existing ? existing.remoteUpdatedAt ?? null : null,
+      storagePath:    existing ? existing.storagePath ?? '' : '',
+      fileUpdatedAt:  file ? now : (existing ? existing.fileUpdatedAt ?? 0 : 0),
+      fileSyncedAt:   file ? 0 : (existing ? existing.fileSyncedAt ?? 0 : 0),
+      needsFileDownload: existing ? !!existing.needsFileDownload : false,
+      conflictRemote: null,
+    };
+    await DB.putDoc(doc);
+    if (Cloud.isConfigured()){
+      await SyncService.enqueue(doc.id, 'upsert');
+      SyncService.kick();
+    }
+    return doc;
+  },
+  async get(id){ return DB.getDoc(id); },
+  async listActive(){ return (await DB.allDocs()).filter(d => !d.deleted); },
+  async listDeleted(){ return (await DB.allDocs()).filter(d => d.deleted); },
+  /** Corbeille (suppression logique, propagée au cloud). */
+  async trash(id){
+    const doc = await DB.getDoc(id);
+    if (!doc) return;
+    doc.deleted = true;
+    doc.updatedAt = Date.now();
+    doc.syncState = Cloud.isConfigured() ? 'pending' : 'local_only';
+    await DB.putDoc(doc);
+    if (Cloud.isConfigured()){ await SyncService.enqueue(id, 'upsert'); SyncService.kick(); }
+  },
+  async restore(id){
+    const doc = await DB.getDoc(id);
+    if (!doc) return;
+    doc.deleted = false;
+    doc.updatedAt = Date.now();
+    doc.syncState = Cloud.isConfigured() ? 'pending' : 'local_only';
+    await DB.putDoc(doc);
+    if (Cloud.isConfigured()){ await SyncService.enqueue(id, 'upsert'); SyncService.kick(); }
+  },
+  /** Suppression définitive : locale immédiate, distante via la file. */
+  async purge(id){
+    const doc = await DB.getDoc(id);
+    await DB.deleteDoc(id);
+    UI.revokeThumb(id);
+    if (Cloud.isConfigured() && doc){
+      await SyncService.enqueue(id, 'delete', {
+        storagePath: doc.storagePath || '',
+        hadRemote: doc.cloudVersion != null,
+      });
+      SyncService.kick();
+    }
+  },
+  async emptyTrash(){
+    const deleted = await this.listDeleted();
+    for (const d of deleted) await this.purge(d.id);
+    return deleted.length;
+  },
+};
+
+const CategoriesRepo = {
+  async all(){
+    const custom = await DB.kvGet('customCategories', []);
+    const removed = await DB.kvGet('removedDefaults', []);
+    return DEFAULT_CATEGORIES.filter(c => !removed.includes(c.id)).concat(custom);
+  },
+  iconHTML(cats, id, size){
+    const c = cats.find(x => x.id === id);
+    return ic(c ? c.icon : 'file', size);
+  },
+  labelOf: (cats, id) => (cats.find(c => c.id === id) || { label:'Sans catégorie' }).label,
+  async add(label, iconName){
+    const clean = label.trim();
+    if (!clean) return null;
+    const cats = await this.all();
+    const id = 'c_' + clean.toLowerCase().normalize('NFD').replace(/[^\w]/g,'') + '_' + Date.now().toString(36);
+    cats.push({ id, label:clean, icon:PICKER_ICONS.includes(iconName) ? iconName : 'folder', custom:true });
+    await DB.kvSet('customCategories', cats.filter(c => c.custom));
+    return id;
+  },
+  async remove(id){
+    if (id === FALLBACK_CATEGORY){
+      return { ok:false, msg:'La catégorie « Autres » sert de repli et ne peut pas être supprimée.' };
+    }
+    const docs = await DB.allDocs();
+    if (docs.some(d => d.category === id)){
+      return { ok:false, msg:'Impossible : des documents utilisent encore cette catégorie.' };
+    }
+    const cats = await this.all();
+    if (cats.some(c => c.custom && c.id === id)){
+      await DB.kvSet('customCategories', cats.filter(c => c.custom && c.id !== id));
+    } else {
+      const removed = await DB.kvGet('removedDefaults', []);
+      removed.push(id);
+      await DB.kvSet('removedDefaults', removed);
+    }
+    return { ok:true, msg:'Catégorie supprimée.' };
+  },
+  async resetDefaults(){
+    await DB.kvDelete('removedDefaults');
+  }
+};
+
+/* Gestion de la palette d'apparence */
+const PaletteService = {
+  currentId: 'indigo',
+  async init(){
+    const saved = await DB.kvGet('palette', 'indigo');
+    this.apply(PALETTES.includes(saved) ? saved : 'indigo', false);
+  },
+  apply(id, persist = true){
+    const vars = PALETTE_VARS[id];
+    if (!vars) return;
+    this.currentId = id;
+    Object.entries(vars).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+    const meta = document.getElementById('metaTheme');
+    if (meta) meta.setAttribute('content', vars['--primary']);
+    if (persist) DB.kvSet('palette', id);
+  },
+};
+
+/* ============ 8. UI — composants ============ */
+const UI = {
+  thumbUrls: new Map(),
+
+  refreshSyncPill(){
+    const label = $('#syncLabel');
+    const dot = $('#syncDot');
+    if (label) label.textContent = SyncService.getLabel();
+    if (dot){
+      const st = SyncService.getStatus();
+      dot.className = 'dot' + (
+        st === 'synced' || st === 'local_only' ? '' :
+        st === 'error' ? ' err' :
+        st === 'signed_out' || st === 'offline' ? ' off' : ' warn');
+    }
+  },
+
+  toast(msg){
+    const root = $('#toastRoot');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    root.appendChild(el);
+    setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; }, 2400);
+    setTimeout(() => el.remove(), 2800);
+  },
+
+  confirm(opts){
+    const title = opts.title || 'Confirmer';
+    const text = opts.text || '';
+    const confirmLabel = opts.confirmLabel || 'Confirmer';
+    const danger = !!opts.danger;
+    return new Promise(resolve => {
+      const root = $('#modalRoot');
+      root.innerHTML = `
+        <div class="modal">
+          <h3>${esc(title)}</h3>
+          <p>${esc(text)}</p>
+          <div class="m-actions">
+            <button class="btn btn-outline" data-act="cancel">Annuler</button>
+            <button class="btn ${danger ? 'btn-danger' : 'btn-primary'}" data-act="ok">${esc(confirmLabel)}</button>
+          </div>
+        </div>`;
+      root.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
+        root.innerHTML = '';
+        resolve(b.dataset.act === 'ok');
+      });
+    });
+  },
+
+  closeModal(){ $('#modalRoot').innerHTML = ''; },
+
+  thumbFor(doc){
+    if (!doc.file || !doc.mime || !doc.mime.startsWith('image/')) return null;
+    if (!this.thumbUrls.has(doc.id) && doc.file instanceof Blob){
+      this.thumbUrls.set(doc.id, URL.createObjectURL(doc.file));
+    }
+    return this.thumbUrls.get(doc.id) || null;
+  },
+  revokeThumb(id){
+    const u = this.thumbUrls.get(id);
+    if (u){ URL.revokeObjectURL(u); this.thumbUrls.delete(id); }
+  },
+
+  fileIconHTML(doc, size){
+    const ext = ((doc.fileName || '').split('.').pop() || 'FICHIER').toUpperCase().slice(0, 4);
+    return '<div class="filetype">' + ic('file', size || 34) + '<span>' + esc(ext) + '</span></div>';
+  },
+};
+
+/* ============ 9. VIEWS ============ */
+const Views = {};
+
+/* ---------- Tableau de bord ---------- */
+Views.dashboard = async function(){
+  const docs = await DocumentsRepo.listActive();
+  const cats = await CategoriesRepo.all();
+
+  const expired   = docs.filter(d => { const n = daysUntil(d.expiryDate); return n !== null && n < 0; });
+  const soon      = docs.filter(d => { const n = daysUntil(d.expiryDate); return n !== null && n >= 0 && n <= 30; });
+  const totalSize = docs.reduce((s, d) => s + (d.size || 0), 0);
+  const conflicts = docs.filter(d => d.syncState === 'conflict').length;
+  const upcoming  = docs
+    .filter(d => d.expiryDate && daysUntil(d.expiryDate) !== null)
+    .sort((a, b) => a.expiryDate.localeCompare(b.expiryDate))
+    .slice(0, 5);
+  const recent    = docs.slice().sort((a, b) => b.createdAt - a.createdAt).slice(0, 5);
+
+  const hour = new Date().getHours();
+  const greet = hour < 12 ? 'Bonjour' : hour < 18 ? 'Bon après-midi' : 'Bonsoir';
+  const profile = await getProfile();
+  const greetName = profile.firstName ? ' ' + esc(profile.firstName) : '';
+
+  const upcomingHTML = upcoming.length ? `
+    <div class="section-title">Échéances à surveiller</div>
+    <div class="card rowlist">
+      ${upcoming.map(d => {
+        const b = expiryBadge(d.expiryDate);
+        return `
+        <button class="rowitem" data-nav="#/doc/${d.id}">
+          <span class="rowchip ${catChipClass(cats, d.category)}">${CategoriesRepo.iconHTML(cats, d.category, 17)}</span>
+          <span class="r-main">
+            <span class="r-title">${esc(d.title)}</span>
+            <span class="r-sub">${esc(CategoriesRepo.labelOf(cats, d.category))} · échéance ${formatDate(d.expiryDate)}</span>
+          </span>
+          <span class="r-right"><span class="badge ${b.cls}">${b.txt}</span></span>
+        </button>`;
+      }).join('')}
+    </div>` : '';
+
+  const recentHTML = recent.length ? `
+    <div class="section-title">Ajouts récents <button class="more" data-nav="#/documents">Tout voir</button></div>
+    <div class="card rowlist">
+      ${recent.map(d => {
+        const b = expiryBadge(d.expiryDate);
+        return `
+        <button class="rowitem" data-nav="#/doc/${d.id}">
+          <span class="rowchip ${catChipClass(cats, d.category)}">${CategoriesRepo.iconHTML(cats, d.category, 17)}</span>
+          <span class="r-main">
+            <span class="r-title">${esc(d.title)}</span>
+            <span class="r-sub">Ajouté le ${formatDateTime(d.createdAt)}</span>
+          </span>
+          <span class="r-right">${b ? '<span class="badge ' + b.cls + '">' + b.txt + '</span>' : ''}</span>
+        </button>`;
+      }).join('')}
+    </div>` : '';
+
+  return `
+    <div class="hero">
+      <h1>${greet}${greetName}</h1>
+      <p>${docs.length} document${docs.length > 1 ? 's' : ''} dans votre coffre. ${esc(SyncService.getLabel())}${Cloud.isSignedIn() ? ' · ' + esc(Cloud.userEmail()) : ''}.</p>
+      <div class="hero-actions">
+        <button class="btn solid" data-nav="#/add">${ic('plus', 15)} Ajouter</button>
+        <button class="btn" data-nav="#/documents">${ic('folder', 15)} Parcourir</button>
+      </div>
+    </div>
+
+    <div class="searchbox" id="homeSearch" role="button" tabindex="0" style="margin-top:16px;cursor:pointer">
+      ${ic('search', 18)}
+      <span style="color:var(--muted)">Rechercher un document…</span>
+    </div>
+
+    <div class="statgrid">
+      <div class="card stat">
+        <span class="wm" style="color:#4f46e5">${ic('folder')}</span>
+        <span class="s-value">${docs.length}</span><span class="s-label">Documents actifs</span></div>
+      <div class="card stat">
+        <span class="wm" style="color:#b45309">${ic('clock')}</span>
+        <span class="s-value">${soon.length}</span><span class="s-label">Expirent sous 30 j</span></div>
+      <div class="card stat">
+        <span class="wm" style="color:#be123c">${ic('alert')}</span>
+        <span class="s-value">${expired.length}</span><span class="s-label">Déjà expirés</span></div>
+      <div class="card stat">
+        <span class="wm" style="color:#0369a1">${ic('database')}</span>
+        <span class="s-value">${formatBytes(totalSize)}</span><span class="s-label">Espace utilisé</span></div>
+    </div>
+
+    ${conflicts ? `
+    <div class="section-title">Attention</div>
+    <button class="card rowitem" data-nav="#/settings">
+      <span class="rowchip ci4">${ic('alert', 17)}</span>
+      <span class="r-main">
+        <span class="r-title">${conflicts} conflit${conflicts > 1 ? 's' : ''} de synchronisation</span>
+        <span class="r-sub">Des documents ont été modifiés sur plusieurs appareils.</span>
+      </span>
+      <span class="r-right">${ic('arrow-left', 16)}</span>
+    </button>` : ''}
+
+    ${upcomingHTML}
+
+    <div class="section-title">Vos catégories</div>
+    <div class="foldergrid">
+      ${cats.map(c => {
+        const n = docs.filter(d => d.category === c.id).length;
+        const [fg1, fg2] = folderStyle(cats, c.id);
+        return `
+        <button class="foldercard" style="--fg1:${fg1};--fg2:${fg2}" data-nav="#/documents?cat=${c.id}" aria-label="${esc(c.label)}">
+          <span class="f-tab"></span>
+          <span class="f-peek"><i></i><i></i><i></i></span>
+          <span class="f-flap">
+            <span class="f-name">${ic('folder', 13)}<span>${esc(c.label)}</span></span>
+            <span class="f-count">${n} document${n > 1 ? 's' : ''}</span>
+          </span>
+        </button>`;
+      }).join('')}
+    </div>
+
+    ${recentHTML}
+  `;
+};
+
+function bindDashboardView(){
+  const hs = $('#homeSearch');
+  if (hs){
+    hs.onclick = () => { focusDocSearchNext = true; Router.navigate('#/documents'); };
+    hs.onkeydown = e => { if (e.key === 'Enter'){ focusDocSearchNext = true; Router.navigate('#/documents'); } };
+  }
+}
+
+/* ---------- Liste des documents ---------- */
+const docState = { q:'', cat:'all', sort:'recent' };
+let focusDocSearchNext = false;
+
+Views.documents = async function(params){
+  const cats = await CategoriesRepo.all();
+  if (params && params.cat) docState.cat = params.cat;
+
+  return `
+    <div class="pagehead"><h2>Documents</h2><p>Recherchez, filtrez et retrouvez vos pièces.</p></div>
+    <div class="toolbar">
+      <div class="searchbox">
+        ${ic('search', 18)}
+        <input id="docSearch" type="search" placeholder="Rechercher un document…" value="${esc(docState.q)}" autocomplete="off">
+      </div>
+      <div class="chips" id="catChips">
+        <button class="chip ${docState.cat === 'all' ? 'active' : ''}" data-cat="all">${ic('folder', 14)} Toutes</button>
+        ${cats.map(c => '<button class="chip ' + (docState.cat === c.id ? 'active' : '') + '" data-cat="' + c.id + '">' + ic(c.icon, 14) + ' ' + esc(c.label) + '</button>').join('')}
+      </div>
+      <div class="field" style="max-width:220px">
+        <select id="docSort" aria-label="Trier">
+          <option value="recent" ${docState.sort === 'recent' ? 'selected' : ''}>Plus récents</option>
+          <option value="title"  ${docState.sort === 'title'  ? 'selected' : ''}>Titre (A → Z)</option>
+          <option value="expiry" ${docState.sort === 'expiry' ? 'selected' : ''}>Échéance la plus proche</option>
+        </select>
+      </div>
+    </div>
+    <div id="docList"></div>
+  `;
+};
+
+async function renderDocList(){
+  const docs = await DocumentsRepo.listActive();
+  const cats = await CategoriesRepo.all();
+  const q = docState.q.trim().toLowerCase();
+
+  let list = docs.filter(d => {
+    if (docState.cat !== 'all' && d.category !== docState.cat) return false;
+    if (!q) return true;
+    return [d.title, d.notes, d.fileName].some(f => (f || '').toLowerCase().includes(q));
+  });
+
+  if (docState.sort === 'title')       list.sort((a, b) => a.title.localeCompare(b.title, 'fr'));
+  else if (docState.sort === 'expiry') list.sort((a, b) => (a.expiryDate || '9999').localeCompare(b.expiryDate || '9999'));
+  else                                 list.sort((a, b) => b.createdAt - a.createdAt);
+
+  const root = $('#docList');
+  if (!list.length){
+    root.innerHTML = `
+      <div class="card empty">
+        <div class="big">${ic('folder', 46)}</div>
+        <strong>Aucun document trouvé</strong><br>
+        ${q || docState.cat !== 'all' ? 'Essayez une autre recherche ou catégorie.' : 'Ajoutez votre premier document avec le bouton +.'}
+      </div>`;
+    return;
+  }
+
+  root.innerHTML = '<div class="docgrid">' + list.map(d => {
+    const b = expiryBadge(d.expiryDate);
+    const t = fileTypeStyle(d);
+    const thumb = UI.thumbFor(d);
+    const isImage = (d.mime || '').startsWith('image/') ||
+      /\.(jpe?g|png|gif|webp|heic|bmp|svg)$/i.test(d.fileName || '');
+    const head = thumb && isImage
+      ? '<img src="' + thumb + '" alt="">'
+      : '<span class="type-tile" style="color:' + t.c2 + '">' + ic(t.icon, 30) + '</span>';
+    return `
+      <button class="card doccard" data-nav="#/doc/${d.id}" style="--fc1:${t.c1};--fc2:${t.c2}">
+        <span class="dhead">${head}<span class="ext-badge">${esc(t.label)}</span></span>
+        <span class="body">
+          <span class="d-title">${esc(d.title)}</span>
+          <span class="d-meta">
+            <span class="d-cat">${CategoriesRepo.iconHTML(cats, d.category, 12)} ${esc(CategoriesRepo.labelOf(cats, d.category))}</span>
+            ${b ? '<span class="badge ' + b.cls + '">' + b.txt + '</span>' : ''}
+          </span>
+        </span>
+      </button>`;
+  }).join('') + '</div>';
+}
+
+/* ---------- Ajout / modification ---------- */
+Views.form = async function(params){
+  const cats = await CategoriesRepo.all();
+  let doc = null;
+  if (params && params.id) doc = await DB.getDoc(params.id);
+  const isEdit = !!doc;
+
+  return `
+    <div class="pagehead"><h2>${isEdit ? 'Modifier le document' : 'Nouveau document'}</h2>
+      <p>${isEdit ? 'Mettez à jour les informations de votre pièce.' : 'PDF ou image, conservé localement sur votre appareil.'}</p></div>
+    <form class="card form" id="docForm">
+      <div class="field">
+        <label>Fichier ${isEdit ? '(laisser vide pour conserver l\u2019actuel)' : 'PDF ou image *'}</label>
+        <label class="dropzone" id="dropzone">
+          <div class="dz-icon">${ic('file-plus', 30)}</div>
+          <div>Glissez un fichier ici ou <strong>parcourez</strong></div>
+          <div class="dz-name" id="dzName">${isEdit && doc.fileName ? esc(doc.fileName) : ''}</div>
+        </label>
+        <input type="file" id="docFile" accept=".pdf,application/pdf,image/*" hidden>
+      </div>
+      <div class="field">
+        <label>Titre *</label>
+        <input name="title" required maxlength="120" placeholder="Ex. CNI, Attestation de travail…" value="${isEdit ? esc(doc.title) : ''}">
+      </div>
+      <div class="field">
+        <label>Catégorie</label>
+        <select name="category">
+          ${cats.map(c => '<option value="' + c.id + '" ' + (isEdit && doc.category === c.id ? 'selected' : '') + '>' + esc(c.label) + '</option>').join('')}
+        </select>
+      </div>
+      <div class="formrow">
+        <div class="field">
+          <label>Date d'émission</label>
+          <input type="date" name="issueDate" value="${isEdit ? esc(doc.issueDate || '') : ''}">
+        </div>
+        <div class="field">
+          <label>Date d'expiration</label>
+          <input type="date" name="expiryDate" value="${isEdit ? esc(doc.expiryDate || '') : ''}">
+        </div>
+      </div>
+      <div class="field">
+        <label>Notes</label>
+        <textarea name="notes" maxlength="500" placeholder="Numéro, autorité émettrice, remarques…">${isEdit ? esc(doc.notes || '') : ''}</textarea>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-outline" data-nav="${isEdit ? '#/doc/' + doc.id : '#/documents'}">Annuler</button>
+        <button type="submit" class="btn btn-primary">${isEdit ? 'Enregistrer' : 'Ajouter au coffre'}</button>
+      </div>
+    </form>
+  `;
+};
+
+function bindFormView(doc){
+  const form = $('#docForm');
+  const fileInput = $('#docFile');
+  const dz = $('#dropzone');
+  const dzName = $('#dzName');
+  let pickedFile = null;
+
+  dz.addEventListener('click', e => { e.preventDefault(); fileInput.click(); });
+  const acceptFile = file => {
+    if (!file) return false;
+    const valid = file.type === 'application/pdf' || file.type.startsWith('image/') ||
+      /\.(pdf|png|jpe?g|gif|webp|bmp|heic|heif)$/i.test(file.name);
+    if (!valid){ UI.toast('Format non accepté. Choisissez un PDF ou une image.'); return false; }
+    pickedFile = file;
+    dzName.textContent = file.name + ' (' + formatBytes(file.size) + ')';
+    return true;
+  };
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files[0]) acceptFile(fileInput.files[0]);
+  });
+  ['dragover','dragenter'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('drag'); }));
+  ['dragleave','drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('drag'); }));
+  dz.addEventListener('drop', e => {
+    const f = e.dataTransfer && e.dataTransfer.files[0];
+    if (f) acceptFile(f);
+  });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const data = {
+      id:         doc ? doc.id : undefined,
+      title:      fd.get('title') || '',
+      category:   fd.get('category'),
+      issueDate:  fd.get('issueDate') || '',
+      expiryDate: fd.get('expiryDate') || '',
+      notes:      fd.get('notes') || '',
+    };
+    if (!data.title.trim()){ UI.toast('Le titre est obligatoire.'); return; }
+    if (!doc && !pickedFile){ UI.toast('Choisissez un fichier PDF ou image.'); return; }
+
+    try {
+      const saved = await DocumentsRepo.save(data, pickedFile);
+      UI.toast(doc ? 'Document mis à jour.' : 'Document ajouté au coffre.');
+      Router.navigate('#/doc/' + saved.id);
+    } catch (err){
+      UI.toast('Enregistrement impossible : ' + (err.message || 'erreur inconnue'));
+    }
+  });
+}
+
+/* ---------- Détail d'un document ---------- */
+Views.doc = async function(params){
+  const doc = await DB.getDoc(params.id);
+  const cats = await CategoriesRepo.all();
+  if (!doc || doc.deleted) return '<div class="card empty"><div class="big">' + ic('help', 46) + '</div><strong>Document introuvable</strong></div>';
+
+  const b = expiryBadge(doc.expiryDate);
+  const isImage = (doc.mime || '').startsWith('image/');
+  const isPdf = (doc.mime || '').includes('pdf');
+  let fileURL = null;
+  if (doc.file instanceof Blob){ fileURL = URL.createObjectURL(doc.file); }
+
+  const conflictHTML = doc.syncState === 'conflict' && doc.conflictRemote ? `
+    <div class="card" style="padding:16px;border-color:var(--danger);margin-top:16px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;color:var(--danger);font-weight:800">
+        ${ic('alert', 17)} Conflit de synchronisation
+      </div>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:12px">
+        Ce document a aussi été modifié sur un autre appareil. Choisissez la version à conserver.
+      </p>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="btnKeepLocal">Garder ma version</button>
+        <button class="btn btn-outline" id="btnTakeRemote">Prendre la version distante</button>
+      </div>
+    </div>` : '';
+
+  return `
+    <div class="pagehead">
+      <button class="btn btn-ghost" data-nav="#/documents" style="padding:7px 14px;margin-bottom:12px">${ic('arrow-left', 15)} Retour</button>
+      <h2>${esc(doc.title)}</h2>
+      <p><span class="d-cat" style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;background:var(--primary-soft);color:var(--primary-deep);font-size:.75rem;font-weight:700">${CategoriesRepo.iconHTML(cats, doc.category, 12)} ${esc(CategoriesRepo.labelOf(cats, doc.category))}</span></p>
+    </div>
+
+    <div class="detail-preview">
+      ${isImage && fileURL ? '<img src="' + fileURL + '" alt="' + esc(doc.title) + '">'
+        : isPdf && fileURL ? '<iframe src="' + fileURL + '" title="Aperçu PDF"></iframe>'
+        : UI.fileIconHTML(doc)}
+    </div>
+    <div style="margin-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      ${fileURL ? '<a class="btn btn-ghost" href="' + fileURL + '" download="' + esc(doc.fileName || 'document') + '">' + ic('download', 15) + ' Enregistrer une copie</a>' : ''}
+      ${doc.needsFileDownload && doc.storagePath ? '<button class="btn btn-ghost" id="btnFetchFile">' + ic('cloud', 15) + ' Récupérer le fichier du cloud</button>' : ''}
+    </div>
+
+    <div class="section-title">Informations</div>
+    <div class="card">
+      <div class="meta-list">
+        <div class="meta-row"><span class="k">Fichier</span><span class="v">${esc(doc.fileName || '—')}</span></div>
+        <div class="meta-row"><span class="k">Taille</span><span class="v">${formatBytes(doc.size)}</span></div>
+        <div class="meta-row"><span class="k">Date d'émission</span><span class="v">${formatDate(doc.issueDate)}</span></div>
+        <div class="meta-row"><span class="k">Expiration</span>
+          <span class="v" style="display:flex;align-items:center;gap:8px">${formatDate(doc.expiryDate)} ${b ? '<span class="badge ' + b.cls + '">' + b.txt + '</span>' : ''}</span></div>
+        <div class="meta-row"><span class="k">Synchronisation</span><span class="v">${syncBadge(doc)}</span></div>
+        ${doc.syncError ? '<div class="meta-row"><span class="k">Détail</span><span class="v" style="color:var(--danger)">' + esc(doc.syncError) + '</span></div>' : ''}
+        <div class="meta-row"><span class="k">Ajouté le</span><span class="v">${formatDateTime(doc.createdAt)}</span></div>
+        <div class="meta-row"><span class="k">Modifié le</span><span class="v">${formatDateTime(doc.updatedAt)}</span></div>
+      </div>
+    </div>
+
+    ${doc.notes ? `
+    <div class="section-title">Notes</div>
+    <div class="card" style="padding:16px;font-size:.92rem;white-space:pre-wrap">${esc(doc.notes)}</div>` : ''}
+
+    ${conflictHTML}
+
+    <div class="form-actions" style="margin-top:20px">
+      <button class="btn btn-primary" data-nav="#/edit/${doc.id}">${ic('pencil', 15)} Modifier</button>
+      <button class="btn btn-danger" id="btnTrash">${ic('trash', 15)} Corbeille</button>
+    </div>
+  `;
+};
+
+async function bindDocView(){
+  const btn = $('#btnTrash');
+  if (btn) btn.onclick = async () => {
+    const ok = await UI.confirm({
+      title:'Mettre à la corbeille ?', text:'Vous pourrez le restaurer depuis la corbeille.',
+      confirmLabel:'Mettre à la corbeille', danger:true,
+    });
+    if (!ok) return;
+    const id = Router.parse().path.split('/')[1];
+    await DocumentsRepo.trash(id);
+    UI.toast('Document déplacé dans la corbeille.');
+    Router.navigate('#/documents');
+  };
+
+  const keep = $('#btnKeepLocal');
+  if (keep) keep.onclick = async () => {
+    const id = Router.parse().path.split('/')[1];
+    UI.toast('Envoi de votre version…');
+    await SyncService.resolveKeepLocal(id);
+    Router.reload();
+  };
+  const take = $('#btnTakeRemote');
+  if (take) take.onclick = async () => {
+    const id = Router.parse().path.split('/')[1];
+    UI.toast('Récupération de la version distante…');
+    await SyncService.resolveTakeRemote(id);
+    Router.reload();
+  };
+  const fetchBtn = $('#btnFetchFile');
+  if (fetchBtn) fetchBtn.onclick = async () => {
+    const id = Router.parse().path.split('/')[1];
+    const doc = await DB.getDoc(id);
+    if (doc && doc.storagePath){
+      try {
+        doc.file = await Cloud.storageDownload(doc.storagePath);
+        doc.fileSyncedAt = Date.now();
+        doc.needsFileDownload = false;
+        await DB.putDoc(doc);
+        UI.toast('Fichier récupéré.');
+        Router.reload();
+      } catch (e){
+        UI.toast('Récupération impossible : ' + e.message);
+      }
+    }
+  };
+}
+
+/* ---------- Corbeille ---------- */
+Views.trash = async function(){
+  const deleted = await DocumentsRepo.listDeleted();
+  const cats = await CategoriesRepo.all();
+  deleted.sort((a, b) => b.updatedAt - a.updatedAt);
+
+  return `
+    <div class="pagehead"><h2>Corbeille</h2><p>Les documents supprimés restent récupérables ici.</p></div>
+    ${deleted.length ? `
+      <div style="margin-bottom:14px;text-align:right">
+        <button class="btn btn-danger" id="btnEmptyTrash">Vider la corbeille</button>
+      </div>
+      <div class="card rowlist">
+        ${deleted.map(d => `
+          <div class="rowitem">
+            <span class="rowchip ${catChipClass(cats, d.category)}">${CategoriesRepo.iconHTML(cats, d.category, 17)}</span>
+            <span class="r-main">
+              <span class="r-title">${esc(d.title)}</span>
+              <span class="r-sub">${esc(CategoriesRepo.labelOf(cats, d.category))} · supprimé le ${formatDateTime(d.updatedAt)}</span>
+            </span>
+            <span class="r-right" style="flex-direction:row;gap:8px">
+              <button class="btn btn-ghost" data-restore="${d.id}" style="padding:7px 12px">Restaurer</button>
+              <button class="btn btn-danger" data-purge="${d.id}" style="padding:7px 12px">Supprimer</button>
+            </span>
+          </div>`).join('')}
+      </div>` : `
+      <div class="card empty"><div class="big">${ic('trash', 46)}</div><strong>La corbeille est vide</strong></div>`}
+  `;
+};
+
+async function bindTrashView(){
+  $$('[data-restore]').forEach(b => b.onclick = async () => {
+    await DocumentsRepo.restore(b.dataset.restore);
+    UI.toast('Document restauré.');
+    Router.reload();
+  });
+  $$('[data-purge]').forEach(b => b.onclick = async () => {
+    const ok = await UI.confirm({
+      title:'Supprimer définitivement ?', text:'Cette action est irréversible, y compris sur le cloud.',
+      confirmLabel:'Supprimer', danger:true,
+    });
+    if (!ok) return;
+    await DocumentsRepo.purge(b.dataset.purge);
+    UI.toast('Document supprimé définitivement.');
+    Router.reload();
+  });
+  const empty = $('#btnEmptyTrash');
+  if (empty) empty.onclick = async () => {
+    const ok = await UI.confirm({
+      title:'Vider la corbeille ?', text:'Tous les documents de la corbeille seront définitivement supprimés.',
+      confirmLabel:'Vider', danger:true,
+    });
+    if (!ok) return;
+    const n = await DocumentsRepo.emptyTrash();
+    UI.toast(n + ' document(s) supprimé(s).');
+    Router.reload();
+  };
+}
+
+/* ---------- Bienvenue (onboarding) ---------- */
+const WELCOME_SLIDES = [
+  { icon:'shield', title:'Bienvenue dans MON COFFRE',
+    text:'Vos documents essentiels au même endroit : identité, études, travail, santé… en sécurité sur votre appareil.' },
+  { icon:'folder', title:'Organisés et retrouvables',
+    text:'Classez par catégories, retrouvez une pièce en quelques secondes et soyez alerté avant chaque expiration.' },
+  { icon:'cloud', title:'Sur tous vos appareils',
+    text:'Connectez-vous pour synchroniser automatiquement votre coffre. Accessible hors ligne, jamais public.' },
+];
+let welcomeIndex = 0;
+
+Views.welcome = async function(){
+  return `
+    <div class="welcome">
+      <span class="w-orb o1"></span><span class="w-orb o2"></span>
+      <div id="slideHost"></div>
+      <div class="dots" id="welcomeDots"></div>
+      <div class="w-actions">
+        <button class="btn solid" id="btnWelcomeNext">Continuer</button>
+        <button class="btn ghost" id="btnWelcomeSkip">Passer</button>
+      </div>
+    </div>`;
+};
+
+function renderWelcomeSlide(){
+  const s = WELCOME_SLIDES[welcomeIndex];
+  $('#slideHost').innerHTML = `
+    <div class="w-icon">${ic(s.icon)}</div>
+    <h1>${esc(s.title)}</h1>
+    <p>${esc(s.text)}</p>`;
+  $('#welcomeDots').innerHTML = WELCOME_SLIDES.map((_, i) =>
+    '<span class="' + (i === welcomeIndex ? 'on' : '') + '"></span>').join('');
+  $('#btnWelcomeNext').textContent = welcomeIndex === WELCOME_SLIDES.length - 1 ? 'Commencer' : 'Continuer';
+}
+
+async function bindWelcomeView(){
+  const replay = await DB.kvGet('welcomeReplay', false);
+  welcomeIndex = 0;
+  renderWelcomeSlide();
+  const finish = async () => {
+    if (replay){
+      await DB.kvDelete('welcomeReplay');
+      Router.navigate('#/');
+    } else {
+      Router.navigate('#/auth');
+    }
+  };
+  $('#btnWelcomeNext').onclick = () => {
+    if (welcomeIndex < WELCOME_SLIDES.length - 1){ welcomeIndex++; renderWelcomeSlide(); }
+    else finish();
+  };
+  $('#btnWelcomeSkip').onclick = finish;
+}
+
+/* ---------- Connexion / inscription / invité ---------- */
+Views.auth = async function(){
+  return `
+    <div class="authwrap">
+      <div class="authcard">
+        <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:16px;color:var(--primary-deep);font-weight:800;letter-spacing:.5px">
+          <span style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--primary),var(--accent))">${ic('shield', 19)}</span>
+          MON COFFRE
+        </div>
+        <div class="authtabs">
+          <button id="tabSignin" class="on">Connexion</button>
+          <button id="tabSignup">Créer un compte</button>
+        </div>
+        <form id="authForm" style="display:flex;flex-direction:column;gap:12px">
+          <div id="signupExtra" hidden style="display:none;flex-direction:column;gap:12px">
+            <div class="formrow">
+              <div class="field">
+                <label>Prénom</label>
+                <input id="regFirst" type="text" autocomplete="given-name" placeholder="Pierre">
+              </div>
+              <div class="field">
+                <label>Nom</label>
+                <input id="regLast" type="text" autocomplete="family-name" placeholder="MBOM">
+              </div>
+            </div>
+            <div class="field">
+              <label>Nom d'utilisateur</label>
+              <input id="regUser" type="text" autocomplete="username" maxlength="30" placeholder="pierre.mbom">
+            </div>
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input id="authEmail" type="email" required autocomplete="email" placeholder="vous@exemple.com">
+          </div>
+          <div class="field">
+            <label>Mot de passe</label>
+            <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••••">
+          </div>
+          <button class="btn btn-primary" type="submit" id="btnAuthSubmit" style="width:100%">${ic('key', 15)} Se connecter</button>
+        </form>
+        <button class="authlink" id="btnForgot">Mot de passe oublié ?</button>
+        <div class="authsep">ou</div>
+        <button class="btn btn-outline" id="btnGuest" style="width:100%">Continuer en mode invité</button>
+        <p class="w-note" id="authNote">En mode invité, vos documents restent uniquement sur cet appareil.</p>
+      </div>
+    </div>`;
+};
+
+function bindAuthView(){
+  let mode = 'signin';
+  const tabIn = $('#tabSignin'), tabUp = $('#tabSignup');
+  const submit = $('#btnAuthSubmit');
+  const extra = $('#signupExtra');
+  const regFirst = $('#regFirst'), regLast = $('#regLast'), regUser = $('#regUser');
+
+  function setMode(m){
+    mode = m;
+    tabIn.classList.toggle('on', m === 'signin');
+    tabUp.classList.toggle('on', m === 'signup');
+    submit.innerHTML = m === 'signin' ? ic('key', 15) + ' Se connecter' : ic('user', 15) + ' Créer mon compte';
+    extra.hidden = m !== 'signup';
+    extra.style.display = m === 'signup' ? 'flex' : 'none';
+    [regFirst, regLast].forEach(i => i.required = m === 'signup');
+  }
+  tabIn.onclick = () => setMode('signin');
+  tabUp.onclick = () => setMode('signup');
+
+  $('#authForm').onsubmit = async e => {
+    e.preventDefault();
+    if (!Cloud.isConfigured()){
+      UI.toast('Synchronisation Supabase indisponible : vérifiez la configuration du projet.');
+      return;
+    }
+    const email = $('#authEmail').value.trim();
+    const password = $('#authPassword').value;
+    try {
+      if (mode === 'signup'){
+        const profile = {
+          firstName: regFirst.value.trim(),
+          lastName:  regLast.value.trim(),
+          username:  regUser.value.trim().replace(/\s+/g, '.'),
+        };
+        await saveProfileLocal(profile);
+        const r = await Cloud.signUp(email, password, {
+          first_name: profile.firstName,
+          last_name:  profile.lastName,
+          username:   profile.username,
+        });
+        if (r.needsConfirmation){
+          UI.toast('Compte créé. Confirmez votre adresse via l\u2019e-mail reçu, puis connectez-vous.');
+          setMode('signin');
+          return;
+        }
+        UI.toast('Bienvenue ' + (profile.firstName || '') + ', votre compte est prêt.');
+      } else {
+        await Cloud.signIn(email, password);
+        await syncProfileFromCloud();
+        UI.toast('Connecté.');
+      }
+      await DB.kvSet('guestMode', false);
+      await DB.kvDelete('lastPullAt'); // synchronisation complète pour ce compte
+      await SyncService.refreshStatus();
+      Router.navigate('#/');
+      SyncService.run();
+    } catch (err){
+      UI.toast('Échec : ' + err.message);
+    }
+  };
+
+  async function syncProfileFromCloud(){
+    const meta = Cloud.userMeta();
+    if (meta && (meta.first_name || meta.last_name || meta.username)){
+      await saveProfileLocal({
+        firstName: String(meta.first_name || '').trim(),
+        lastName:  String(meta.last_name || '').trim(),
+        username:  String(meta.username || '').trim(),
+      });
+    }
+  }
+
+  $('#btnForgot').onclick = async () => {
+    if (!Cloud.isConfigured()){ UI.toast('Synchronisation non configurée.'); return; }
+    const email = $('#authEmail').value.trim();
+    if (!email){ UI.toast('Saisissez votre email ci-dessus, puis touchez « Mot de passe oublié ».'); return; }
+    try {
+      await Cloud.resetPassword(email);
+      UI.toast('E-mail de réinitialisation envoyé à ' + email + '.');
+    } catch (err){
+      UI.toast('Échec : ' + err.message);
+    }
+  };
+
+  $('#btnGuest').onclick = async () => {
+    await DB.kvSet('guestMode', true);
+    await SyncService.refreshStatus();
+    UI.toast('Mode invité : vos documents restent sur cet appareil.');
+    Router.navigate('#/');
+  };
+
+  const note = $('#authNote');
+  if (note && !Cloud.isConfigured()){
+    note.textContent = 'Mode local : connexion Supabase indisponible. Vérifiez les paramètres du projet.';
+  }
+}
+
+/* ---------- Réglages ---------- */
+function cloudSectionHTML(){
+  /* 1) Connecté : compte + état de synchronisation */
+  if (Cloud.isSignedIn()){
+    const lastSync = SyncService.getLastSyncAt();
+    return `
+      <div class="card">
+        <div class="meta-list">
+          <div class="meta-row"><span class="k">Compte</span><span class="v">${esc(Cloud.userEmail())}</span></div>
+          <div class="meta-row"><span class="k">État</span><span class="v">${esc(SyncService.getLabel())}</span></div>
+          <div class="meta-row"><span class="k">Opérations en attente</span><span class="v" id="pendingCount">…</span></div>
+          <div class="meta-row"><span class="k">Dernière synchronisation</span><span class="v">${lastSync ? formatDateTime(lastSync) : '—'}</span></div>
+          ${SyncService.getLastError() ? '<div class="meta-row"><span class="k">Dernière erreur</span><span class="v" style="color:var(--danger)">' + esc(SyncService.getLastError()) + '</span></div>' : ''}
+        </div>
+      </div>
+      <div class="form-actions" style="margin-top:12px">
+        <button class="btn btn-primary" id="btnSyncNow">${ic('refresh', 15)} Synchroniser maintenant</button>
+        <button class="btn btn-outline" id="btnSignOut">${ic('log-out', 15)} Déconnexion</button>
+      </div>`;
+  }
+
+  /* 2) Configuration cloud absente du code : local uniquement */
+  if (!Cloud.isConfigured()){
+    return `
+      <div class="card" style="padding:16px">
+        <div style="display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:6px">${ic('cloud-off', 18)} Synchronisation non configurée</div>
+        <p style="font-size:.82rem;color:var(--muted)">
+          L'application fonctionne en local. Pour activer la synchronisation, renseignez
+          Exécutez le SQL de préparation dans le SQL Editor de votre projet Supabase, puis créez un compte.
+        </p>
+      </div>`;
+  }
+
+  /* 3) Invité ou déconnecté : proposer la connexion */
+  const isGuest = SyncService.getStatus() === 'local_only' && !Cloud.isSignedIn();
+  return `
+    <div class="card" style="padding:16px">
+      <div style="display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:6px">${ic('user', 18)} ${isGuest ? 'Mode invité' : 'Non connecté'}</div>
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px">
+        ${isGuest
+          ? 'Vos documents restent sur cet appareil. Connectez-vous pour les synchroniser et les retrouver sur un autre appareil.'
+          : 'Connectez-vous pour synchroniser cet appareil avec votre coffre.'}
+      </p>
+      <button class="btn btn-primary" data-nav="#/auth" style="width:100%">${ic('key', 15)} Se connecter ou créer un compte</button>
+      ${isGuest ? '<button class="btn btn-outline" id="btnLeaveGuest" style="width:100%;margin-top:10px">Quitter le mode invité</button>' : ''}
+    </div>`;
+}
+
+Views.settings = async function(){
+  const cats = await CategoriesRepo.all();
+  const activeDocs = await DocumentsRepo.listActive();
+  const removedDefaults = await DB.kvGet('removedDefaults', []);
+  const profile = await getProfile();
+  let storageInfo = '';
+  if (navigator.storage && navigator.storage.estimate){
+    try {
+      const est = await navigator.storage.estimate();
+      storageInfo = formatBytes(est.usage) + ' utilisés sur environ ' + formatBytes(est.quota) + ' disponibles';
+    } catch { storageInfo = ''; }
+  }
+
+  return `
+    <div class="pagehead"><h2>Réglages</h2><p>Apparence, synchronisation, stockage, données et catégories.</p></div>
+
+    <div class="settings-group">
+      <div class="sg-title">Profil</div>
+      <div class="card form" style="padding:18px 16px">
+        <div class="formrow">
+          <div class="field">
+            <label>Prénom</label>
+            <input id="pfFirst" type="text" autocomplete="given-name" value="${esc(profile.firstName)}" placeholder="Pierre">
+          </div>
+          <div class="field">
+            <label>Nom</label>
+            <input id="pfLast" type="text" autocomplete="family-name" value="${esc(profile.lastName)}" placeholder="MBOM">
+          </div>
+        </div>
+        <div class="field">
+          <label>Nom d'utilisateur</label>
+          <input id="pfUser" type="text" autocomplete="username" maxlength="30" value="${esc(profile.username)}" placeholder="pierre.mbom">
+        </div>
+        <button class="btn btn-primary" id="btnSaveProfile">${ic('pencil', 15)} Enregistrer le profil</button>
+        <p style="font-size:.75rem;color:var(--muted)">${Cloud.isSignedIn() ? 'Votre prénom est affiché sur l\u2019accueil et synchronisé avec votre compte.' : 'Mode invité : le profil est conservé uniquement sur cet appareil.'}</p>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="sg-title">Apparence</div>
+      <div class="card" style="padding:16px">
+        <p style="font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:12px">Palette de couleurs</p>
+        <div class="palette-row">
+          ${PALETTES.map(p => {
+            const v = PALETTE_VARS[p];
+            return '<button class="pswatch ' + (PaletteService.currentId === p ? 'active' : '') + '" data-pal="' + p + '">' +
+              '<span class="sw" style="background:linear-gradient(135deg,' + v['--primary'] + ',' + v['--accent'] + ')"></span>' +
+              '<span class="sw-label">' + esc(PALETTE_LABELS[p]) + '</span></button>';
+          }).join('')}
+        </div>
+        <button class="btn btn-outline" id="btnReplayIntro" style="width:100%;margin-top:14px">Revoir l'introduction</button>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="sg-title">Synchronisation Supabase</div>
+      <div id="cloudZone">${cloudSectionHTML()}</div>
+      <div class="form-actions" style="margin-top:12px">
+        <button class="btn btn-outline" id="btnShowSQL">${ic('info', 15)} SQL de préparation</button>
+      </div>
+      <p style="font-size:.75rem;color:var(--muted);margin-top:10px;padding:0 4px">
+        Sécurité : seule la clé publishable, intégrée au code, est utilisée.
+        La clé service_role ne doit jamais figurer dans le code client.
+        Les fichiers restent dans un bucket privé, jamais publics, et les copies locales sont toujours conservées.
+      </p>
+    </div>
+
+    <div class="settings-group">
+      <div class="sg-title">Stockage</div>
+      <div class="card">
+        <div class="meta-list">
+          <div class="meta-row"><span class="k">Mode de stockage</span><span class="v">${DB.persistent ? 'IndexedDB (persistant)' : 'Mémoire de session (aperçu)'}</span></div>
+          ${storageInfo ? '<div class="meta-row"><span class="k">Espace navigateur</span><span class="v">' + esc(storageInfo) + '</span></div>' : ''}
+          <div class="meta-row"><span class="k">Version</span><span class="v">${APP.version}</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="sg-title">Données</div>
+      <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+        <button class="btn btn-ghost" id="btnExport">${ic('download', 15)} Créer une sauvegarde complète</button>
+        <p style="font-size:.78rem;color:var(--muted)">Inclut les informations, les catégories et les fichiers PDF/images. Le fichier de sauvegarde peut être volumineux : conserve-le dans un endroit sûr.</p>
+        <label class="btn btn-outline" for="backupImport" style="width:100%;cursor:pointer">${ic('upload', 15)} Restaurer une sauvegarde</label>
+        <input type="file" id="backupImport" accept=".json,application/json" hidden>
+        <p style="font-size:.78rem;color:var(--muted)">La restauration ajoute les documents sauvegardés sans remplacer ceux déjà présents.</p>
+        <button class="btn btn-danger" id="btnWipe">Effacer toutes les données locales</button>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="sg-title">Catégories</div>
+      <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+        <div class="rowlist" style="border:1px solid var(--line);border-radius:12px">
+          ${cats.map(c => {
+            const n = activeDocs.filter(d => d.category === c.id).length;
+            return `
+            <div class="rowitem">
+              <span class="rowchip ${catChipClass(cats, c.id)}">${ic(c.icon, 17)}</span>
+              <span class="r-main">
+                <span class="r-title" style="display:flex;align-items:center;gap:8px">${esc(c.label)}${c.custom ? '<span class="badge muted" style="font-size:.62rem">Perso.</span>' : ''}</span>
+                <span class="r-sub">${n} document${n > 1 ? 's' : ''}</span>
+              </span>
+              ${c.id !== 'autres' ? '<button class="btn btn-danger" data-delcat="' + c.id + '" style="padding:7px 11px" aria-label="Supprimer la catégorie">' + ic('trash', 14) + '</button>' : ''}
+            </div>`;
+          }).join('')}
+        </div>
+        ${removedDefaults.length ? '<button class="btn btn-outline" id="btnResetCats">Rétablir les catégories d\u2019origine</button>' : ''}
+        <form id="addCatForm" style="display:flex;flex-direction:column;gap:10px">
+          <input name="label" placeholder="Nom de la nouvelle catégorie…" required maxlength="40"
+            style="border:1.5px solid var(--line);border-radius:12px;padding:10px 13px">
+          <div>
+            <p style="font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:8px">Icône de la catégorie</p>
+            <div class="iconpicker" id="iconPicker">
+              ${PICKER_ICONS.map(n => '<button type="button" class="ipick' + (n === 'folder' ? ' active' : '') + '" data-icon="' + n + '" aria-label="' + n + '">' + ic(n, 19) + '</button>').join('')}
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">${ic('plus', 15)} Créer la catégorie</button>
+        </form>
+      </div>
+    </div>
+  `;
+};
+
+async function bindSettingsView(){
+  /* Palettes */
+  $$('[data-pal]').forEach(b => b.onclick = () => {
+    PaletteService.apply(b.dataset.pal);
+    Router.reload();
+  });
+
+  /* Profil : prénom, nom, nom d'utilisateur */
+  const btnSaveProfile = $('#btnSaveProfile');
+  if (btnSaveProfile) btnSaveProfile.onclick = async () => {
+    const p = {
+      firstName: $('#pfFirst').value.trim(),
+      lastName:  $('#pfLast').value.trim(),
+      username:  $('#pfUser').value.trim().replace(/\s+/g, '.'),
+    };
+    await saveProfileLocal(p);
+    if (Cloud.isSignedIn()){
+      try {
+        await Cloud.updateUserMeta({ first_name:p.firstName, last_name:p.lastName, username:p.username });
+        UI.toast('Profil enregistré et synchronisé.');
+      } catch (e){
+        UI.toast('Profil enregistré localement (synchronisation du profil en attente : ' + e.message + ').');
+      }
+    } else {
+      UI.toast('Profil enregistré.');
+    }
+    Router.reload();
+  };
+
+  /* Revoir l'animation d'introduction */
+  const replayBtn = $('#btnReplayIntro');
+  if (replayBtn) replayBtn.onclick = async () => {
+    await DB.kvSet('welcomeReplay', true);
+    Router.navigate('#/welcome');
+  };
+
+  /* --- Cloud : SQL de préparation --- */
+  const sqlBtn = $('#btnShowSQL');
+  if (sqlBtn) sqlBtn.onclick = () => {
+    const root = $('#modalRoot');
+    root.innerHTML = `
+      <div class="modal">
+        <h3>SQL de préparation Supabase</h3>
+        <p>À exécuter une fois dans le SQL Editor de votre projet : table, RLS stricte par utilisateur et bucket privé.</p>
+        <div class="sqlbox">${esc(SETUP_SQL)}</div>
+        <div class="m-actions" style="margin-top:14px">
+          <button class="btn btn-outline" data-act="close">Fermer</button>
+          <button class="btn btn-primary" data-act="copy">Copier le SQL</button>
+        </div>
+      </div>`;
+    root.querySelector('[data-act=close]').onclick = () => UI.closeModal();
+    root.querySelector('[data-act=copy]').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(SETUP_SQL);
+        UI.toast('SQL copié.');
+      } catch {
+        UI.toast('Copie impossible : sélectionnez le texte manuellement.');
+      }
+    };
+  };
+
+  /* --- Cloud : compte connecté --- */
+  const syncNow = $('#btnSyncNow');
+  if (syncNow) syncNow.onclick = async () => {
+    UI.toast('Synchronisation en cours…');
+    await SyncService.run();
+    Router.reload();
+  };
+  const signOutBtn = $('#btnSignOut');
+  if (signOutBtn) signOutBtn.onclick = async () => {
+    const ok = await UI.confirm({
+      title:'Se déconnecter ?', text:'Vos documents restent sur cet appareil et sur le cloud.',
+      confirmLabel:'Se déconnecter',
+    });
+    if (!ok) return;
+    await Cloud.signOut();
+    await SyncService.refreshStatus();
+    UI.toast('Déconnecté.');
+    Router.navigate('#/welcome');
+  };
+
+  /* Quitter le mode invité */
+  const leaveGuest = $('#btnLeaveGuest');
+  if (leaveGuest) leaveGuest.onclick = async () => {
+    const ok = await UI.confirm({
+      title:'Quitter le mode invité ?', text:'Vous pourrez vous connecter ou créer un compte. Vos documents locaux sont conservés.',
+      confirmLabel:'Continuer',
+    });
+    if (!ok) return;
+    await DB.kvSet('guestMode', false);
+    Router.navigate('#/welcome');
+  };
+
+  /* Compteur d'opérations en attente */
+  const pendingEl = $('#pendingCount');
+  if (pendingEl) pendingEl.textContent = String(await SyncService.queueCount());
+
+  /* --- Sauvegarde complète et restauration --- */
+  const blobToBase64 = blob => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+    reader.onerror = () => reject(reader.error || new Error('Lecture du fichier impossible.'));
+    reader.readAsDataURL(blob);
+  });
+  const base64ToBlob = (value, mime) => {
+    const raw = atob(value);
+    const bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    return new Blob([bytes], { type:mime || 'application/octet-stream' });
+  };
+
+  const exp = $('#btnExport');
+  if (exp) exp.onclick = async () => {
+    try {
+      exp.disabled = true;
+      exp.textContent = 'Préparation de la sauvegarde…';
+      const docs = await DB.allDocs();
+      const packed = [];
+      for (const d of docs){
+        const { file, ...meta } = d;
+        packed.push({
+          ...meta,
+          fileBase64: file instanceof Blob ? await blobToBase64(file) : null,
+          fileMime: file instanceof Blob ? (file.type || d.mime || 'application/octet-stream') : null,
+        });
+      }
+      const payload = {
+        app: APP.name, format:'mon-coffre-backup', backupVersion:1,
+        exportedAt:new Date().toISOString(),
+        palette:PaletteService.currentId,
+        customCategories:await DB.kvGet('customCategories', []),
+        removedDefaults:await DB.kvGet('removedDefaults', []),
+        documents:packed,
+      };
+      const url = URL.createObjectURL(new Blob([JSON.stringify(payload)], { type:'application/json' }));
+      const a = document.createElement('a');
+      a.href = url; a.download = 'mon-coffre-sauvegarde-' + new Date().toISOString().slice(0,10) + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      UI.toast('Sauvegarde complète créée.');
+    } catch (err){
+      UI.toast('Sauvegarde impossible : ' + (err.message || 'erreur inconnue'));
+    } finally {
+      exp.disabled = false;
+      exp.innerHTML = ic('download', 15) + ' Créer une sauvegarde complète';
+    }
+  };
+
+  const backupInput = $('#backupImport');
+  if (backupInput) backupInput.onchange = async () => {
+    const file = backupInput.files && backupInput.files[0];
+    if (!file) return;
+    try {
+      const raw = await file.text();
+      const payload = JSON.parse(raw);
+      if (!payload || payload.format !== 'mon-coffre-backup' || !Array.isArray(payload.documents)){
+        throw new Error('Ce fichier ne correspond pas à une sauvegarde MON COFFRE V3.');
+      }
+      const ok = await UI.confirm({
+        title:'Restaurer cette sauvegarde ?',
+        text:payload.documents.length + ' document(s) seront ajoutés. Les documents déjà présents seront conservés.',
+        confirmLabel:'Restaurer',
+      });
+      if (!ok){ backupInput.value = ''; return; }
+
+      let restored = 0;
+      for (const item of payload.documents){
+        const { fileBase64, fileMime, ...meta } = item;
+        const id = uid(); // restauration comme copie indépendante, sans écraser un document existant
+        const now = Date.now();
+        const restoredDoc = {
+          ...meta, id,
+          file: fileBase64 ? base64ToBlob(fileBase64, fileMime || meta.mime) : null,
+          storagePath:'',
+          cloudVersion:null,
+          remoteUpdatedAt:null,
+          fileUpdatedAt:fileBase64 ? now : 0,
+          fileSyncedAt:0,
+          needsFileDownload:false,
+          conflictRemote:null,
+          deleted:!!meta.deleted,
+          createdAt:now,
+          updatedAt:now,
+          syncState:Cloud.isConfigured() ? 'pending' : 'local_only',
+          syncError:'',
+        };
+        await DB.putDoc(restoredDoc);
+        if (Cloud.isConfigured()) await SyncService.enqueue(id, 'upsert');
+        restored++;
+      }
+      if (Array.isArray(payload.customCategories)) await DB.kvSet('customCategories', payload.customCategories);
+      if (Array.isArray(payload.removedDefaults)) await DB.kvSet('removedDefaults', payload.removedDefaults);
+      if (payload.palette && PALETTES.includes(payload.palette)) await PaletteService.apply(payload.palette);
+      if (Cloud.isConfigured() && Cloud.isSignedIn()) SyncService.kick();
+      UI.toast(restored + ' document(s) restauré(s).');
+      Router.reload();
+    } catch (err){
+      UI.toast('Restauration impossible : ' + (err.message || 'fichier invalide'));
+    } finally {
+      backupInput.value = '';
+    }
+  };
+
+  /* --- Effacement local --- */
+  const wipe = $('#btnWipe');
+  if (wipe) wipe.onclick = async () => {
+    const ok = await UI.confirm({
+      title:'Tout effacer ?', text:'Les documents et réglages locaux seront supprimés de cet appareil. Le cloud n\u2019est pas modifié.',
+      confirmLabel:'Tout effacer', danger:true,
+    });
+    if (!ok) return;
+    await DB.clearAll();
+    UI.thumbUrls.forEach(u => URL.revokeObjectURL(u));
+    UI.thumbUrls.clear();
+    await Cloud.load(); // la configuration cloud est effacée avec le reste
+    await SyncService.refreshStatus();
+    UI.toast('Données locales effacées.');
+    Router.navigate('#/');
+    Router.reload();
+  };
+
+  /* --- Catégories --- */
+  let selectedIcon = 'folder';
+  const picker = $('#iconPicker');
+  if (picker) picker.querySelectorAll('.ipick').forEach(b => b.onclick = () => {
+    selectedIcon = b.dataset.icon;
+    picker.querySelectorAll('.ipick').forEach(x => x.classList.toggle('active', x === b));
+  });
+
+  const addForm = $('#addCatForm');
+  if (addForm) addForm.onsubmit = async e => {
+    e.preventDefault();
+    const label = new FormData(addForm).get('label');
+    const id = await CategoriesRepo.add(label, selectedIcon);
+    if (id){ UI.toast('Catégorie créée.'); Router.reload(); }
+  };
+
+  $$('[data-delcat]').forEach(b => b.onclick = async () => {
+    const ok = await UI.confirm({
+      title:'Supprimer cette catégorie ?', text:'Elle disparaîtra de l\u2019interface. Vos documents ne sont pas supprimés.',
+      confirmLabel:'Supprimer', danger:true,
+    });
+    if (!ok) return;
+    const res = await CategoriesRepo.remove(b.dataset.delcat);
+    UI.toast(res.msg);
+    if (res.ok) Router.reload();
+  });
+
+  const resetBtn = $('#btnResetCats');
+  if (resetBtn) resetBtn.onclick = async () => {
+    await CategoriesRepo.resetDefaults();
+    UI.toast('Catégories d\u2019origine rétablies.');
+    Router.reload();
+  };
+}
+
+/* ============ 10. ROUTER ============ */
+const Router = {
+  parse(){
+    const hash = location.hash || '#/';
+    const parts = hash.replace(/^#\//, '').split('?');
+    const params = Object.fromEntries(new URLSearchParams(parts[1] || ''));
+    return { path: parts[0] || '', params };
+  },
+
+  async render(keepScroll){
+    const scrollY = keepScroll ? window.scrollY : 0;
+    const parsed = this.parse();
+    const path = parsed.path, params = parsed.params;
+    const view = $('#view');
+    const seg = path.split('/');
+    const p0 = seg[0], p1 = seg[1];
+
+    /* Garde d'accès : onboarding/connexion tant que l'utilisateur n'est
+       ni connecté ni en mode invité. Écrans pleine page sans navigation. */
+    const bare = (p0 === 'welcome' || p0 === 'auth');
+    document.body.dataset.chrome = bare ? 'bare' : 'app';
+    const guest = await DB.kvGet('guestMode', false);
+    const replay = await DB.kvGet('welcomeReplay', false);
+    if (!bare && Cloud.isConfigured() && !Cloud.isSignedIn() && !guest){
+      location.hash = '#/welcome';
+      return;
+    }
+    if (bare && (Cloud.isSignedIn() || guest) && !replay){
+      location.hash = '#/';
+      return;
+    }
+
+    const activeMap = { '':'#/', 'documents':'#/documents', 'trash':'#/trash', 'settings':'#/settings', 'add':'#/add', 'edit':'#/add', 'doc':'#/documents' };
+    const active = activeMap[p0] || '#/';
+    $$('#bottomnav .navitem, #sidebar .sideitem').forEach(el => {
+      el.classList.toggle('active', el.dataset.nav === active);
+    });
+
+    try {
+      switch (p0){
+        case '':
+          view.innerHTML = await Views.dashboard(); break;
+        case 'documents':
+          view.innerHTML = await Views.documents(params);
+          renderDocList();
+          this.bindDocuments(); break;
+        case 'add':
+          view.innerHTML = await Views.form({}); bindFormView(null); break;
+        case 'edit':
+          view.innerHTML = await Views.form({ id: p1 });
+          bindFormView(await DB.getDoc(p1) || null); break;
+        case 'doc':
+          view.innerHTML = await Views.doc({ id: p1 }); bindDocView(); break;
+        case 'trash':
+          view.innerHTML = await Views.trash(); bindTrashView(); break;
+        case 'welcome':
+          view.innerHTML = await Views.welcome(); bindWelcomeView(); break;
+        case 'auth':
+          view.innerHTML = await Views.auth(); bindAuthView(); break;
+        case 'settings':
+          view.innerHTML = await Views.settings(); bindSettingsView(); break;
+        default:
+          view.innerHTML = '<div class="card empty"><div class="big">' + ic('compass', 46) + '</div><strong>Page introuvable</strong></div>';
+      }
+    } catch (err){
+      view.innerHTML = '<div class="card empty"><div class="big">' + ic('alert', 46) + '</div><strong>Une erreur est survenue</strong><br>' + esc(err.message) + '</div>';
+    }
+    UI.refreshSyncPill();
+    window.scrollTo(0, scrollY);
+  },
+
+  bindDocuments(){
+    const search = $('#docSearch');
+    if (search) search.addEventListener('input', () => { docState.q = search.value; renderDocList(); });
+    if (search && focusDocSearchNext){ focusDocSearchNext = false; search.focus(); }
+    $$('#catChips .chip').forEach(ch => ch.onclick = () => {
+      docState.cat = ch.dataset.cat;
+      $$('#catChips .chip').forEach(c => c.classList.toggle('active', c === ch));
+      renderDocList();
+    });
+    const sort = $('#docSort');
+    if (sort) sort.addEventListener('change', () => { docState.sort = sort.value; renderDocList(); });
+  },
+
+  navigate(hash){ location.hash = hash; },
+  /** Re-rend la vue courante en conservant la position de défilement. */
+  reload(){ this.render(true); },
+};
+
+/* Délégation globale des navigations par data-nav */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-nav]');
+  if (!el) return;
+  e.preventDefault();
+  UI.closeModal();
+  Router.navigate(el.dataset.nav);
+});
+
+window.addEventListener('hashchange', () => Router.render());
+
+/* Démarrage */
+(async function boot(){
+  await DB.init();
+  await PaletteService.init();
+  await Cloud.load();
+  SyncService.init();
+  Router.render();
+})();
+</script>
+</body>
+</html>
