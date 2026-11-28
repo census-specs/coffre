@@ -4,38 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5" id="metaTheme">
-<title>MON COFFRE V3 — Mes documents essentiels</title>
+<title>MON COFFRE — Mes documents essentiels</title>
 <link id="appManifest" rel="manifest">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233730a3'/%3E%3Cstop offset='.55' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M256 96l120 51v86c0 78-51 138-120 171-69-33-120-93-120-171v-86z' fill='none' stroke='%23fff' stroke-width='28' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M204 252l36 36 68-76' fill='none' stroke='%23fff' stroke-width='28' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MON COFFRE">
+<meta name="description" content="MON COFFRE : vos documents essentiels, classés, protégés par code et synchronisés.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================
-   MON COFFRE — Feuille de style (mobile-first)
-   Les couleurs sont pilotées par des variables CSS, ce qui
-   permet de changer de palette depuis les réglages.
+   MON COFFRE 1.0 — Design system « Professional Clean Storage »
+   Fond clair stable, surfaces blanches, bordures fines,
+   arrondis uniformes, ombres minimales, une seule typographie.
    ========================================================== */
 :root{
-  /* Palette par défaut : Indigo violet (remplacée par JS au besoin) */
-  --primary:#4f46e5;
-  --primary-deep:#3730a3;
-  --accent:#8b5cf6;
-  --primary-soft:#eef2ff;
-  --accent-soft:#ede9fe;
+  --bg:#F7F8FA;
+  --surface:#FFFFFF;
+  --primary:#4F46E5;
+  --primary-deep:#3730A3;
+  --accent:#6366F1;
+  --primary-soft:#EEF2FF;
+  --accent-soft:#EEF2FF;
   --tint:79,70,229;
-  --bg:#f5f6fc;
-  --ink:#211d47;
-  --muted:#6f6c8f;
-  --line:#e8e7f4;
-  --card:#ffffff;
-  --danger:#e11d48;
-  --danger-soft:#ffe4e9;
-  --warn:#b45309;
-  --warn-soft:#fef3c7;
-  --ok:#047857;
-  --ok-soft:#d1fae5;
-  --radius:16px;
-  --shadow:0 1px 2px rgba(33,29,71,.05),0 8px 24px rgba(var(--tint),.08);
+  --ink:#202938;
+  --muted:#64748B;
+  --line:#E5E7EB;
+  --danger:#DC2626;
+  --danger-soft:#FEF2F2;
+  --warn:#D97706;
+  --warn-soft:#FFFBEB;
+  --ok:#15803D;
+  --ok-soft:#F0FDF4;
+  --radius:12px;
+  --radius-lg:16px;
   --nav-h:64px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -44,35 +50,29 @@ body{
   font-family:'Noto Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   background:var(--bg);color:var(--ink);
   min-height:100vh;font-size:15px;line-height:1.5;
-  transition:background .25s;
+  -webkit-font-smoothing:antialiased;
 }
+h1,h2,h3{letter-spacing:-.01em}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;-webkit-tap-highlight-color:transparent}
 button:focus{outline:none}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2.5px solid var(--primary);outline-offset:2px;border-radius:10px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:8px}
 input,select,textarea{font-family:inherit;font-size:1rem;color:var(--ink)}
 a{color:var(--primary);text-decoration:none}
 img{max-width:100%}
 svg{flex:none}
 
 /* ---------- Bannière mode aperçu ---------- */
-.preview-banner{
-  background:#fff7ed;color:#9a3412;border-bottom:1px solid #fed7aa;
-  padding:8px 16px;font-size:.82rem;text-align:center;
-}
+.preview-banner{background:#FFFBEB;color:#92400E;border-bottom:1px solid #FDE68A;padding:8px 16px;font-size:.82rem;text-align:center}
 
 /* ---------- Structure ---------- */
 #topbar{
   position:sticky;top:0;z-index:40;
   display:flex;align-items:center;gap:10px;
   padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));
-  background:rgba(255,255,255,.88);backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
+  background:var(--surface);border-bottom:1px solid var(--line);
 }
-#topbar .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
-#topbar .brand .logo{
-  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;
-  background:linear-gradient(135deg,var(--primary),var(--accent));
-}
+#topbar .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+#topbar .brand .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;background:var(--primary)}
 #topbar .spacer{flex:1}
 main#view{max-width:1080px;margin:0 auto;padding:20px 16px calc(var(--nav-h) + 40px + env(safe-area-inset-bottom))}
 
@@ -81,20 +81,19 @@ main#view{max-width:1080px;margin:0 auto;padding:20px 16px calc(var(--nav-h) + 4
   position:fixed;left:0;right:0;bottom:0;z-index:50;height:calc(var(--nav-h) + env(safe-area-inset-bottom));
   padding-bottom:env(safe-area-inset-bottom);
   display:flex;justify-content:space-around;align-items:center;
-  background:rgba(255,255,255,.95);backdrop-filter:blur(12px);
-  border-top:1px solid var(--line);
+  background:var(--surface);border-top:1px solid var(--line);
 }
 #bottomnav .navitem{
-  flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
-  font-size:.68rem;font-weight:600;color:var(--muted);padding:8px 0;
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:.67rem;font-weight:600;color:var(--muted);padding:8px 0;
 }
 #bottomnav .navitem svg{width:22px;height:22px}
 #bottomnav .navitem.active{color:var(--primary)}
 #bottomnav .navadd{flex:0 0 72px;position:relative;display:flex;justify-content:center}
 #bottomnav .navadd .fab{
-  position:absolute;top:-20px;width:48px;height:48px;border-radius:15px;
-  background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;
-  display:grid;place-items:center;box-shadow:0 8px 20px rgba(var(--tint),.4);
+  position:absolute;top:-18px;width:48px;height:48px;border-radius:14px;
+  background:var(--primary);color:#fff;display:grid;place-items:center;
+  box-shadow:0 4px 12px rgba(79,70,229,.30);
 }
 #bottomnav .navadd .fab svg{width:22px;height:22px}
 
@@ -102,174 +101,172 @@ main#view{max-width:1080px;margin:0 auto;padding:20px 16px calc(var(--nav-h) + 4
 #sidebar{display:none}
 @media (min-width:960px){
   #topbar{display:none}
-  main#view{margin-left:250px;padding-top:32px}
+  main#view{margin-left:250px;padding-top:36px;padding-bottom:56px}
   #sidebar{
-    display:flex;flex-direction:column;gap:6px;position:fixed;inset:0 auto 0 0;width:250px;
-    background:linear-gradient(180deg,var(--primary-deep),#1e1b4b);color:#e0e7ff;
-    padding:28px 16px;z-index:60;
+    display:flex;flex-direction:column;gap:4px;position:fixed;inset:0 auto 0 0;width:250px;
+    background:var(--surface);border-right:1px solid var(--line);
+    padding:28px 16px;z-index:60;color:var(--ink);
   }
-  #sidebar .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px;margin-bottom:28px;padding:0 8px}
-  #sidebar .brand .logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.18)}
+  #sidebar .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px;margin-bottom:28px;padding:0 8px;color:var(--ink)}
+  #sidebar .brand .logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--primary);color:#fff}
   #sidebar .sideitem{
-    display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;
-    font-weight:600;color:#c7d2fe;font-size:.95rem;text-align:left;width:100%;
+    display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;
+    font-weight:600;color:var(--muted);font-size:.95rem;text-align:left;width:100%;
   }
   #sidebar .sideitem svg{width:20px;height:20px}
-  #sidebar .sideitem:hover{background:rgba(255,255,255,.08)}
-  #sidebar .sideitem.active{background:rgba(255,255,255,.16);color:#fff}
+  #sidebar .sideitem:hover{background:#F1F3F7;color:var(--ink)}
+  #sidebar .sideitem.active{background:var(--primary-soft);color:var(--primary-deep)}
   #sidebar .sidebtn{
-    margin-top:18px;padding:13px;border-radius:14px;font-weight:700;color:#fff;
-    background:linear-gradient(135deg,var(--accent),var(--primary));
-    display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(0,0,0,.25);
+    margin-top:18px;padding:13px;border-radius:var(--radius);font-weight:700;color:#fff;background:var(--primary);
+    display:flex;align-items:center;justify-content:center;gap:8px;
   }
-  #sidebar .sidefoot{margin-top:auto;font-size:.75rem;color:#a5b4fc;padding:0 8px}
+  #sidebar .sidebtn:hover{background:var(--primary-deep)}
+  #sidebar .sidefoot{margin-top:auto;font-size:.75rem;color:var(--muted);padding:0 8px}
   #bottomnav{display:none}
 }
 
 /* ---------- Pilule de synchro ---------- */
 .sync-pill{
-  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
-  font-size:.75rem;font-weight:700;background:var(--primary-soft);color:var(--primary-deep);
+  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
+  font-size:.74rem;font-weight:700;background:#F1F3F7;color:var(--muted);border:1px solid var(--line);
 }
-.sync-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.sync-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
 .sync-pill .dot.warn{background:var(--warn)}
 .sync-pill .dot.err{background:var(--danger)}
-.sync-pill .dot.off{background:var(--muted)}
+.sync-pill .dot.off{background:#94A3B8}
 
 /* ---------- Composants ---------- */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-/* États de sélection / appui homogènes sur toute l'application */
-.foldercard:active,.doccard:active{transform:scale(.98)}
-.rowitem:active{background:var(--primary-soft)}
-.chip{transition:transform .1s,background .15s,border-color .15s,color .15s}
-.chip:active{transform:scale(.94)}
-.doccard,.foldercard,.rowitem,.btn{transition:transform .12s,box-shadow .15s,background .15s}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:0 1px 2px rgba(32,41,56,.04)}
+.rowitem:active{background:#F7F8FA}
+.chip{transition:background .12s,border-color .12s,color .12s}
+.chip:active{transform:scale(.97)}
+.doccard,.rowitem,.btn{transition:background .12s,border-color .12s,box-shadow .12s,transform .12s}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:11px 18px;border-radius:12px;font-weight:700;font-size:.92rem;
+  padding:11px 18px;border-radius:var(--radius);font-weight:700;font-size:.92rem;min-height:44px;
 }
 .btn svg{width:17px;height:17px}
-.btn-primary{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;box-shadow:0 6px 16px rgba(var(--tint),.3)}
-.btn-ghost{background:var(--primary-soft);color:var(--primary-deep)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-deep)}
+.btn-primary:active{transform:scale(.98)}
+.btn-ghost{background:#F1F3F7;color:var(--ink)}
+.btn-ghost:hover{background:#E8EBF0}
 .btn-danger{background:var(--danger-soft);color:var(--danger)}
-.btn-outline{border:1.5px solid var(--line);color:var(--muted);background:#fff}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px;font-size:1.02rem;font-weight:800}
-.section-title .more{font-size:.8rem;font-weight:600;color:var(--primary)}
+.btn-danger:hover{background:#FEE2E2}
+.btn-outline{border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.btn-outline:hover{border-color:#CBD5E1;background:#F9FAFB}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px;font-size:1rem;font-weight:800}
+.section-title .more{font-size:.8rem;font-weight:700;color:var(--primary)}
 .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700}
 .badge.red{background:var(--danger-soft);color:var(--danger)}
 .badge.amber{background:var(--warn-soft);color:var(--warn)}
 .badge.green{background:var(--ok-soft);color:var(--ok)}
-.badge.muted{background:#f1f0f8;color:var(--muted)}
+.badge.muted{background:#F1F3F7;color:var(--muted)}
 .empty{text-align:center;padding:48px 20px;color:var(--muted)}
-.empty .big{color:var(--primary);opacity:.55;margin-bottom:10px}
+.empty .big{color:#CBD5E1;margin-bottom:10px}
 
 /* ---------- Couleurs de pastilles de catégorie ---------- */
-.ci0{background:#eef2ff;color:#4f46e5}
-.ci1{background:#e0f2fe;color:#0369a1}
-.ci2{background:#d1fae5;color:#047857}
-.ci3{background:#fef3c7;color:#b45309}
-.ci4{background:#ffe4e6;color:#be123c}
-.ci5{background:#f3e8ff;color:#7e22ce}
+.ci0{background:#EEF2FF;color:#4F46E5}
+.ci1{background:#E0F2FE;color:#0369A1}
+.ci2{background:#D1FAE5;color:#047857}
+.ci3{background:#FEF3C7;color:#B45309}
+.ci4{background:#FFE4E6;color:#BE123C}
+.ci5{background:#F3E8FF;color:#7E22CE}
 
 /* ---------- Tableau de bord ---------- */
-.hero{
-  position:relative;overflow:hidden;border-radius:22px;color:#fff;
-  background:linear-gradient(120deg,var(--primary-deep),var(--primary) 55%,var(--accent));
-  padding:24px 22px;box-shadow:0 14px 34px rgba(var(--tint),.35);
+.dashhead h1{font-size:1.45rem;font-weight:800}
+.dashhead .sub{color:var(--muted);font-size:.9rem;margin-top:3px}
+.dashhead .meta{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.statstrip{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+  margin-top:18px;overflow:hidden;box-shadow:0 1px 2px rgba(32,41,56,.04);
 }
-.hero::after{
-  content:'';position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;
-  background:rgba(255,255,255,.12);
+.statstrip .st{padding:15px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;position:relative}
+.statstrip .st + .st::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:1px;background:var(--line)}
+.statstrip .st-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;margin-bottom:7px}
+.statstrip .st-ic svg{width:16px;height:16px}
+.statstrip .s-value{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1}
+.statstrip .s-label{font-size:.7rem;color:var(--muted);font-weight:600}
+
+/* ---------- Dossiers ---------- */
+.foldergrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 14px;margin-top:4px}
+@media (min-width:700px){.foldergrid{grid-template-columns:repeat(auto-fill,minmax(172px,1fr))}}
+/* Représentation CSS d'un dossier physique : onglet + corps arrondi. */
+.folder{
+  position:relative;border:none;margin-top:9px;cursor:pointer;text-align:left;
+  background:var(--fc);border-radius:6px 14px 14px 14px;
+  padding:18px 14px 14px;display:flex;flex-direction:column;gap:9px;
+  transition:transform .12s,box-shadow .12s;
+  box-shadow:0 1px 2px rgba(32,41,56,.06);
 }
-.hero::before{
-  content:'';position:absolute;right:30px;bottom:-90px;width:160px;height:160px;border-radius:50%;
-  background:rgba(255,255,255,.08);
+.folder::before{
+  content:'';position:absolute;top:-9px;left:0;width:52%;height:18px;
+  background:var(--fc);border-radius:12px 18px 0 0;
 }
-.hero h1{font-size:1.35rem;font-weight:800;position:relative;z-index:1}
-.hero p{opacity:.85;font-size:.88rem;margin-top:4px;position:relative;z-index:1}
-.hero .hero-actions{margin-top:18px;display:flex;gap:10px;position:relative;z-index:1}
-.hero .hero-actions .btn{background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(4px)}
-.hero .hero-actions .btn.solid{background:#fff;color:var(--primary-deep)}
-.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
-@media (min-width:700px){.statgrid{grid-template-columns:repeat(4,1fr)}}
-.stat{padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;position:relative;isolation:isolate;overflow:hidden;min-height:110px}
-/* Filigrane : grande icône décorative, entièrement contenue dans la carte */
-.wm{position:absolute;z-index:-1;pointer-events:none;opacity:.15}
-.wm svg{width:100%;height:100%}
-.stat .wm{right:14px;bottom:14px;width:64px;height:64px}
-.stat .s-value{font-size:1.5rem;font-weight:800;letter-spacing:-.5px}
-.stat .s-label{font-size:.76rem;color:var(--muted);font-weight:600}
-.foldergrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-@media (min-width:700px){.foldergrid{grid-template-columns:repeat(4,1fr)}}
-/* Carte catégorie façon vrai dossier : onglet, feuilles qui dépassent,
-   volet avant en verre dépoli avec libellé et nombre. */
-.foldercard{
-  position:relative;border:none;border-radius:18px;min-height:132px;padding:0;cursor:pointer;
-  background:linear-gradient(155deg,var(--fg1),var(--fg2));
-  overflow:hidden;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;
-  transition:transform .15s,box-shadow .15s;
+.folder::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;background:rgba(255,255,255,.65);
 }
-.foldercard:hover{transform:translateY(-3px)}
-.foldercard:active{transform:scale(.98)}
-.foldercard .f-tab{position:absolute;top:0;left:14px;width:56px;height:14px;background:var(--fg1);border-radius:9px 9px 0 0;opacity:.85}
-.foldercard .f-peek{position:absolute;top:20px;left:0;right:0;height:54px}
-.foldercard .f-peek i{position:absolute;top:0;left:19%;width:62%;height:100%;background:#fff;border-radius:9px;box-shadow:0 4px 12px rgba(15,10,60,.18)}
-.foldercard .f-peek i:nth-child(1){transform:rotate(-8deg) translateX(-11%);opacity:.5}
-.foldercard .f-peek i:nth-child(2){transform:rotate(5deg) translateX(10%);opacity:.72}
-.foldercard .f-peek i:nth-child(3){transform:rotate(-1deg);opacity:.95}
-.foldercard .f-flap{
-  position:relative;z-index:1;margin:0 9px 9px;border-radius:13px;padding:11px 13px;color:#fff;
-  background:rgba(255,255,255,.26);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
-  border:1px solid rgba(255,255,255,.38);display:flex;flex-direction:column;gap:2px;
+.folder:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(32,41,56,.10)}
+.folder:active{transform:scale(.98)}
+.folder .fold-ic{
+  width:36px;height:36px;border-radius:10px;background:var(--surface);color:var(--fa);
+  display:grid;place-items:center;box-shadow:0 1px 2px rgba(32,41,56,.08);
 }
-.foldercard .f-name{font-weight:800;font-size:.86rem;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;text-shadow:0 1px 2px rgba(15,10,60,.22);white-space:nowrap;overflow:hidden}
-.foldercard .f-name svg{flex:none;width:13px;height:13px;opacity:.9}
-.foldercard .f-name span{overflow:hidden;text-overflow:ellipsis}
-.foldercard .f-count{font-size:.72rem;font-weight:700;opacity:.85}
+.folder .fold-ic svg{width:18px;height:18px}
+.folder .fold-name{font-weight:700;font-size:.9rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.folder .fold-count{font-size:.75rem;color:var(--muted);font-weight:600}
+
+/* ---------- Listes de lignes ---------- */
 .rowlist{display:flex;flex-direction:column}
 .rowitem{
   display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);
   width:100%;text-align:left;background:none;
 }
 .rowitem:last-child{border-bottom:none}
-.rowchip{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.rowchip{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
 .rowchip svg{width:17px;height:17px}
+.filechip{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;overflow:hidden;flex:none}
+.filechip svg{width:19px;height:19px}
+.filechip img{width:100%;height:100%;object-fit:cover}
 .rowitem .r-main{flex:1;min-width:0}
 .rowitem .r-title{font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rowitem .r-sub{font-size:.76rem;color:var(--muted)}
-.rowitem .r-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.rowitem .r-sub{font-size:.75rem;color:var(--muted);margin-top:1px}
+.rowitem .r-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
 
-/* ---------- Documents ---------- */
+/* ---------- Bibliothèque ---------- */
 .toolbar{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.toolrow{display:flex;align-items:center;gap:10px;justify-content:space-between}
 .searchbox{
-  display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);
-  border-radius:14px;padding:11px 14px;
+  display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:11px 14px;
 }
-.searchbox:focus-within{border-color:var(--primary)}
+.searchbox:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,70,229,.10)}
 .searchbox svg{width:18px;height:18px;color:var(--muted)}
-.searchbox input{border:none;outline:none;flex:1;background:none}
+.searchbox input{border:none;outline:none;flex:1;background:none;min-width:0}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{
   flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:.8rem;font-weight:700;
-  background:#fff;border:1.5px solid var(--line);color:var(--muted);white-space:nowrap;
+  background:var(--surface);border:1px solid var(--line);color:var(--muted);white-space:nowrap;
 }
 .chip svg{width:14px;height:14px}
 .chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
-.docgrid{display:grid;grid-template-columns:1fr;gap:12px}
-@media (min-width:600px){.docgrid{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:960px){.docgrid{grid-template-columns:repeat(3,1fr)}}
-.doccard{overflow:hidden;display:flex;flex-direction:column;text-align:left;transition:transform .15s;padding:0}
-.doccard:hover{transform:translateY(-3px)}
-/* En-tête du fichier : miniature image ou tuile de type sur fond coloré
-   selon le type (PDF rouge, Word bleu, Excel vert, etc.). */
-.doccard .dhead{height:120px;display:grid;place-items:center;position:relative;background:linear-gradient(155deg,var(--fc1),var(--fc2))}
-.doccard .dhead img{width:100%;height:100%;object-fit:cover}
-.doccard .type-tile{width:58px;height:58px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(10,5,50,.22)}
-.doccard .type-tile svg{width:30px;height:30px}
-.doccard .ext-badge{position:absolute;top:9px;right:9px;background:rgba(255,255,255,.92);color:#1e1b4b;font-size:.62rem;font-weight:800;letter-spacing:.6px;padding:3px 9px;border-radius:99px;box-shadow:0 2px 8px rgba(10,5,50,.15)}
-.doccard .body{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.doccard .d-title{font-weight:700;font-size:.92rem;line-height:1.3}
+.viewtoggle{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex:none}
+.viewtoggle button{width:36px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--muted)}
+.viewtoggle button.on{background:var(--primary-soft);color:var(--primary-deep)}
+.viewtoggle svg{width:17px;height:17px}
+.docgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:600px){.docgrid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:960px){.docgrid{grid-template-columns:repeat(4,1fr)}}
+.doccard{overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;cursor:pointer}
+.doccard:hover{box-shadow:0 4px 14px rgba(32,41,56,.09)}
+.doccard .body{padding:13px;display:flex;flex-direction:column;gap:6px;flex:1}
+.doccard .fchip{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;color:#fff;overflow:hidden;margin-bottom:4px}
+.doccard .fchip svg{width:21px;height:21px}
+.doccard .fchip img{width:100%;height:100%;object-fit:cover}
+.doccard .d-title{font-weight:700;font-size:.9rem;line-height:1.35}
+.doccard .d-sub{font-size:.72rem;color:var(--muted);font-weight:600}
 .doccard .d-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
 .doccard .d-cat{font-size:.72rem;font-weight:700;color:var(--primary-deep);background:var(--primary-soft);padding:3px 9px;border-radius:99px}
 
@@ -278,14 +275,14 @@ main#view{max-width:1080px;margin:0 auto;padding:20px 16px calc(var(--nav-h) + 4
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:.8rem;font-weight:700;color:var(--muted)}
 .field input,.field select,.field textarea{
-  border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;outline:none;
+  border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--surface);outline:none;
   width:100%;min-width:0;
 }
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,70,229,.10)}
 .field textarea{resize:vertical;min-height:80px}
 .dropzone{
-  border:2px dashed #c7c6e6;border-radius:14px;padding:26px 16px;text-align:center;color:var(--muted);
-  background:#fbfbff;transition:border-color .15s;cursor:pointer;display:block;
+  border:1.5px dashed #C7CDD8;border-radius:var(--radius);padding:26px 16px;text-align:center;color:var(--muted);
+  background:#F9FAFB;transition:border-color .15s,background .15s;cursor:pointer;display:block;
 }
 .dropzone.drag{border-color:var(--primary);background:var(--primary-soft)}
 .dropzone .dz-icon{color:var(--primary);margin-bottom:6px}
@@ -299,48 +296,34 @@ main#view{max-width:1080px;margin:0 auto;padding:20px 16px calc(var(--nav-h) + 4
 .iconpicker{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
 @media (max-width:400px){.iconpicker{grid-template-columns:repeat(6,1fr)}}
 .ipick{
-  aspect-ratio:1;border-radius:10px;border:1.5px solid var(--line);background:#fff;
+  aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:var(--surface);
   display:grid;place-items:center;color:var(--muted);transition:all .12s;
 }
 .ipick svg{width:19px;height:19px}
 .ipick:hover{border-color:var(--primary);color:var(--primary)}
 .ipick.active{background:var(--primary);border-color:var(--primary);color:#fff}
 
-/* Sélecteur de palette : grandes tuiles arrondies façon iOS,
-   anneau blanc + pointillé de la couleur quand actives. */
-.palette-row{display:flex;gap:12px;flex-wrap:wrap;padding:4px 0}
-.pswatch{
-  display:flex;flex-direction:column;align-items:center;gap:7px;width:70px;
-}
+/* ---------- Sélecteur de palette ---------- */
+.palette-row{display:flex;gap:14px;flex-wrap:wrap;padding:4px 0}
+.pswatch{display:flex;flex-direction:column;align-items:center;gap:6px;width:64px}
 .pswatch .sw{
-  width:54px;height:54px;border-radius:17px;border:none;position:relative;
-  box-shadow:0 6px 16px rgba(31,25,80,.18),inset 0 1px 0 rgba(255,255,255,.45);
-  transition:transform .12s,box-shadow .15s;
+  width:42px;height:42px;border-radius:50%;
+  border:2px solid transparent;box-shadow:0 1px 3px rgba(32,41,56,.12);
+  transition:box-shadow .15s;
 }
-.pswatch:active .sw{transform:scale(.93)}
-.pswatch.active .sw{
-  box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--primary),0 6px 16px rgba(31,25,80,.18);
-}
-.pswatch.active .sw::after{
-  content:'';position:absolute;right:6px;bottom:6px;width:9px;height:9px;border-radius:50%;
-  background:#fff;box-shadow:0 0 0 2px rgba(31,25,80,.25);
-}
-.pswatch .sw-label{
-  font-size:.68rem;font-weight:700;color:var(--muted);text-align:center;
-  padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.55);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  border:1px solid rgba(255,255,255,.7);
-  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-.pswatch.active .sw-label{color:var(--primary-deep)}
+.pswatch.active .sw{border-color:var(--surface);box-shadow:0 0 0 2px var(--primary)}
+.pswatch .sw-label{font-size:.68rem;font-weight:600;color:var(--muted);text-align:center}
 
-/* ---------- Détail ---------- */
-.detail-preview{
-  height:340px;border-radius:var(--radius);overflow:hidden;display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--primary-soft),var(--accent-soft));border:1px solid var(--line);
+/* ---------- Détail d'un document ---------- */
+.detail-hero{
+  position:relative;border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line);
+  min-height:300px;display:grid;place-items:center;box-shadow:0 1px 2px rgba(32,41,56,.04);
 }
-.detail-preview img{width:100%;height:100%;object-fit:contain}
-.detail-preview iframe{width:100%;height:100%;border:none;background:#fff}
+.detail-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#F1F3F7}
+.detail-hero iframe{width:100%;height:380px;border:none;display:block;background:#fff}
+.detail-hero .hero-tile{width:86px;height:86px;border-radius:22px;background:#F1F3F7;display:grid;place-items:center}
+.detail-hero .hero-tile svg{width:42px;height:42px}
 .meta-list{display:flex;flex-direction:column}
 .meta-row{display:flex;justify-content:space-between;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.88rem}
 .meta-row:last-child{border-bottom:none}
@@ -349,49 +332,50 @@ main#view{max-width:1080px;margin:0 auto;padding:20px 16px calc(var(--nav-h) + 4
 
 /* ---------- Réglages ---------- */
 .settings-group{margin-bottom:20px}
-.settings-group .sg-title{font-size:.78rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:20px 0 8px;padding-left:4px}
+.settings-group .sg-title{font-size:.76rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:20px 0 8px;padding-left:4px}
 .sqlbox{
-  background:#211d47;color:#e0e7ff;border-radius:12px;padding:14px;font-family:ui-monospace,Menlo,Consolas,monospace;
+  background:#1E293B;color:#E2E8F0;border-radius:var(--radius);padding:14px;font-family:ui-monospace,Menlo,Consolas,monospace;
   font-size:.7rem;line-height:1.5;overflow:auto;max-height:320px;white-space:pre;
 }
 
-/* ---------- Écrans de bienvenue / connexion ---------- */
+/* ---------- Bienvenue (onboarding) ---------- */
 body[data-chrome="bare"] #bottomnav,
 body[data-chrome="bare"] #topbar,
 body[data-chrome="bare"] #sidebar{display:none}
 body[data-chrome="bare"] main#view{max-width:none;margin:0;padding:0}
 .welcome{
   min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:linear-gradient(160deg,var(--primary-deep),var(--primary) 55%,var(--accent));
-  color:#fff;padding:32px 24px;text-align:center;position:relative;overflow:hidden;
+  background:var(--bg);color:var(--ink);padding:32px 24px;text-align:center;
 }
-.welcome .w-orb{position:absolute;border-radius:50%;background:rgba(255,255,255,.09)}
-.welcome .w-orb.o1{width:260px;height:260px;top:-90px;right:-80px}
-.welcome .w-orb.o2{width:180px;height:180px;bottom:-70px;left:-60px}
 .welcome .w-icon{
-  width:104px;height:104px;border-radius:32px;display:grid;place-items:center;margin-bottom:22px;
-  background:rgba(255,255,255,.14);backdrop-filter:blur(6px);animation:iconPop .5s ease;
+  width:96px;height:96px;border-radius:26px;display:grid;place-items:center;margin-bottom:22px;
+  background:var(--surface);color:var(--primary);border:1px solid var(--line);
+  box-shadow:0 1px 3px rgba(32,41,56,.06);
 }
-.welcome .w-icon svg{width:52px;height:52px}
-@keyframes iconPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-.welcome h1{font-size:1.5rem;font-weight:800;animation:fadeUp .45s ease;position:relative}
-.welcome p{opacity:.85;font-size:.92rem;max-width:340px;margin-top:8px;animation:fadeUp .55s ease;position:relative}
-@keyframes fadeUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.welcome .w-icon svg{width:46px;height:46px}
+.welcome h1{font-size:1.4rem;font-weight:800;max-width:360px}
+.welcome p{color:var(--muted);font-size:.92rem;max-width:340px;margin-top:8px}
 .welcome .dots{display:flex;gap:8px;margin:26px 0 22px}
-.welcome .dots span{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.35);transition:all .25s}
-.welcome .dots span.on{width:24px;background:#fff}
-.welcome .w-actions{display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px;position:relative}
-.welcome .w-actions .btn.solid{background:#fff;color:var(--primary-deep);box-shadow:0 10px 24px rgba(0,0,0,.25)}
-.welcome .w-actions .btn.ghost{background:rgba(255,255,255,.14);color:#fff}
+.welcome .dots span{width:8px;height:8px;border-radius:99px;background:#D5D9E2;transition:all .25s}
+.welcome .dots span.on{width:24px;background:var(--primary)}
+.welcome .w-actions{display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px}
+.welcome .w-actions .btn.solid{background:var(--primary);color:#fff}
+.welcome .w-actions .btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+
+/* ---------- Connexion / inscription ---------- */
 .authwrap{
   min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(160deg,var(--primary-deep),var(--primary) 55%,var(--accent));padding:24px 16px;
+  background:var(--bg);padding:24px 16px;
 }
-.authcard{background:#fff;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.35);width:100%;max-width:400px;padding:26px 22px;animation:sheetUp .3s ease}
-.authtabs{display:flex;background:var(--primary-soft);border-radius:12px;padding:4px;margin-bottom:18px}
-.authtabs button{flex:1;padding:9px;border-radius:9px;font-weight:700;font-size:.88rem;color:var(--muted)}
-.authtabs button.on{background:#fff;color:var(--primary-deep);box-shadow:0 2px 8px rgba(var(--tint),.18)}
-.authcard .field input{background:var(--bg)}
+.authcard{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 4px 20px rgba(32,41,56,.06);width:100%;max-width:400px;padding:28px 24px;
+}
+.authtabs{display:flex;background:#F1F3F7;border-radius:10px;padding:4px;margin-bottom:18px}
+.authtabs button{flex:1;padding:9px;border-radius:8px;font-weight:700;font-size:.88rem;color:var(--muted)}
+.authtabs button.on{background:var(--surface);color:var(--primary-deep);box-shadow:0 1px 3px rgba(32,41,56,.10)}
+.authcard .field input{background:var(--surface)}
+.authcard .field input:focus{border-color:var(--primary)}
 .authlink{font-size:.82rem;font-weight:700;color:var(--primary);text-align:center;margin-top:12px;width:100%}
 .authsep{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.75rem;margin:16px 0 10px}
 .authsep::before,.authsep::after{content:'';flex:1;height:1px;background:var(--line)}
@@ -399,15 +383,15 @@ body[data-chrome="bare"] main#view{max-width:none;margin:0;padding:0}
 
 /* ---------- Modale ---------- */
 #modalRoot:not(:empty){
-  position:fixed;inset:0;z-index:100;background:rgba(30,25,80,.45);backdrop-filter:blur(3px);
+  position:fixed;inset:0;z-index:100;background:rgba(32,41,56,.45);
   display:flex;align-items:flex-end;justify-content:center;
 }
 @media (min-width:600px){#modalRoot:not(:empty){align-items:center}}
 .modal{
-  background:#fff;border-radius:22px 22px 0 0;width:100%;max-width:460px;padding:24px 20px;
+  background:var(--surface);border-radius:20px 20px 0 0;width:100%;max-width:460px;padding:24px 20px;
   animation:sheetUp .22s ease;max-height:90vh;overflow:auto;
 }
-@media (min-width:600px){.modal{border-radius:20px;margin:20px}}
+@media (min-width:600px){.modal{border-radius:16px;margin:20px}}
 @keyframes sheetUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 .modal h3{font-size:1.05rem;margin-bottom:8px}
 .modal p{color:var(--muted);font-size:.9rem;margin-bottom:18px}
@@ -418,8 +402,8 @@ body[data-chrome="bare"] main#view{max-width:none;margin:0;padding:0}
 #toastRoot{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + 20px);z-index:120;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
 @media (min-width:960px){#toastRoot{bottom:28px}}
 .toast{
-  background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-size:.85rem;font-weight:600;
-  box-shadow:0 10px 30px rgba(33,29,71,.35);animation:toastIn .2s ease;max-width:90%;
+  background:#202938;color:#fff;padding:11px 20px;border-radius:999px;font-size:.85rem;font-weight:600;
+  box-shadow:0 6px 20px rgba(32,41,56,.30);animation:toastIn .2s ease;max-width:90%;
 }
 @keyframes toastIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
 
@@ -428,249 +412,215 @@ body[data-chrome="bare"] main#view{max-width:none;margin:0;padding:0}
 .pagehead p{color:var(--muted);font-size:.85rem;margin-top:2px}
 @media (min-width:960px){.pagehead h2{font-size:1.5rem}}
 
-/* ==========================================================
-   MON COFFRE V3 — finition premium
-   ========================================================== */
-:root{
-  --radius:20px;
-  --shadow:0 2px 5px rgba(28,25,70,.035),0 14px 34px rgba(50,45,110,.075);
+/* ---------- Lecteur de document plein écran ---------- */
+.viewer{
+  position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;
+  background:rgba(15,23,42,.94);
+  animation:viewerIn .18s ease;
 }
-body{letter-spacing:-.01em;background:
-  radial-gradient(ellipse at 8% 0%,rgba(var(--tint),.055),transparent 34%),
-  var(--bg);}
-#topbar{box-shadow:0 4px 24px rgba(30,27,75,.035)}
-#topbar .brand{letter-spacing:.7px}
-main#view{padding-top:24px}
-.card{border-color:rgba(120,116,170,.16);box-shadow:var(--shadow)}
-.btn{min-height:43px;border-radius:13px;letter-spacing:0}
-.btn-primary{box-shadow:0 8px 20px rgba(var(--tint),.22)}
-.btn-primary:hover{filter:brightness(1.035);transform:translateY(-1px)}
-.btn-outline:hover,.btn-ghost:hover{border-color:rgba(var(--tint),.28);filter:brightness(.985)}
-.hero{border-radius:26px;padding:28px 26px;box-shadow:0 18px 42px rgba(var(--tint),.24)}
-.hero h1{font-size:clamp(1.35rem,3vw,1.8rem);letter-spacing:-.04em}
-.hero p{max-width:540px}
-.stat{border-radius:18px;min-height:116px;padding:18px}
-.stat .s-value{font-size:1.7rem;letter-spacing:-.06em}
-.foldercard{border-radius:18px;min-height:148px;box-shadow:0 14px 30px rgba(15,10,60,.16)}
-.foldercard .f-flap{padding:13px 14px}
-.foldercard .f-name{font-size:.92rem}
-.section-title{margin-top:32px;letter-spacing:-.02em}
-.doccard{border-radius:19px;overflow:hidden}
-.doccard .dhead{height:146px}
-.doccard .type-tile{width:64px;height:64px}
-.doccard .type-tile svg{width:34px;height:34px}
-.doccard .body{padding:15px 16px;gap:9px}
-.doccard .d-title{font-size:.95rem;letter-spacing:-.02em}
-.doccard:hover{box-shadow:0 14px 30px rgba(35,30,90,.11)}
-.searchbox{border-radius:15px;box-shadow:0 4px 16px rgba(35,30,90,.035)}
-.chip{padding:8px 15px}
-.form{border-radius:22px;padding:24px}
-.field input,.field select,.field textarea{border-radius:13px;min-height:46px}
-.field textarea{min-height:100px}
-.dropzone{border-radius:17px;background:linear-gradient(135deg,#fbfbff,#f6f4ff);padding:30px 18px}
-.detail-preview{border-radius:20px;box-shadow:var(--shadow)}
-.meta-row{padding:14px 18px}
-.authwrap{background:
-  radial-gradient(circle at 15% 12%,rgba(255,255,255,.17),transparent 26%),
-  linear-gradient(145deg,var(--primary-deep),var(--primary) 58%,var(--accent));}
-.authcard{border:1px solid rgba(255,255,255,.55);box-shadow:0 28px 80px rgba(19,16,61,.28)}
-#sidebar{background:linear-gradient(165deg,#25205f 0%,#312b7c 58%,#211d56 100%)}
-#sidebar .sideitem{border:1px solid transparent}
-#sidebar .sideitem.active{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.12)}
-#sidebar .sidebtn{border:1px solid rgba(255,255,255,.2)}
-#bottomnav{box-shadow:0 -8px 28px rgba(32,27,80,.055)}
-#bottomnav .navitem{min-height:58px}
-.sync-pill{padding:7px 13px;border:1px solid rgba(var(--tint),.1)}
-.badge{letter-spacing:0}
-.empty{border-radius:20px}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline-offset:3px}
-@media (min-width:960px){
-  main#view{padding:34px 34px 50px;max-width:1240px}
-  #sidebar{width:264px;padding:30px 18px}
-  main#view{margin-left:264px}
+@keyframes viewerIn{from{opacity:0}to{opacity:1}}
+.viewer-bar{
+  display:flex;align-items:center;gap:10px;color:#fff;
+  padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));
+  border-bottom:1px solid rgba(255,255,255,.12);
 }
+.viewer-title{flex:1;min-width:0;font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewer-actions{display:flex;gap:8px;flex:none}
+.viewer-actions .btn{
+  background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.24);
+  padding:8px 14px;min-height:38px;font-size:.84rem;border-radius:10px;
+}
+.viewer-actions .btn svg{width:15px;height:15px}
+.viewer-body{flex:1;min-height:0;padding:12px 12px calc(12px + env(safe-area-inset-bottom));display:grid;place-items:center}
+.viewer-body iframe,.viewer-body img{
+  width:100%;height:100%;border:none;border-radius:12px;background:#fff;
+  object-fit:contain;
+}
+@media (max-width:480px){.viewer-actions .btn span.v-lbl{display:none}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
 /* ==========================================================
-   MON COFFRE V3.2 — Design verre dépoli, inspiration iOS
-   Fond aurore fixe, surfaces translucides floutées, bordures
-   lumineuses, ombres douces et grands arrondis.
+   V4.1 — corrections + nouvelle présentation des documents
    ========================================================== */
-:root{
-  --glass:rgba(255,255,255,.58);
-  --glass-strong:rgba(255,255,255,.74);
-  --glass-border:rgba(255,255,255,.65);
-}
-html{background:#eef0fa}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Noto Sans','Segoe UI',sans-serif;
-  -webkit-font-smoothing:antialiased;
-  background:
-    radial-gradient(900px 620px at 88% -12%,rgba(139,92,246,.22),transparent 60%),
-    radial-gradient(820px 540px at -12% 18%,rgba(59,130,246,.17),transparent 55%),
-    radial-gradient(760px 520px at 50% 112%,rgba(236,72,153,.11),transparent 60%),
-    linear-gradient(180deg,#f3f2fb 0%,#edeffa 100%);
-  background-attachment:fixed;
-}
+[hidden]{display:none!important}
+.badge.blue{background:var(--primary-soft);color:var(--primary-deep)}
 
-/* --- Surfaces en verre : cartes, formulaires, modales --- */
-.card,.form,.authcard{
-  background:var(--glass);
-  -webkit-backdrop-filter:blur(24px) saturate(180%);
-  backdrop-filter:blur(24px) saturate(180%);
-  border:1px solid var(--glass-border);
-  box-shadow:0 8px 32px rgba(31,25,80,.10),inset 0 1px 0 rgba(255,255,255,.5);
-}
-.modal{
-  background:var(--glass-strong);
-  -webkit-backdrop-filter:blur(32px) saturate(180%);
-  backdrop-filter:blur(32px) saturate(180%);
-  border:1px solid rgba(255,255,255,.7);
-  box-shadow:0 24px 70px rgba(19,16,61,.30),inset 0 1px 0 rgba(255,255,255,.55);
-}
-#modalRoot:not(:empty){background:rgba(30,25,80,.32);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* ---------- Mot de passe : œil ---------- */
+.pwwrap{position:relative}
+.pwwrap input{padding-right:48px}
+.pwtoggle{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;color:var(--muted);border-radius:10px}
+.pwtoggle:hover{color:var(--primary)}
 
-/* --- Barres de navigation en verre --- */
-#topbar{
-  background:rgba(255,255,255,.55);
-  -webkit-backdrop-filter:blur(28px) saturate(180%);
-  backdrop-filter:blur(28px) saturate(180%);
-  border-bottom:1px solid rgba(255,255,255,.5);
-  box-shadow:none;
-}
-#bottomnav{
-  background:rgba(255,255,255,.55);
-  -webkit-backdrop-filter:blur(28px) saturate(180%);
-  backdrop-filter:blur(28px) saturate(180%);
-  border-top:1px solid rgba(255,255,255,.5);
-  box-shadow:0 -8px 40px rgba(31,25,80,.07);
-}
-#bottomnav .navadd .fab{border:1px solid rgba(255,255,255,.35)}
-#sidebar{
-  background:rgba(28,24,70,.55);
-  -webkit-backdrop-filter:blur(28px) saturate(160%);
-  backdrop-filter:blur(28px) saturate(160%);
-}
+/* ---------- Aperçu dans le formulaire ---------- */
+.dz-preview{display:flex;justify-content:center;margin-top:10px}
+.dz-preview img{max-height:150px;max-width:100%;border-radius:10px;border:1px solid var(--line);object-fit:contain;background:#fff}
+.dz-file{width:52px;height:52px;border-radius:14px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center}
 
-/* --- Boutons --- */
-.btn{border-radius:15px;font-weight:600}
-.btn-primary{background:linear-gradient(135deg,var(--primary),var(--accent));border:1px solid rgba(255,255,255,.28)}
-.btn-outline{
-  background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.72);color:var(--ink);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-}
-.btn-ghost{background:rgba(var(--tint),.10);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.btn-danger{background:rgba(225,29,72,.12)}
+/* ---------- Réglages : sections repliables ---------- */
+.settings-group .sg-title{display:flex;align-items:center;justify-content:space-between;cursor:pointer;margin:6px 0 0;padding:14px 6px;border-bottom:1px solid var(--line);user-select:none}
+.settings-group .sg-title::after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-135deg) translate(-2px,-2px);transition:transform .15s}
+.settings-group.collapsed .sg-title::after{transform:rotate(45deg)}
+.settings-group > :not(.sg-title){margin-top:12px}
+.settings-group.collapsed > :not(.sg-title){display:none!important}
+.rowitem .r-main > .r-title,.rowitem .r-main > .r-sub{display:block}
 
-/* --- Champs, recherche, pastilles --- */
-.field input,.field select,.field textarea{
-  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.72);border-radius:14px;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-}
-.field input:focus,.field select:focus,.field textarea:focus{background:rgba(255,255,255,.78)}
-.searchbox{
-  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.72);border-radius:16px;box-shadow:none;
-  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
-}
-.chip{
-  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.72);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-}
-.chip.active{background:var(--primary);border-color:rgba(255,255,255,.25)}
-.dropzone{background:rgba(255,255,255,.42);border-color:rgba(var(--tint),.32)}
-.ipick{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.72)}
+/* ---------- Accueil ---------- */
+.statstrip button.st{font:inherit;color:inherit;cursor:pointer}
+.statstrip button.st:active{background:#F7F8FA}
 
-/* --- Héros et bandeaux --- */
-.hero{
-  background:linear-gradient(140deg,rgba(var(--tint),.72),rgba(139,92,246,.52));
-  -webkit-backdrop-filter:blur(24px) saturate(160%);
-  backdrop-filter:blur(24px) saturate(160%);
-  border:1px solid rgba(255,255,255,.35);
-  border-radius:28px;
-  box-shadow:0 16px 40px rgba(var(--tint),.26),inset 0 1px 0 rgba(255,255,255,.32);
-}
-.hero .hero-actions .btn{background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.welcome .w-actions .btn.ghost,.welcome .w-icon{
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-}
+/* ---------- Liste : compteur ---------- */
+.docCount{font-size:.78rem;color:var(--muted);font-weight:700;margin:2px 4px 10px}
 
-/* --- Écran de connexion --- */
-.authcard{
-  background:rgba(255,255,255,.72);
-  -webkit-backdrop-filter:blur(32px) saturate(180%);
-  backdrop-filter:blur(32px) saturate(180%);
-}
-.authtabs{background:rgba(var(--tint),.10)}
-.authtabs button.on{background:rgba(255,255,255,.9)}
-.authcard .field input{background:rgba(255,255,255,.6)}
+/* ---------- Cartes de documents ---------- */
+.docgrid{gap:14px}
+.doccard{border-radius:var(--radius-lg)}
+.dc-cover{position:relative;display:block;height:118px;background:#F1F3F7;overflow:hidden}
+.dc-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;position:relative;overflow:hidden}
+.tile::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 0%,rgba(255,255,255,.30),transparent 55%);pointer-events:none}
+.tile .tile-ic{display:grid;place-items:center;position:relative;z-index:1}
+.dc-cover .tile-ic svg{width:38px;height:38px}
+.tile .tile-lbl{font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.1em;margin-top:6px;opacity:.92;position:relative;z-index:1}
+.dc-badge{position:absolute;left:8px;top:8px;z-index:2;box-shadow:0 1px 4px rgba(15,23,42,.22)}
+.dc-dot{position:absolute;right:8px;top:8px;z-index:2;width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:var(--warn);box-shadow:0 1px 3px rgba(15,23,42,.25)}
+.doccard .body{padding:12px 13px 14px;gap:4px}
+.doccard .d-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.92rem}
+.doccard .d-line{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--muted);font-weight:600;min-width:0}
+.doccard .d-line svg{width:13px;height:13px;flex:none}
 
-/* --- Divers --- */
-.toast{
-  background:rgba(30,27,75,.72);color:#fff;
-  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
-  border:1px solid rgba(255,255,255,.16);
-}
-.sqlbox{background:rgba(30,27,75,.88)}
-.sync-pill{
-  background:rgba(255,255,255,.55);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,.7);
-}
-.badge.muted{background:rgba(120,116,170,.14)}
-.badge.red{background:rgba(225,29,72,.12)}
-.badge.amber{background:rgba(180,83,9,.12)}
-.badge.green{background:rgba(4,120,87,.12)}
+/* ---------- Lignes de documents ---------- */
+.rowthumb{width:48px;height:48px;border-radius:12px;overflow:hidden;flex:none;display:block;background:#F1F3F7}
+.rowthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.rowthumb.tile{display:flex}
+.rowthumb .tile-ic svg{width:21px;height:21px}
+.rowthumb .tile-lbl{display:none}
+.docrow .chev{color:#CBD5E1;flex:none;display:grid}
+.docrow .chev svg{width:16px;height:16px}
+
+/* ---------- Corbeille ---------- */
+.trashrow{flex-wrap:wrap}
+.trashrow .r-actions{display:flex;gap:8px;width:100%}
+.trashrow .r-actions .btn{flex:1;min-height:40px;padding:8px 12px}
+
+/* ---------- Détail d'un document ---------- */
+.dhead{margin-bottom:16px}
+.dhead .topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.iconbtn{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.iconbtn:hover{border-color:#CBD5E1}
+.iconbtn svg{width:19px;height:19px}
+.dhead h2{font-size:1.4rem;font-weight:800;line-height:1.25;word-break:break-word}
+.dtags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.dtag{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;font-size:.74rem;font-weight:700;background:var(--primary-soft);color:var(--primary-deep)}
+.dtag svg{width:13px;height:13px}
+
+.detail-hero .hero-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff}
+.detail-hero .hero-cover svg{width:56px;height:56px}
+.detail-hero .hero-cover em{font-style:normal;font-weight:800;letter-spacing:.12em;font-size:.8rem}
+.detail-hero .hero-cover small{font-size:.74rem;opacity:.9;font-weight:600}
+.hero-hit{position:absolute;inset:0;z-index:2}
+.hero-zoom{position:absolute;right:12px;bottom:12px;z-index:3;width:38px;height:38px;border-radius:12px;background:rgba(15,23,42,.62);color:#fff;display:grid;place-items:center}
+.hero-zoom svg{width:17px;height:17px}
+
+.validity{--vc:var(--primary);--vb:#C7D2FE;--vbg:var(--primary-soft);margin-top:14px;padding:16px;border-radius:var(--radius-lg);border:1px solid var(--vb);background:var(--vbg);display:flex;flex-direction:column;gap:14px}
+.validity.red{--vc:var(--danger);--vb:#FECACA;--vbg:var(--danger-soft)}
+.validity.amber{--vc:var(--warn);--vb:#FDE68A;--vbg:var(--warn-soft)}
+.validity.green{--vc:var(--ok);--vb:#BBF7D0;--vbg:var(--ok-soft)}
+.validity.none{--vc:var(--muted);--vb:var(--line);--vbg:var(--surface)}
+.v-top{display:flex;align-items:center;gap:12px}
+.v-ic{width:44px;height:44px;border-radius:12px;background:var(--surface);color:var(--vc);display:grid;place-items:center;flex:none}
+.v-ic svg{width:21px;height:21px}
+.v-head{display:block;font-weight:800;color:var(--vc);font-size:1.02rem}
+.v-sub{display:block;font-size:.8rem;color:var(--muted);font-weight:600;margin-top:1px}
+.v-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.85);overflow:hidden}
+.v-bar > span{display:block;height:100%;border-radius:99px;background:var(--vc)}
+.v-foot{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);font-weight:600;margin-top:6px}
+
+.qa-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:10px;margin-top:14px}
+.qa{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 6px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);font-size:.74rem;font-weight:700;color:var(--ink);min-height:68px;text-align:center}
+.qa svg{width:20px;height:20px;color:var(--primary)}
+.qa:hover{border-color:#CBD5E1}
+.qa.main{background:var(--primary);border-color:var(--primary);color:#fff}
+.qa.main svg{color:#fff}
+
+.dgroup{margin-top:20px}
+.dgroup h3{font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px 4px}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.drow:last-child{border-bottom:none}
+.drow .di{width:32px;height:32px;border-radius:9px;background:var(--primary-soft);color:var(--primary-deep);display:grid;place-items:center;flex:none}
+.drow .di svg{width:16px;height:16px}
+.drow .dmain{flex:1;min-width:0}
+.drow .dk{display:block;font-size:.72rem;color:var(--muted);font-weight:600}
+.drow .dv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.9rem;font-weight:700;word-break:break-word}
+.btn-trash{width:100%;margin-top:22px;color:var(--danger);border:1px solid #FECACA;background:var(--surface)}
+.btn-trash:hover{background:var(--danger-soft)}
 
 /* ==========================================================
-   MON COFFRE V3.2.1 — Verre étendu à tous les écrans
+   V4.2 — code PIN + nouvelle introduction
    ========================================================== */
 
-/* --- Détail d'un document --- */
-.detail-preview{
-  background:rgba(255,255,255,.5);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);
-  backdrop-filter:blur(18px) saturate(160%);
-  border:1px solid rgba(255,255,255,.65);
+/* ---------- Verrouillage ---------- */
+body[data-locked] > *:not(#lockRoot):not(#modalRoot):not(#toastRoot){display:none!important}
+body[data-locked] #modalRoot:not(:empty){z-index:600}
+body[data-locked] #toastRoot{z-index:650}
+#lockRoot{
+  position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(120% 60% at 50% 0%,var(--primary-soft),var(--bg) 70%);
+  padding:24px;padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom));
+  overflow:auto;
 }
-.detail-preview iframe{background:transparent}
-.meta-row{border-bottom:1px solid rgba(120,116,170,.15)}
+.lock-logo{width:64px;height:64px;border-radius:20px;background:var(--primary);color:#fff;display:grid;place-items:center;margin-bottom:16px;box-shadow:0 8px 22px rgba(var(--tint),.28)}
+.lock-logo svg{width:30px;height:30px}
+.pin{display:flex;flex-direction:column;align-items:center;width:100%;max-width:300px;margin:0 auto}
+.pin-title{font-weight:800;font-size:1.15rem;text-align:center}
+.pin-sub{color:var(--muted);font-size:.85rem;margin-top:4px;min-height:1.4em;text-align:center}
+.pin-sub.err{color:var(--danger);font-weight:700}
+.pin-dots{display:flex;gap:14px;margin:20px 0 24px}
+.pin-dots span{width:14px;height:14px;border-radius:50%;border:2px solid var(--primary);transition:background .1s,transform .1s}
+.pin-dots span.on{background:var(--primary);transform:scale(1.1)}
+.pin-dots.shake{animation:pinshake .35s}
+@keyframes pinshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.pin-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
+.pin-keys button{height:62px;border-radius:18px;background:var(--surface);border:1px solid var(--line);font-size:1.4rem;font-weight:700;display:grid;place-items:center;transition:background .1s,transform .1s}
+.pin-keys button:active{background:var(--primary-soft);transform:scale(.96)}
+.pin-keys button:disabled{opacity:.4}
+.pin-keys .pin-del{background:transparent;border-color:transparent}
+.pin-keys svg{width:22px;height:22px}
+.pin-link{margin-top:20px;font-weight:700;font-size:.85rem;color:var(--primary);padding:8px 12px}
 
-/* --- Listes et lignes --- */
-.rowitem{border-bottom:1px solid rgba(120,116,170,.14)}
-.rowitem:active{background:rgba(var(--tint),.07)}
-.doccard .d-cat{background:rgba(var(--tint),.12)}
-
-/* --- Bandeau mode aperçu --- */
-.preview-banner{
-  background:rgba(255,247,237,.75);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  border-bottom:1px solid rgba(254,215,170,.6);
+/* ---------- Introduction ---------- */
+.welcome2{
+  min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);
+  background:radial-gradient(120% 55% at 50% 0%,var(--primary-soft),var(--bg) 72%);
+  padding:calc(12px + env(safe-area-inset-top)) 0 calc(20px + env(safe-area-inset-bottom));
 }
-
-/* --- Écran de bienvenue : panneau de verre pour les slides --- */
-.welcome .w-orb{filter:blur(34px)}
-.welcome .w-orb.o1{background:rgba(255,255,255,.16)}
-.welcome .w-orb.o2{background:rgba(255,255,255,.13)}
-#slideHost{
-  position:relative;display:flex;flex-direction:column;align-items:center;
-  background:rgba(255,255,255,.13);
-  -webkit-backdrop-filter:blur(20px) saturate(150%);
-  backdrop-filter:blur(20px) saturate(150%);
-  border:1px solid rgba(255,255,255,.25);
-  border-radius:30px;padding:34px 26px;max-width:360px;
-  box-shadow:0 18px 46px rgba(19,16,61,.28),inset 0 1px 0 rgba(255,255,255,.28);
-}
-.welcome .dots{
-  padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.10);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.18);
-}
-
-/* --- Écran de connexion --- */
-.authtabs{background:rgba(var(--tint),.10);border:1px solid rgba(255,255,255,.5)}
-
+.w-top{display:flex;align-items:center;justify-content:space-between;padding:0 20px;min-height:46px}
+.w-brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.4px;font-size:.9rem;color:var(--primary-deep)}
+.w-brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--primary);color:#fff}
+.w-skip{font-weight:700;font-size:.88rem;color:var(--muted);padding:10px 8px}
+.w-track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.w-track::-webkit-scrollbar{display:none}
+.w-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 28px}
+.w-art{width:100%;max-width:300px}
+.w-art svg{width:100%;height:auto;display:block;overflow:visible}
+.w-slide h1{font-size:1.45rem;font-weight:800;line-height:1.25;max-width:340px;margin-top:14px}
+.w-slide p{color:var(--muted);font-size:.95rem;max-width:340px;margin-top:8px}
+.w-slide .w-art,.w-slide h1,.w-slide p{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
+.w-slide h1{transition-delay:.08s}.w-slide p{transition-delay:.16s}
+.w-slide.active .w-art,.w-slide.active h1,.w-slide.active p{opacity:1;transform:none}
+.w-float{animation:wfloat 4.2s ease-in-out infinite}
+.w-float.d1{animation-delay:-1s}.w-float.d2{animation-delay:-2s}.w-float.d3{animation-delay:-3s}.w-float.d4{animation-delay:-1.6s}
+@keyframes wfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.w-dots{display:flex;gap:8px;justify-content:center;margin:8px 0 18px}
+.wdot{width:8px;height:8px;border-radius:99px;background:#D5D9E2;transition:all .25s;padding:0}
+.wdot.on{width:26px;background:var(--primary)}
+.w-actions2{display:flex;gap:10px;padding:0 20px;width:100%;max-width:440px;margin:0 auto}
+.w-actions2 .btn{min-height:50px;font-size:.98rem}
+.w-actions2 .btn.solid{background:var(--primary);color:#fff;flex:1}
+.w-actions2 .btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);flex:0 0 108px}
+@media (prefers-reduced-motion:reduce){.w-float{animation:none}}
 </style>
 </head>
 <body>
@@ -687,7 +637,7 @@ body{
   <button class="sideitem" data-nav="#/trash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 4h4M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>Corbeille</button>
   <button class="sideitem" data-nav="#/settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg>Réglages</button>
   <button class="sidebtn" data-nav="#/add"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Ajouter un document</button>
-  <div class="sidefoot">V3.0 · Coffre privé synchronisé<br>Mode invité disponible</div>
+  <div class="sidefoot">V1.0 · Coffre privé synchronisé<br>Mode invité disponible</div>
 </aside>
 
 <!-- Barre supérieure (mobile) -->
@@ -709,12 +659,12 @@ body{
 </nav>
 
 <div id="modalRoot"></div>
-<div id="toastRoot"></div>
+<div id="toastRoot" role="status" aria-live="polite"></div>
 
 <script>
 'use strict';
 /* ============================================================
-   MON COFFRE — V3.0 (Supabase)
+   MON COFFRE — V1.0 (Supabase)
    Architecture modulaire en sections :
      1.  CONFIG       — constantes, palettes, catégories
      2.  ICONS        — bibliothèque d'icônes SVG
@@ -738,7 +688,7 @@ body{
    ============================================================ */
 
 /* ============ 1. CONFIG ============ */
-const APP = { name:'MON COFFRE', version:'3.2.1' };
+const APP = { name:'MON COFFRE', version:'1.0.0' };
 
 /* ===== CONFIGURATION SUPABASE =====
    Projet MON COFFRE. La clé publishable peut être exposée dans le navigateur.
@@ -787,19 +737,13 @@ const PALETTE_LABELS = {
 
 const DEFAULT_CATEGORIES = [
   { id:'identite',   label:'Identité',   icon:'id-card' },
-  { id:'famille',    label:'Famille',    icon:'users' },
   { id:'etudes',     label:'Études',     icon:'graduation' },
   { id:'travail',    label:'Travail',    icon:'briefcase' },
-  { id:'finances',   label:'Finances',   icon:'wallet' },
-  { id:'sante',      label:'Santé',      icon:'health' },
-  { id:'propriete',  label:'Propriété',  icon:'building' },
-  { id:'vehicules',  label:'Véhicules',  icon:'car' },
-  { id:'assurances', label:'Assurances', icon:'umbrella' },
-  { id:'voyages',    label:'Voyages',    icon:'plane' },
-  { id:'contrats',   label:'Contrats',   icon:'file-text' },
   { id:'autres',     label:'Autres',     icon:'box' },
 ];
 const FALLBACK_CATEGORY = 'autres';
+const TRASH_DAYS = 30;                       /* durée de conservation dans la corbeille */
+const MAX_FILE_BYTES = 20 * 1024 * 1024;     /* taille maximale d'un fichier (20 Mo) */
 
 const PICKER_ICONS = [
   'id-card','users','graduation','briefcase','wallet','health','building','car',
@@ -814,7 +758,35 @@ document.getElementById('appManifest').href = './manifest.webmanifest';
    hébergé (HTTPS ou localhost) avec un sw.js présent à côté. Sinon, ignoré. */
 if ('serviceWorker' in navigator &&
     (location.protocol === 'https:' || ['localhost','127.0.0.1'].includes(location.hostname))) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('./sw.js').then(reg => {
+    reg.addEventListener('updatefound', () => {
+      const nw = reg.installing;
+      if (!nw) return;
+      nw.addEventListener('statechange', () => {
+        if (nw.state === 'installed' && hadController){
+          try { UI.toast('Mise à jour installée : elle s\u2019applique au prochain lancement.'); } catch { /* ignore */ }
+        }
+      });
+    });
+  }).catch(() => {});
+}
+
+/* Installation : Chrome/Edge/Android proposent un événement ; iPhone passe par « Sur l'écran d'accueil ». */
+window.__installPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  window.__installPrompt = e;
+  const b = document.getElementById('btnInstall');
+  if (b) b.hidden = false;
+});
+window.addEventListener('appinstalled', () => {
+  window.__installPrompt = null;
+  const b = document.getElementById('btnInstall');
+  if (b) b.hidden = true;
+});
+function isStandalone(){
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
 }
 
 /* ============ 2. ICONS — bibliothèque SVG ============ */
@@ -859,6 +831,17 @@ const ICONS = {
   'user':       '<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/>',
   'table':      '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9.5 10v10M15.5 10v10"/>',
   'presentation':'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v2.5"/><path d="M8 21.5l4-3 4 3"/><path d="M7 9.5h6M7 12.5h4"/>',
+  'expand':     '<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>',
+  'grid':       '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  'list':       '<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  'eye':        '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  'eye-off':    '<path d="M3 3l18 18"/><path d="M10.6 6.2A9.9 9.9 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2"/><path d="M6.6 6.7A16.6 16.6 0 0 0 2 12s3.6 7 10 7a9.6 9.6 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  'share':      '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+  'chevron-right':'<path d="m9 6 6 6-6 6"/>',
+  'calendar':   '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  'check':      '<path d="m5 12 5 5 9-10"/>',
+  'lock':       '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  'backspace':  '<path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="m12 9 5 6M17 9l-5 6"/>',
 };
 
 /** Génère une icône SVG. size = hauteur/largeur en px (optionnel). */
@@ -881,6 +864,41 @@ function esc(str){
 function uid(){
   return (crypto && crypto.randomUUID) ? crypto.randomUUID()
     : 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+}
+
+/* Nom de fichier sûr pour le stockage distant : sans accents, espaces ni caractères spéciaux. */
+function safeFileName(name){
+  const raw = String(name || 'document');
+  const dot = raw.lastIndexOf('.');
+  const base = dot > 0 ? raw.slice(0, dot) : raw;
+  const ext = dot > 0 ? raw.slice(dot + 1) : '';
+  const clean = x => x.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  const b = clean(base) || 'document';
+  const e = clean(ext).slice(0, 8);
+  return e ? b + '.' + e : b;
+}
+function plural(n, word){ return n + ' ' + word + (n > 1 ? 's' : ''); }
+function isImageDoc(d){ return (d.mime || '').startsWith('image/') || /\.(jpe?g|png|gif|webp|heic|bmp|svg)$/i.test(d.fileName || ''); }
+function isPdfDoc(d){ return (d.mime || '').includes('pdf') || /\.pdf$/i.test(d.fileName || ''); }
+
+/* Réduit les grosses photos (téléphone) avant stockage : 2200 px max, JPEG 85 %. */
+async function compressImage(file){
+  try {
+    if (!file.type || !/^image\/(jpeg|png|webp)$/i.test(file.type)) return file;
+    if (file.size < 1.5 * 1024 * 1024) return file;
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 2200 / Math.max(bmp.width, bmp.height));
+    const w = Math.round(bmp.width * scale), h = Math.round(bmp.height * scale);
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(bmp, 0, 0, w, h);
+    if (bmp.close) bmp.close();
+    const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.85));
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type:'image/jpeg' });
+  } catch { return file; }
 }
 
 const DAY_MS = 86400000;
@@ -909,14 +927,18 @@ function formatBytes(n){
 function expiryBadge(iso){
   const d = daysUntil(iso);
   if (d === null) return null;
-  if (d < 0)   return { cls:'red',   txt:'Expiré depuis ' + Math.abs(d) + ' j' };
-  if (d === 0) return { cls:'red',   txt:'Expire aujourd\u2019hui' };
-  if (d <= 30) return { cls:'amber', txt:'Dans ' + d + ' j' };
-  return { cls:'muted', txt:'Dans ' + d + ' j' };
+  if (d < 0)   return { cls:'red',   level:'expired', days:d, txt:'Expiré depuis ' + plural(Math.abs(d), 'jour') };
+  if (d === 0) return { cls:'red',   level:'expired', days:d, txt:'Expire aujourd’hui' };
+  if (d <= 7)  return { cls:'red',   level:'urgent',  days:d, txt:'Dans ' + plural(d, 'jour') };
+  if (d <= 30) return { cls:'amber', level:'soon',    days:d, txt:'Dans ' + plural(d, 'jour') };
+  if (d <= 90) return { cls:'blue',  level:'near',    days:d, txt:'Dans ' + plural(d, 'jour') };
+  const label = d < 730 ? 'Dans ' + Math.round(d / 30) + ' mois' : 'Dans ' + Math.round(d / 365) + ' ans';
+  return { cls:'green', level:'ok', days:d, txt:label };
 }
 
 /** Badge d'état de synchronisation d'un document. */
 function syncBadge(doc){
+  if (!Cloud.isSignedIn() && doc.syncState === 'pending') return '<span class="badge muted">Local</span>';
   switch (doc.syncState){
     case 'synced':    return '<span class="badge green">À jour</span>';
     case 'pending':   return '<span class="badge amber">En attente</span>';
@@ -939,16 +961,16 @@ function catColor(cats, id){ return CHIP_COLORS[catChipIndex(cats, id)][1]; }
 
 /* Dégradés [haut, bas] des dossiers de l'accueil, cyclés par catégorie. */
 const FOLDER_STYLES = [
-  ['#93c5fd','#2563eb'], /* bleu */
-  ['#c4b5fd','#7c3aed'], /* violet */
-  ['#6ee7b7','#059669'], /* vert */
-  ['#fdba74','#ea580c'], /* orange */
-  ['#f9a8d4','#db2777'], /* rose */
-  ['#fca5a5','#dc2626'], /* rouge */
-  ['#a5b4fc','#4f46e5'], /* indigo */
-  ['#5eead4','#0d9488'], /* turquoise */
-  ['#fde68a','#d97706'], /* ambre */
-  ['#94a3b8','#475569'], /* ardoise */
+  ['#EEF2FF','#6366F1'], /* indigo */
+  ['#E0F2FE','#0284C7'], /* bleu clair */
+  ['#ECFDF5','#059669'], /* vert */
+  ['#FFF7ED','#EA580C'], /* orange */
+  ['#FDF2F8','#DB2777'], /* rose */
+  ['#FEF2F2','#DC2626'], /* rouge */
+  ['#F5F3FF','#7C3AED'], /* violet */
+  ['#F0FDFA','#0D9488'], /* turquoise */
+  ['#FEFCE8','#CA8A04'], /* jaune doux */
+  ['#F8FAFC','#64748B'], /* ardoise */
 ];
 function folderStyle(cats, id){ return FOLDER_STYLES[catChipIndex(cats, id) % FOLDER_STYLES.length]; }
 
@@ -971,6 +993,50 @@ function fileTypeStyle(doc){
   if (mime.startsWith('image/'))     return { c1:'#a78bfa', c2:'#7c3aed', icon:'image',     label:'IMAGE' };
   if (mime === 'application/pdf')    return { c1:'#f87171', c2:'#dc2626', icon:'file-text', label:'PDF' };
   return { c1:'#818cf8', c2:'#4f46e5', icon:'file', label:(ext || 'DOC').toUpperCase() };
+}
+
+/* --- Composants d'affichage des documents --- */
+function syncDotHTML(d){
+  if (!Cloud.isSignedIn()) return '';
+  if (d.syncState === 'conflict') return '<span class="dc-dot" style="background:var(--danger)" title="Conflit de synchronisation"></span>';
+  if (d.syncState === 'pending')  return '<span class="dc-dot" title="En attente de synchronisation"></span>';
+  return '';
+}
+
+/* Aperçu : miniature de l'image, ou tuile en dégradé selon le type de fichier. */
+function docPreviewHTML(d, cls, overlay){
+  const t = fileTypeStyle(d);
+  const th = UI.thumbFor(d);
+  const over = overlay || '';
+  if (th && isImageDoc(d)) return '<span class="' + cls + '"><img src="' + th + '" alt="" loading="lazy">' + over + '</span>';
+  return '<span class="' + cls + ' tile" style="background:linear-gradient(135deg,' + t.c1 + ',' + t.c2 + ')">' +
+    '<span class="tile-ic">' + ic(t.icon) + '</span><em class="tile-lbl">' + esc(t.label) + '</em>' + over + '</span>';
+}
+
+function docCardHTML(d, cats){
+  const b = expiryBadge(d.expiryDate);
+  const t = fileTypeStyle(d);
+  const overlay = (b ? '<span class="dc-badge badge ' + b.cls + '">' + b.txt + '</span>' : '') + syncDotHTML(d);
+  return '<button class="card doccard" data-nav="#/doc/' + d.id + '">' +
+    docPreviewHTML(d, 'dc-cover', overlay) +
+    '<span class="body">' +
+      '<span class="d-title">' + esc(d.title) + '</span>' +
+      '<span class="d-line">' + CategoriesRepo.iconHTML(cats, d.category, 13) + esc(CategoriesRepo.labelOf(cats, d.category)) + '</span>' +
+      (d.expiryDate
+        ? '<span class="d-line">' + ic('calendar', 13) + 'Exp. ' + formatDate(d.expiryDate) + '</span>'
+        : '<span class="d-line">' + esc(t.label) + (d.size ? ' · ' + formatBytes(d.size) : '') + '</span>') +
+    '</span></button>';
+}
+
+function docRowHTML(d, cats){
+  const b = expiryBadge(d.expiryDate);
+  const t = fileTypeStyle(d);
+  return '<button class="rowitem docrow" data-nav="#/doc/' + d.id + '">' +
+    docPreviewHTML(d, 'rowthumb') +
+    '<span class="r-main"><span class="r-title">' + esc(d.title) + '</span>' +
+    '<span class="r-sub">' + esc(CategoriesRepo.labelOf(cats, d.category)) + ' · ' + esc(t.label) + (d.expiryDate ? ' · exp. ' + formatDate(d.expiryDate) : '') + '</span></span>' +
+    '<span class="r-right">' + (b ? '<span class="badge ' + b.cls + '">' + b.txt + '</span>' : '') + '</span>' +
+    '<span class="chev">' + ic('chevron-right', 16) + '</span></button>';
 }
 
 /* --- Profil utilisateur : prénom, nom, nom d'utilisateur ---
@@ -1101,8 +1167,26 @@ const DB = (() => {
    L'URL et la clé publishable du projet sont intégrées ci-dessous.
    La clé publishable est publique par conception ; RLS protège les données. */
 
+/* Traduit les messages d'erreur les plus courants de Supabase. */
+function frError(msg){
+  const m = String(msg || '');
+  const map = [
+    [/invalid login credentials/i, 'E-mail ou mot de passe incorrect.'],
+    [/email not confirmed/i, 'Adresse e-mail non confirmée : ouvrez le lien reçu par e-mail.'],
+    [/user already registered|already been registered/i, 'Un compte existe déjà avec cet e-mail.'],
+    [/password should be at least|weak password/i, 'Mot de passe trop court (6 caractères minimum).'],
+    [/different from the old password/i, 'Le nouveau mot de passe doit être différent de l’ancien.'],
+    [/rate limit|security purposes|too many requests/i, 'Trop de tentatives. Réessayez dans quelques instants.'],
+    [/unable to validate email|invalid format|invalid email/i, 'Adresse e-mail invalide.'],
+    [/signups? (not allowed|disabled)/i, 'Les inscriptions sont désactivées pour ce projet.'],
+    [/jwt expired|invalid jwt|invalid refresh token|refresh token not found/i, 'Session expirée, reconnectez-vous.'],
+  ];
+  for (const [re, fr] of map) if (re.test(m)) return fr;
+  return m;
+}
+
 const CloudError = class extends Error {
-  constructor(code, message){ super(message); this.code = code; }
+  constructor(code, message, status){ super(message); this.code = code; this.status = status || 0; }
 };
 
 const Cloud = (() => {
@@ -1151,7 +1235,7 @@ const Cloud = (() => {
       const msg = data && (data.error_description || data.message || data.msg)
         ? (data.error_description || data.message || data.msg)
         : ('Erreur HTTP ' + res.status);
-      throw new CloudError(res.status === 401 || res.status === 403 ? 'AUTH' : 'HTTP', msg);
+      throw new CloudError(res.status === 401 || res.status === 403 ? 'AUTH' : 'HTTP', frError(msg), res.status);
     }
     return data;
   }
@@ -1169,7 +1253,7 @@ const Cloud = (() => {
 
   async function signUp(email, password, data){
     const body = data ? { email, password, data } : { email, password };
-    const res = await json('/auth/v1/signup', {
+    const res = await json('/auth/v1/signup' + redirectParam(), {
       method:'POST', headers:{ 'Content-Type':'application/json' },
       body: JSON.stringify(body),
     });
@@ -1198,19 +1282,27 @@ const Cloud = (() => {
       setSession(data);
       return true;
     } catch (e){
-      if (e.code === 'AUTH'){ session = null; await DB.kvDelete('cloudSession'); }
+      if (e.code === 'NETWORK') throw e;   /* hors ligne : la session n'est PAS expirée */
+      if (e.code === 'AUTH' || e.status === 400){ session = null; await DB.kvDelete('cloudSession'); }
       return false;
     }
   }
 
   async function signOut(){
-    try { await json('/auth/v1/logout?scope=global', { method:'POST' }); } catch { /* best effort */ }
+    try { await json('/auth/v1/logout?scope=local', { method:'POST' }); } catch { /* best effort */ }
     session = null;
     await DB.kvDelete('cloudSession');
   }
 
+  /* Les e-mails Supabase renvoient vers cette adresse (elle doit figurer dans Authentication > URL Configuration). */
+  function redirectParam(){
+    return /^https?:$/.test(location.protocol)
+      ? '?redirect_to=' + encodeURIComponent(location.origin + location.pathname)
+      : '';
+  }
+
   async function resetPassword(email){
-    await json('/auth/v1/recover', {
+    await json('/auth/v1/recover' + redirectParam(), {
       method:'POST', headers:{ 'Content-Type':'application/json' },
       body: JSON.stringify({ email }),
     });
@@ -1230,6 +1322,37 @@ const Cloud = (() => {
       session.user = { ...session.user, user_metadata: (out && out.user_metadata) || data };
       DB.kvSet('cloudSession', session);
     }
+    return true;
+  }
+
+  /* Changement de mot de passe (session active, dont session de récupération). */
+  async function updatePassword(password){
+    await json('/auth/v1/user', {
+      method:'PUT', headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify({ password }),
+    });
+    return true;
+  }
+
+  /* Lien « mot de passe oublié » ouvert depuis l'e-mail :
+     #access_token=...&type=recovery. Adopts la session de récupération,
+     récupère le profil et bascule sur l'écran de nouveau mot de passe. */
+  async function detectRecovery(){
+    if (!location.hash || !location.hash.includes('type=recovery')) return false;
+    const params = new URLSearchParams(location.hash.slice(1));
+    const access_token = params.get('access_token');
+    if (!access_token) return false;
+    setSession({
+      access_token,
+      refresh_token: params.get('refresh_token') || '',
+      expires_at: Math.floor(Date.now() / 1000) + 3600,
+      user: null,
+    });
+    try {
+      const u = await json('/auth/v1/user');   /* attendu avant l'affichage, sinon redirection à tort */
+      if (session){ session.user = u; await DB.kvSet('cloudSession', session); }
+    } catch { /* l'erreur éventuelle s'affichera à l'enregistrement */ }
+    history.replaceState(null, '', location.pathname + location.search + '#/reset-password');
     return true;
   }
 
@@ -1263,7 +1386,11 @@ const Cloud = (() => {
   /* --- Fichiers (Storage) --- */
   function storageObjectUrl(path){
     return '/storage/v1/object/' + BUCKET + '/' +
-      String(path).split('/').map(part => encodeURIComponent(decodeURIComponent(part))).join('/');
+      String(path).split('/').map(part => {
+        let p = part;
+        try { p = decodeURIComponent(part); } catch { /* % isolé : on garde tel quel */ }
+        return encodeURIComponent(p);
+      }).join('/');
   }
   async function storageUpload(path, blob){
     const res = await raw(storageObjectUrl(path), {
@@ -1289,7 +1416,7 @@ const Cloud = (() => {
 
   return {
     BUCKET, load, isConfigured, isSignedIn, userEmail, userId,
-    signUp, signIn, signOut, resetPassword, ensureSession, userMeta, updateUserMeta,
+    signUp, signIn, signOut, resetPassword, ensureSession, userMeta, updateUserMeta, updatePassword, detectRecovery,
     restSelect, restInsert, restUpdate, restDelete,
     storageUpload, storageDownload, storageRemove,
   };
@@ -1538,7 +1665,7 @@ const SyncService = (() => {
     };
   }
   function storagePathFor(doc){
-    return Cloud.userId() + '/' + doc.id + '/' + encodeURIComponent(doc.fileName || 'document');
+    return Cloud.userId() + '/' + doc.id + '/' + safeFileName(doc.fileName);
   }
 
   async function markConflict(local, row){
@@ -1602,7 +1729,7 @@ const SyncService = (() => {
       try {
         remoteRow = await Cloud.restInsert(TABLE, row);
       } catch (e){
-        if (e.code === 'HTTP' && /duplicate|409/i.test(e.message)){
+        if (e.code === 'HTTP' && (e.status === 409 || /duplicate/i.test(e.message))){
           const remote = await Cloud.restSelect(TABLE, 'select=*&id=eq.' + doc.id + '&limit=1');
           if (remote.length){ await markConflict(doc, remote[0]); throw new CloudError('CONFLICT', 'Déjà présent sur le cloud.'); }
         }
@@ -1751,8 +1878,11 @@ const SyncService = (() => {
       await DB.kvSet('lastSyncAt', lastSyncAt);
       if (newConflicts > 0) UI.toast(newConflicts + ' conflit(s) à résoudre (voir le document).');
     } catch (e){
-      lastError = e.message;
-      if (lastStatus !== SyncState.OFFLINE) lastStatus = SyncState.ERROR;
+      if (e.code === 'NETWORK'){ lastStatus = SyncState.OFFLINE; lastError = ''; }
+      else {
+        lastError = e.message;
+        if (lastStatus !== SyncState.OFFLINE) lastStatus = SyncState.ERROR;
+      }
     } finally {
       syncing = false;
       UI.refreshSyncPill();
@@ -1897,6 +2027,13 @@ const DocumentsRepo = {
     for (const d of deleted) await this.purge(d.id);
     return deleted.length;
   },
+  /** Supprime définitivement ce qui est dans la corbeille depuis plus de TRASH_DAYS jours. */
+  async purgeExpiredTrash(){
+    const limit = Date.now() - TRASH_DAYS * DAY_MS;
+    const old = (await this.listDeleted()).filter(d => (d.updatedAt || 0) < limit);
+    for (const d of old) await this.purge(d.id);
+    return old.length;
+  },
 };
 
 const CategoriesRepo = {
@@ -1941,6 +2078,46 @@ const CategoriesRepo = {
     await DB.kvDelete('removedDefaults');
   }
 };
+
+/* Réaffecte à « Autres » les documents dont la catégorie n'existe plus
+   (utile après réduction des catégories de base). */
+async function migrateOrphanCategories(){
+  const cats = await CategoriesRepo.all();
+  const ids = new Set(cats.map(c => c.id));
+  if (!ids.has(FALLBACK_CATEGORY)) return;
+  const docs = await DB.allDocs();
+  for (const d of docs){
+    if (d.category && !ids.has(d.category)){
+      await DB.putDoc({ ...d, category: FALLBACK_CATEGORY });
+    }
+  }
+}
+
+/* Efface les documents et l'état de synchro de cet appareil (les réglages d'apparence restent). */
+async function wipeLocalData(){
+  await DB.clearDocs();
+  for (const k of ['syncQueue', 'lastPullAt', 'lastSyncAt', 'profile', 'dataOwner']) await DB.kvDelete(k);
+  UI.thumbUrls.forEach(u => URL.revokeObjectURL(u));
+  UI.thumbUrls.clear();
+}
+
+/* À chaque connexion : si l'appareil contient les données d'un AUTRE compte, on les retire
+   (aucun mélange possible) ; les documents créés en mode invité sont rattachés au compte. */
+async function adoptAccountData(){
+  const uid = Cloud.userId();
+  if (!uid) return;
+  const owner = await DB.kvGet('dataOwner', null);
+  if (owner && owner !== uid) await wipeLocalData();
+  await DB.kvSet('dataOwner', uid);
+  const docs = await DB.allDocs();
+  for (const d of docs){
+    if (d.cloudVersion == null && d.syncState !== 'conflict'){
+      d.syncState = 'pending';
+      await DB.putDoc(d);
+      await SyncService.enqueue(d.id, 'upsert');
+    }
+  }
+}
 
 /* Gestion de la palette d'apparence */
 const PaletteService = {
@@ -1987,30 +2164,56 @@ const UI = {
     setTimeout(() => el.remove(), 2800);
   },
 
+  openModal(html, onDismiss){
+    const root = $('#modalRoot');
+    UI.closeModal();
+    root.innerHTML = html;
+    const modal = root.firstElementChild;
+    if (modal){ modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); }
+    const dismiss = () => { UI.closeModal(); if (onDismiss) onDismiss(); };
+    const onKey = e => { if (e.key === 'Escape') dismiss(); };
+    document.addEventListener('keydown', onKey);
+    UI._modalKey = onKey;
+    root.onclick = e => { if (e.target === root) dismiss(); };
+    const first = root.querySelector('input, button');
+    if (first) try { first.focus(); } catch { /* ignore */ }
+    return root;
+  },
+
+  closeModal(){
+    const root = $('#modalRoot');
+    if (!root) return;
+    root.innerHTML = '';
+    root.onclick = null;
+    if (UI._modalKey){ document.removeEventListener('keydown', UI._modalKey); UI._modalKey = null; }
+  },
+
   confirm(opts){
     const title = opts.title || 'Confirmer';
     const text = opts.text || '';
     const confirmLabel = opts.confirmLabel || 'Confirmer';
     const danger = !!opts.danger;
+    const need = opts.requireText ? String(opts.requireText) : '';
     return new Promise(resolve => {
-      const root = $('#modalRoot');
-      root.innerHTML = `
+      const root = UI.openModal(`
         <div class="modal">
           <h3>${esc(title)}</h3>
           <p>${esc(text)}</p>
+          ${need ? '<div class="field" style="margin-bottom:16px"><label>Tapez « ' + esc(need) + ' » pour confirmer</label><input id="mConfirmText" autocomplete="off" autocapitalize="characters"></div>' : ''}
           <div class="m-actions">
             <button class="btn btn-outline" data-act="cancel">Annuler</button>
-            <button class="btn ${danger ? 'btn-danger' : 'btn-primary'}" data-act="ok">${esc(confirmLabel)}</button>
+            <button class="btn ${danger ? 'btn-danger' : 'btn-primary'}" data-act="ok" ${need ? 'disabled' : ''}>${esc(confirmLabel)}</button>
           </div>
-        </div>`;
+        </div>`, () => resolve(false));
+      const okBtn = root.querySelector('[data-act=ok]');
+      const input = root.querySelector('#mConfirmText');
+      if (input) input.oninput = () => { okBtn.disabled = input.value.trim().toUpperCase() !== need.toUpperCase(); };
       root.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
-        root.innerHTML = '';
+        UI.closeModal();
         resolve(b.dataset.act === 'ok');
       });
     });
   },
-
-  closeModal(){ $('#modalRoot').innerHTML = ''; },
 
   thumbFor(doc){
     if (!doc.file || !doc.mime || !doc.mime.startsWith('image/')) return null;
@@ -2030,6 +2233,299 @@ const UI = {
   },
 };
 
+/* ============ 8a. SAUVEGARDE CHIFFRÉE ============ */
+/* Format binaire .mcbak : "MCB1" + itérations (4 o) + sel (16 o) + IV (12 o) + données AES-256-GCM.
+   Clé dérivée du mot de passe par PBKDF2-SHA256 (250 000 tours). Un mauvais mot de passe
+   ou un fichier modifié est détecté (authentification GCM). */
+const BackupCrypto = {
+  MAGIC: [0x4d, 0x43, 0x42, 0x31],   /* "MCB1" */
+  ITER: 250000,
+  supported(){ return !!(window.crypto && window.crypto.subtle); },
+  async deriveKey(pass, salt, iter){
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name:'PBKDF2', salt, iterations:iter, hash:'SHA-256' }, base,
+      { name:'AES-GCM', length:256 }, false, ['encrypt', 'decrypt']);
+  },
+  async encrypt(text, pass){
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await this.deriveKey(pass, salt, this.ITER);
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, new TextEncoder().encode(text)));
+    const head = new Uint8Array(4 + 4 + 16 + 12);
+    head.set(this.MAGIC, 0);
+    new DataView(head.buffer).setUint32(4, this.ITER);
+    head.set(salt, 8);
+    head.set(iv, 24);
+    return new Blob([head, ct], { type:'application/octet-stream' });
+  },
+  isEncrypted(bytes){
+    return bytes.length > 36 && this.MAGIC.every((b, i) => bytes[i] === b);
+  },
+  async decrypt(bytes, pass){
+    const iter = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(4);
+    if (iter < 100000 || iter > 5000000) throw new Error('Fichier de sauvegarde invalide.');
+    const salt = bytes.slice(8, 24), iv = bytes.slice(24, 36), ct = bytes.slice(36);
+    const key = await this.deriveKey(pass, salt, iter);
+    try {
+      return new TextDecoder().decode(await crypto.subtle.decrypt({ name:'AES-GCM', iv }, key, ct));
+    } catch { throw new Error('Mot de passe incorrect ou fichier altéré.'); }
+  },
+};
+
+/* Fenêtre de saisie du mot de passe de sauvegarde.
+   mode 'create' : confirmation + option « sans chiffrement » ; mode 'open' : saisie simple. */
+function askBackupPassword(mode){
+  return new Promise(resolve => {
+    const create = mode === 'create';
+    const root = UI.openModal(`
+      <div class="modal">
+        <h3>${create ? 'Protéger la sauvegarde' : 'Sauvegarde chiffrée'}</h3>
+        <p>${create
+          ? 'Choisissez un mot de passe : il sera demandé pour restaurer. Il ne peut pas être récupéré si vous l\\u2019oubliez.'
+          : 'Saisissez le mot de passe de cette sauvegarde.'}</p>
+        <form id="bkForm" style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+          <div class="field"><label>Mot de passe</label>
+            <input id="bkP1" type="password" required minlength="${create ? 8 : 1}" autocomplete="${create ? 'new-password' : 'current-password'}" placeholder="${create ? '8 caractères minimum' : ''}"></div>
+          ${create ? '<div class="field"><label>Confirmer</label><input id="bkP2" type="password" required minlength="8" autocomplete="new-password"></div>' : ''}
+          <div class="m-actions" style="flex-wrap:wrap">
+            <button type="button" class="btn btn-outline" data-act="cancel">Annuler</button>
+            <button type="submit" class="btn btn-primary">${create ? 'Chiffrer et sauvegarder' : 'Ouvrir'}</button>
+          </div>
+          ${create ? '<button type="button" class="btn btn-ghost" data-act="plain" style="color:var(--danger)">Sauvegarder sans chiffrement</button>' : ''}
+        </form>
+      </div>`, () => resolve(null));
+    root.querySelector('[data-act=cancel]').onclick = () => { UI.closeModal(); resolve(null); };
+    const plain = root.querySelector('[data-act=plain]');
+    if (plain) plain.onclick = () => { UI.closeModal(); resolve({ plain:true }); };
+    root.querySelector('#bkForm').onsubmit = e => {
+      e.preventDefault();
+      const a = root.querySelector('#bkP1').value;
+      if (create && a !== root.querySelector('#bkP2').value){ UI.toast('Les deux mots de passe ne correspondent pas.'); return; }
+      UI.closeModal();
+      resolve({ pass:a });
+    };
+  });
+}
+
+/* ============ 8b. VERROUILLAGE PAR CODE PIN ============ */
+/* Le code (4 chiffres) n'est jamais stocké : seul son empreinte PBKDF2 (150 000 tours + sel aléatoire)
+   est conservée. Il verrouille l'ACCÈS à l'application ; il ne chiffre pas les fichiers de l'appareil. */
+const PinPad = {
+  LEN: 4,
+  html(title, sub){
+    const keys = [1,2,3,4,5,6,7,8,9].map(n => '<button type="button" data-k="' + n + '">' + n + '</button>').join('');
+    return '<div class="pin">' +
+      '<div class="pin-title">' + esc(title) + '</div>' +
+      '<div class="pin-sub" data-pin="sub">' + esc(sub || '') + '</div>' +
+      '<div class="pin-dots" data-pin="dots" aria-hidden="true">' + '<span></span>'.repeat(PinPad.LEN) + '</div>' +
+      '<div class="pin-keys">' + keys + '<span></span><button type="button" data-k="0">0</button>' +
+      '<button type="button" class="pin-del" data-k="del" aria-label="Effacer">' + ic('backspace') + '</button></div></div>';
+  },
+  /* Branche le clavier. Retourne { setSub, shake, disable }. */
+  bind(root, onComplete){
+    let value = '';
+    let disabled = false;
+    const dots = () => root.querySelector('[data-pin=dots]');
+    const sub  = () => root.querySelector('[data-pin=sub]');
+    const paint = () => { const d = dots(); if (d) d.querySelectorAll('span').forEach((x, i) => x.classList.toggle('on', i < value.length)); };
+    const press = k => {
+      if (disabled) return;
+      if (k === 'del') value = value.slice(0, -1);
+      else if (value.length < PinPad.LEN) value += k;
+      paint();
+      if (value.length === PinPad.LEN){
+        const v = value;
+        disabled = true;
+        setTimeout(() => { value = ''; paint(); disabled = false; onComplete(v); }, 140);
+      }
+    };
+    root.querySelectorAll('[data-k]').forEach(b => b.onclick = () => press(b.dataset.k));
+    const onKey = e => {
+      if (!root.isConnected){ document.removeEventListener('keydown', onKey); return; }
+      if (/^[0-9]$/.test(e.key)) press(e.key);
+      else if (e.key === 'Backspace') press('del');
+    };
+    document.addEventListener('keydown', onKey);
+    return {
+      setSub(text, isErr){ const el = sub(); if (el){ el.textContent = text; el.classList.toggle('err', !!isErr); } },
+      shake(){ const d = dots(); if (!d) return; d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake'); },
+      disable(flag){ disabled = flag; root.querySelectorAll('.pin-keys button').forEach(b => b.disabled = flag); },
+    };
+  },
+};
+
+const Lock = {
+  cfg: null,
+  locked: false,
+  hiddenAt: 0,
+  timer: null,
+
+  enabled(){ return !!this.cfg; },
+  supported(){ return !!(window.crypto && window.crypto.subtle); },
+
+  async init(){
+    this.cfg = await DB.kvGet('pin', null);
+    document.addEventListener('visibilitychange', () => {
+      if (!this.cfg) return;
+      if (document.hidden){ this.hiddenAt = Date.now(); return; }
+      if (this.hiddenAt && !this.locked && (Date.now() - this.hiddenAt) >= (this.cfg.delay || 0) * 1000) this.lock();
+    });
+    if (this.cfg) this.lock();
+  },
+
+  b64(bytes){ let s = ''; new Uint8Array(bytes).forEach(b => s += String.fromCharCode(b)); return btoa(s); },
+  unb64(str){ const raw = atob(str); const a = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) a[i] = raw.charCodeAt(i); return a; },
+  async hash(pin, saltB64){
+    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name:'PBKDF2', salt:this.unb64(saltB64), iterations:150000, hash:'SHA-256' }, key, 256);
+    return this.b64(bits);
+  },
+
+  /* Vérifie un code et gère le blocage : 30 s après 5 échecs, puis doublement (15 min max). */
+  async verify(pin){
+    const a = await DB.kvGet('pinAttempts', { count:0, until:0 });
+    if (a.until > Date.now()) return { ok:false, wait:Math.ceil((a.until - Date.now()) / 1000) };
+    const h = await this.hash(pin, this.cfg.salt);
+    if (h === this.cfg.hash){ await DB.kvSet('pinAttempts', { count:0, until:0 }); return { ok:true }; }
+    a.count = (a.count || 0) + 1;
+    if (a.count % 5 === 0){
+      const step = Math.floor(a.count / 5);
+      a.until = Date.now() + Math.min(900, 30 * Math.pow(2, step - 1)) * 1000;
+    }
+    await DB.kvSet('pinAttempts', a);
+    return { ok:false, wait: a.until > Date.now() ? Math.ceil((a.until - Date.now()) / 1000) : 0 };
+  },
+
+  lock(){
+    if (!this.cfg) return;
+    this.locked = true;
+    document.querySelectorAll('.viewer').forEach(v => v.remove());   /* ferme le lecteur de document */
+    UI.closeModal();
+    document.body.dataset.locked = '1';
+    this.render();
+  },
+
+  unlock(){
+    this.locked = false;
+    this.hiddenAt = 0;
+    if (this.timer){ clearInterval(this.timer); this.timer = null; }
+    delete document.body.dataset.locked;
+    const root = document.getElementById('lockRoot');
+    if (root) root.remove();
+  },
+
+  async render(){
+    let root = document.getElementById('lockRoot');
+    if (!root){ root = document.createElement('div'); root.id = 'lockRoot'; document.body.appendChild(root); }
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+    root.setAttribute('aria-label', 'Application verrouillée');
+    root.innerHTML = '<div class="lock-logo">' + ic('shield') + '</div>' +
+      PinPad.html('MON COFFRE', 'Entrez votre code') +
+      '<button class="pin-link" id="pinForgot">Code oublié ?</button>';
+    const pad = PinPad.bind(root, async pin => {
+      const r = await this.verify(pin);
+      if (r.ok){ this.unlock(); return; }
+      pad.shake();
+      if (r.wait) this.countdown(pad, r.wait);
+      else pad.setSub('Code incorrect', true);
+    });
+    $('#pinForgot', root).onclick = () => this.forgot();
+    /* Déjà bloqué (rechargement de la page) : on reprend le compte à rebours. */
+    const a = await DB.kvGet('pinAttempts', { count:0, until:0 });
+    if (a.until > Date.now()) this.countdown(pad, Math.ceil((a.until - Date.now()) / 1000));
+  },
+
+  countdown(pad, secs){
+    if (this.timer) clearInterval(this.timer);
+    let left = secs;
+    pad.disable(true);
+    const tick = () => {
+      if (left <= 0){
+        clearInterval(this.timer); this.timer = null;
+        pad.disable(false); pad.setSub('Entrez votre code');
+        return;
+      }
+      pad.setSub('Trop d’essais. Réessayez dans ' + left + ' s', true);
+      left--;
+    };
+    tick();
+    this.timer = setInterval(tick, 1000);
+  },
+
+  /* Code oublié : la seule issue est d'effacer cet appareil (le cloud n'est pas touché). */
+  async forgot(){
+    const ok = await UI.confirm({
+      title:'Code oublié ?',
+      text:'Pour protéger vos documents, il faut effacer les données de cet appareil. Les documents déjà synchronisés se retrouvent en vous reconnectant ; ceux jamais envoyés au cloud seront perdus.',
+      confirmLabel:'Effacer et réinitialiser', danger:true, requireText:'EFFACER',
+    });
+    if (!ok) return;
+    try { await Cloud.signOut(); } catch { /* hors ligne : on continue */ }
+    await DB.clearAll();
+    location.hash = '#/welcome';
+    location.reload();
+  },
+
+  /* ---- Saisie dans une fenêtre (activation, changement, désactivation) ---- */
+  ask(title, sub){
+    return new Promise(resolve => {
+      const root = UI.openModal(
+        '<div class="modal">' + PinPad.html(title, sub) +
+        '<div class="m-actions" style="margin-top:18px"><button class="btn btn-outline" data-act="cancel">Annuler</button></div></div>',
+        () => resolve(null));
+      PinPad.bind(root, pin => { UI.closeModal(); resolve(pin); });
+      root.querySelector('[data-act=cancel]').onclick = () => { UI.closeModal(); resolve(null); };
+    });
+  },
+
+  async requireCurrent(title){
+    let sub = 'Entrez votre code actuel';
+    for (;;){
+      const pin = await this.ask(title || 'Code actuel', sub);
+      if (pin === null) return false;
+      const r = await this.verify(pin);
+      if (r.ok) return true;
+      if (r.wait){ UI.toast('Trop d’essais. Réessayez dans ' + r.wait + ' s.'); return false; }
+      sub = 'Code incorrect, réessayez';
+    }
+  },
+
+  async setup(){
+    if (!this.supported()){ UI.toast('Verrouillage indisponible : ce navigateur exige une connexion sécurisée (https).'); return false; }
+    let sub = 'Choisissez un code à ' + PinPad.LEN + ' chiffres';
+    for (;;){
+      const a = await this.ask('Créer un code', sub);
+      if (a === null) return false;
+      const b = await this.ask('Confirmer le code', 'Saisissez-le une seconde fois');
+      if (b === null) return false;
+      if (a === b){
+        const salt = this.b64(crypto.getRandomValues(new Uint8Array(16)));
+        const delay = this.cfg && this.cfg.delay != null ? this.cfg.delay : 60;
+        this.cfg = { salt, hash: await this.hash(a, salt), delay };
+        await DB.kvSet('pin', this.cfg);
+        await DB.kvSet('pinAttempts', { count:0, until:0 });
+        return true;
+      }
+      sub = 'Les deux codes ne correspondent pas';
+    }
+  },
+
+  async disable(){
+    if (!(await this.requireCurrent('Désactiver le code'))) return false;
+    this.cfg = null;
+    await DB.kvDelete('pin');
+    await DB.kvDelete('pinAttempts');
+    return true;
+  },
+
+  async setDelay(seconds){
+    if (!this.cfg) return;
+    this.cfg.delay = seconds;
+    await DB.kvSet('pin', this.cfg);
+  },
+};
+
 /* ============ 9. VIEWS ============ */
 const Views = {};
 
@@ -2040,18 +2536,12 @@ Views.dashboard = async function(){
 
   const expired   = docs.filter(d => { const n = daysUntil(d.expiryDate); return n !== null && n < 0; });
   const soon      = docs.filter(d => { const n = daysUntil(d.expiryDate); return n !== null && n >= 0 && n <= 30; });
-  const totalSize = docs.reduce((s, d) => s + (d.size || 0), 0);
   const conflicts = docs.filter(d => d.syncState === 'conflict').length;
   const upcoming  = docs
     .filter(d => d.expiryDate && daysUntil(d.expiryDate) !== null)
     .sort((a, b) => a.expiryDate.localeCompare(b.expiryDate))
     .slice(0, 5);
   const recent    = docs.slice().sort((a, b) => b.createdAt - a.createdAt).slice(0, 5);
-
-  const hour = new Date().getHours();
-  const greet = hour < 12 ? 'Bonjour' : hour < 18 ? 'Bon après-midi' : 'Bonsoir';
-  const profile = await getProfile();
-  const greetName = profile.firstName ? ' ' + esc(profile.firstName) : '';
 
   const upcomingHTML = upcoming.length ? `
     <div class="section-title">Échéances à surveiller</div>
@@ -2071,50 +2561,46 @@ Views.dashboard = async function(){
     </div>` : '';
 
   const recentHTML = recent.length ? `
-    <div class="section-title">Ajouts récents <button class="more" data-nav="#/documents">Tout voir</button></div>
+    <div class="section-title">Documents récents <button class="more" data-nav="#/documents">Tout voir</button></div>
     <div class="card rowlist">
-      ${recent.map(d => {
-        const b = expiryBadge(d.expiryDate);
-        return `
-        <button class="rowitem" data-nav="#/doc/${d.id}">
-          <span class="rowchip ${catChipClass(cats, d.category)}">${CategoriesRepo.iconHTML(cats, d.category, 17)}</span>
-          <span class="r-main">
-            <span class="r-title">${esc(d.title)}</span>
-            <span class="r-sub">Ajouté le ${formatDateTime(d.createdAt)}</span>
-          </span>
-          <span class="r-right">${b ? '<span class="badge ' + b.cls + '">' + b.txt + '</span>' : ''}</span>
-        </button>`;
-      }).join('')}
+      ${recent.map(d => docRowHTML(d, cats)).join('')}
     </div>` : '';
 
+  const profile = await getProfile();
+  const hello = new Date().getHours() >= 18 || new Date().getHours() < 5 ? 'Bonsoir' : 'Bonjour';
+  const greetLine = profile.firstName ? hello + ' ' + esc(profile.firstName) : 'Bienvenue dans votre coffre';
+  const syncStatus = SyncService.getStatus();
+  const syncDot = syncStatus === 'error' ? 'err'
+    : (syncStatus === 'pending' || syncStatus === 'syncing') ? 'warn'
+    : (syncStatus === 'synced') ? '' : 'off';
+
   return `
-    <div class="hero">
-      <h1>${greet}${greetName}</h1>
-      <p>${docs.length} document${docs.length > 1 ? 's' : ''} dans votre coffre. ${esc(SyncService.getLabel())}${Cloud.isSignedIn() ? ' · ' + esc(Cloud.userEmail()) : ''}.</p>
-      <div class="hero-actions">
-        <button class="btn solid" data-nav="#/add">${ic('plus', 15)} Ajouter</button>
-        <button class="btn" data-nav="#/documents">${ic('folder', 15)} Parcourir</button>
+    <div class="dashhead">
+      <h1>${greetLine}</h1>
+      <p class="sub">Retrouvez tous vos documents importants.</p>
+      <div class="meta">
+        <span class="sync-pill"><span class="dot ${syncDot}"></span>${esc(SyncService.getLabel())}</span>
       </div>
     </div>
 
-    <div class="searchbox" id="homeSearch" role="button" tabindex="0" style="margin-top:16px;cursor:pointer">
+    <form class="searchbox" id="homeSearch" role="search" style="margin-top:18px">
       ${ic('search', 18)}
-      <span style="color:var(--muted)">Rechercher un document…</span>
-    </div>
+      <input id="homeSearchInput" type="search" placeholder="Rechercher un document…" autocomplete="off" enterkeyhint="search" aria-label="Rechercher un document">
+    </form>
 
-    <div class="statgrid">
-      <div class="card stat">
-        <span class="wm" style="color:#4f46e5">${ic('folder')}</span>
-        <span class="s-value">${docs.length}</span><span class="s-label">Documents actifs</span></div>
-      <div class="card stat">
-        <span class="wm" style="color:#b45309">${ic('clock')}</span>
-        <span class="s-value">${soon.length}</span><span class="s-label">Expirent sous 30 j</span></div>
-      <div class="card stat">
-        <span class="wm" style="color:#be123c">${ic('alert')}</span>
-        <span class="s-value">${expired.length}</span><span class="s-label">Déjà expirés</span></div>
-      <div class="card stat">
-        <span class="wm" style="color:#0369a1">${ic('database')}</span>
-        <span class="s-value">${formatBytes(totalSize)}</span><span class="s-label">Espace utilisé</span></div>
+    <div class="statstrip" aria-label="Statistiques">
+      <div class="st">
+        <span class="st-ic" style="background:var(--primary-soft);color:var(--primary-deep)">${ic('folder', 16)}</span>
+        <span class="s-value">${docs.length}</span><span class="s-label">Documents</span>
+      </div>
+      <button class="st" data-nav="#/documents?cat=renew">
+        <span class="st-ic" style="background:var(--warn-soft);color:var(--warn)">${ic('clock', 16)}</span>
+        <span class="s-value">${soon.length}</span><span class="s-label">Bientôt expirés</span>
+      </button>
+      <button class="st" data-nav="#/documents?cat=renew">
+        <span class="st-ic" style="background:var(--danger-soft);color:var(--danger)">${ic('alert', 16)}</span>
+        <span class="s-value">${expired.length}</span><span class="s-label">Expirés</span>
+      </button>
     </div>
 
     ${conflicts ? `
@@ -2130,19 +2616,16 @@ Views.dashboard = async function(){
 
     ${upcomingHTML}
 
-    <div class="section-title">Vos catégories</div>
+    <div class="section-title">Mes dossiers</div>
     <div class="foldergrid">
       ${cats.map(c => {
         const n = docs.filter(d => d.category === c.id).length;
-        const [fg1, fg2] = folderStyle(cats, c.id);
+        const [fc, fa] = folderStyle(cats, c.id);
         return `
-        <button class="foldercard" style="--fg1:${fg1};--fg2:${fg2}" data-nav="#/documents?cat=${c.id}" aria-label="${esc(c.label)}">
-          <span class="f-tab"></span>
-          <span class="f-peek"><i></i><i></i><i></i></span>
-          <span class="f-flap">
-            <span class="f-name">${ic('folder', 13)}<span>${esc(c.label)}</span></span>
-            <span class="f-count">${n} document${n > 1 ? 's' : ''}</span>
-          </span>
+        <button class="folder" style="--fc:${fc};--fa:${fa}" data-nav="#/documents?cat=${c.id}" aria-label="${esc(c.label)}">
+          <span class="fold-ic">${ic(c.icon, 18)}</span>
+          <span class="fold-name">${esc(c.label)}</span>
+          <span class="fold-count">${n} document${n > 1 ? 's' : ''}</span>
         </button>`;
       }).join('')}
     </div>
@@ -2152,20 +2635,23 @@ Views.dashboard = async function(){
 };
 
 function bindDashboardView(){
-  const hs = $('#homeSearch');
-  if (hs){
-    hs.onclick = () => { focusDocSearchNext = true; Router.navigate('#/documents'); };
-    hs.onkeydown = e => { if (e.key === 'Enter'){ focusDocSearchNext = true; Router.navigate('#/documents'); } };
-  }
+  const form = $('#homeSearch');
+  if (form) form.onsubmit = e => {
+    e.preventDefault();
+    docState.q = $('#homeSearchInput').value;
+    docState.cat = 'all';
+    Router.navigate('#/documents');
+  };
 }
 
 /* ---------- Liste des documents ---------- */
-const docState = { q:'', cat:'all', sort:'recent' };
+const docState = { q:'', cat:'all', sort:'recent', view:'grid' };
 let focusDocSearchNext = false;
 
 Views.documents = async function(params){
   const cats = await CategoriesRepo.all();
   if (params && params.cat) docState.cat = params.cat;
+  docState.view = await DB.kvGet('docView', 'grid');
 
   return `
     <div class="pagehead"><h2>Documents</h2><p>Recherchez, filtrez et retrouvez vos pièces.</p></div>
@@ -2176,16 +2662,24 @@ Views.documents = async function(params){
       </div>
       <div class="chips" id="catChips">
         <button class="chip ${docState.cat === 'all' ? 'active' : ''}" data-cat="all">${ic('folder', 14)} Toutes</button>
+        <button class="chip ${docState.cat === 'renew' ? 'active' : ''}" data-cat="renew">${ic('clock', 14)} À renouveler</button>
         ${cats.map(c => '<button class="chip ' + (docState.cat === c.id ? 'active' : '') + '" data-cat="' + c.id + '">' + ic(c.icon, 14) + ' ' + esc(c.label) + '</button>').join('')}
       </div>
-      <div class="field" style="max-width:220px">
-        <select id="docSort" aria-label="Trier">
-          <option value="recent" ${docState.sort === 'recent' ? 'selected' : ''}>Plus récents</option>
-          <option value="title"  ${docState.sort === 'title'  ? 'selected' : ''}>Titre (A → Z)</option>
-          <option value="expiry" ${docState.sort === 'expiry' ? 'selected' : ''}>Échéance la plus proche</option>
-        </select>
+      <div class="toolrow">
+        <div class="field" style="max-width:240px">
+          <select id="docSort" aria-label="Trier">
+            <option value="recent" ${docState.sort === 'recent' ? 'selected' : ''}>Plus récents</option>
+            <option value="title"  ${docState.sort === 'title'  ? 'selected' : ''}>Titre (A → Z)</option>
+            <option value="expiry" ${docState.sort === 'expiry' ? 'selected' : ''}>Échéance la plus proche</option>
+          </select>
+        </div>
+        <div class="viewtoggle" role="group" aria-label="Mode d'affichage">
+          <button id="viewGrid" class="${docState.view === 'grid' ? 'on' : ''}" aria-label="Vue en grille">${ic('grid', 17)}</button>
+          <button id="viewList" class="${docState.view === 'list' ? 'on' : ''}" aria-label="Vue en liste">${ic('list', 17)}</button>
+        </div>
       </div>
     </div>
+    <div id="docCount" class="docCount"></div>
     <div id="docList"></div>
   `;
 };
@@ -2196,14 +2690,22 @@ async function renderDocList(){
   const q = docState.q.trim().toLowerCase();
 
   let list = docs.filter(d => {
-    if (docState.cat !== 'all' && d.category !== docState.cat) return false;
+    if (docState.cat === 'renew'){
+      const n = daysUntil(d.expiryDate);
+      if (n === null || n > 30) return false;
+    } else if (docState.cat !== 'all' && d.category !== docState.cat) return false;
     if (!q) return true;
-    return [d.title, d.notes, d.fileName].some(f => (f || '').toLowerCase().includes(q));
+    return [d.title, d.notes, d.fileName, CategoriesRepo.labelOf(cats, d.category)]
+      .some(f => (f || '').toLowerCase().includes(q));
   });
 
   if (docState.sort === 'title')       list.sort((a, b) => a.title.localeCompare(b.title, 'fr'));
   else if (docState.sort === 'expiry') list.sort((a, b) => (a.expiryDate || '9999').localeCompare(b.expiryDate || '9999'));
   else                                 list.sort((a, b) => b.createdAt - a.createdAt);
+
+  const count = $('#docCount');
+  if (count) count.textContent = list.length + ' document' + (list.length > 1 ? 's' : '') +
+    (docState.cat === 'renew' ? ' à renouveler (expirés ou dans moins de 30 jours)' : '');
 
   const root = $('#docList');
   if (!list.length){
@@ -2216,27 +2718,9 @@ async function renderDocList(){
     return;
   }
 
-  root.innerHTML = '<div class="docgrid">' + list.map(d => {
-    const b = expiryBadge(d.expiryDate);
-    const t = fileTypeStyle(d);
-    const thumb = UI.thumbFor(d);
-    const isImage = (d.mime || '').startsWith('image/') ||
-      /\.(jpe?g|png|gif|webp|heic|bmp|svg)$/i.test(d.fileName || '');
-    const head = thumb && isImage
-      ? '<img src="' + thumb + '" alt="">'
-      : '<span class="type-tile" style="color:' + t.c2 + '">' + ic(t.icon, 30) + '</span>';
-    return `
-      <button class="card doccard" data-nav="#/doc/${d.id}" style="--fc1:${t.c1};--fc2:${t.c2}">
-        <span class="dhead">${head}<span class="ext-badge">${esc(t.label)}</span></span>
-        <span class="body">
-          <span class="d-title">${esc(d.title)}</span>
-          <span class="d-meta">
-            <span class="d-cat">${CategoriesRepo.iconHTML(cats, d.category, 12)} ${esc(CategoriesRepo.labelOf(cats, d.category))}</span>
-            ${b ? '<span class="badge ' + b.cls + '">' + b.txt + '</span>' : ''}
-          </span>
-        </span>
-      </button>`;
-  }).join('') + '</div>';
+  root.innerHTML = docState.view === 'list'
+    ? '<div class="card rowlist">' + list.map(d => docRowHTML(d, cats)).join('') + '</div>'
+    : '<div class="docgrid">' + list.map(d => docCardHTML(d, cats)).join('') + '</div>';
 }
 
 /* ---------- Ajout / modification ---------- */
@@ -2248,13 +2732,14 @@ Views.form = async function(params){
 
   return `
     <div class="pagehead"><h2>${isEdit ? 'Modifier le document' : 'Nouveau document'}</h2>
-      <p>${isEdit ? 'Mettez à jour les informations de votre pièce.' : 'PDF ou image, conservé localement sur votre appareil.'}</p></div>
+      <p>${isEdit ? 'Mettez à jour les informations de votre pièce.' : 'PDF ou image (20 Mo maximum), conservé sur votre appareil et synchronisé si vous êtes connecté.'}</p></div>
     <form class="card form" id="docForm">
       <div class="field">
         <label>Fichier ${isEdit ? '(laisser vide pour conserver l\u2019actuel)' : 'PDF ou image *'}</label>
         <label class="dropzone" id="dropzone">
           <div class="dz-icon">${ic('file-plus', 30)}</div>
           <div>Glissez un fichier ici ou <strong>parcourez</strong></div>
+          <div class="dz-preview" id="dzPreview"></div>
           <div class="dz-name" id="dzName">${isEdit && doc.fileName ? esc(doc.fileName) : ''}</div>
         </label>
         <input type="file" id="docFile" accept=".pdf,application/pdf,image/*" hidden>
@@ -2304,10 +2789,32 @@ function bindFormView(doc){
     const valid = file.type === 'application/pdf' || file.type.startsWith('image/') ||
       /\.(pdf|png|jpe?g|gif|webp|bmp|heic|heif)$/i.test(file.name);
     if (!valid){ UI.toast('Format non accepté. Choisissez un PDF ou une image.'); return false; }
+    if (file.size > MAX_FILE_BYTES){ UI.toast('Fichier trop volumineux (' + formatBytes(file.size) + '). Maximum : ' + formatBytes(MAX_FILE_BYTES) + '.'); return false; }
     pickedFile = file;
     dzName.textContent = file.name + ' (' + formatBytes(file.size) + ')';
+    updatePreview(file);
     return true;
   };
+  let prevURL = null;
+  function updatePreview(f){
+    if (prevURL){ URL.revokeObjectURL(prevURL); prevURL = null; }
+    const host = $('#dzPreview');
+    if (!host) return;
+    if (f && (f.type || '').startsWith('image/')){
+      prevURL = URL.createObjectURL(f);
+      host.innerHTML = '<img src="' + prevURL + '" alt="Aperçu" onerror="this.remove()">';
+    } else if (f){
+      host.innerHTML = '<span class="dz-file">' + ic('file-text', 22) + '</span>';
+    } else host.innerHTML = '';
+  }
+  if (doc && doc.file instanceof Blob && (doc.mime || '').startsWith('image/')){
+    host0();
+  }
+  function host0(){
+    const host = $('#dzPreview');
+    const u = UI.thumbFor(doc);
+    if (host && u) host.innerHTML = '<img src="' + u + '" alt="Aperçu" onerror="this.remove()">';
+  }
   fileInput.addEventListener('change', () => {
     if (fileInput.files[0]) acceptFile(fileInput.files[0]);
   });
@@ -2331,9 +2838,13 @@ function bindFormView(doc){
     };
     if (!data.title.trim()){ UI.toast('Le titre est obligatoire.'); return; }
     if (!doc && !pickedFile){ UI.toast('Choisissez un fichier PDF ou image.'); return; }
+    if (data.issueDate && data.expiryDate && data.expiryDate < data.issueDate){
+      UI.toast('La date d\u2019expiration est antérieure à la date d\u2019émission.'); return;
+    }
 
     try {
-      const saved = await DocumentsRepo.save(data, pickedFile);
+      const toSave = pickedFile ? await compressImage(pickedFile) : null;
+      const saved = await DocumentsRepo.save(data, toSave);
       UI.toast(doc ? 'Document mis à jour.' : 'Document ajouté au coffre.');
       Router.navigate('#/doc/' + saved.id);
     } catch (err){
@@ -2343,25 +2854,120 @@ function bindFormView(doc){
 }
 
 /* ---------- Détail d'un document ---------- */
+let currentFileURL = null;
+
+/* Lecteur intégré plein écran : PDF dans une iframe, image en grand. */
+function openFullscreenViewer(doc, fileURL){
+  const isImage = (doc.mime || '').startsWith('image/') || /\.(jpe?g|png|gif|webp|heic|bmp|svg)$/i.test(doc.fileName || '');
+  const isPdf = (doc.mime || '').includes('pdf') || /\.pdf$/i.test(doc.fileName || '');
+  const root = document.createElement('div');
+  root.className = 'viewer';
+  root.innerHTML = `
+    <div class="viewer-bar">
+      <span class="viewer-title">${ic('file', 15)} ${esc(doc.title)}</span>
+      <span class="viewer-actions">
+        <a class="btn" href="${fileURL}" target="_blank" rel="noopener">${ic('expand', 15)} <span class="v-lbl">Nouvel onglet</span></a>
+        <a class="btn" href="${fileURL}" download="${esc(doc.fileName || 'document')}">${ic('download', 15)} <span class="v-lbl">Enregistrer</span></a>
+        <button type="button" class="btn" data-act="close">${ic('arrow-left', 15)} <span class="v-lbl">Fermer</span></button>
+      </span>
+    </div>
+    <div class="viewer-body">
+      ${isPdf ? '<iframe src="' + fileURL + '" title="' + esc(doc.title) + '"></iframe>'
+              : '<img src="' + fileURL + '" alt="' + esc(doc.title) + '">'}
+    </div>`;
+  document.body.appendChild(root);
+  let closed = false;
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  const onFs = () => { if (!document.fullscreenElement) close(); };
+  const close = () => {
+    if (closed) return;
+    closed = true;
+    document.removeEventListener('keydown', onKey);
+    document.removeEventListener('fullscreenchange', onFs);
+    root.remove();
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  };
+  root.querySelector('[data-act=close]').onclick = close;
+  document.addEventListener('keydown', onKey);
+  document.addEventListener('fullscreenchange', onFs);
+  /* Plein écran natif quand l'appareil le permet, sinon la vitre couvre tout l'écran. */
+  if (root.requestFullscreen) root.requestFullscreen().catch(() => {});
+}
+
 Views.doc = async function(params){
   const doc = await DB.getDoc(params.id);
   const cats = await CategoriesRepo.all();
   if (!doc || doc.deleted) return '<div class="card empty"><div class="big">' + ic('help', 46) + '</div><strong>Document introuvable</strong></div>';
 
   const b = expiryBadge(doc.expiryDate);
-  const isImage = (doc.mime || '').startsWith('image/');
-  const isPdf = (doc.mime || '').includes('pdf');
-  let fileURL = null;
-  if (doc.file instanceof Blob){ fileURL = URL.createObjectURL(doc.file); }
+  const isImage = isImageDoc(doc);
+  const isPdf = isPdfDoc(doc);
+  const t = fileTypeStyle(doc);
+  if (currentFileURL){ URL.revokeObjectURL(currentFileURL); currentFileURL = null; }
+  if (doc.file instanceof Blob){ currentFileURL = URL.createObjectURL(doc.file); }
+  const hasFile = !!currentFileURL;
+  /* L'aperçu PDF intégré est fiable sur ordinateur ; sur mobile on propose le lecteur plein écran. */
+  const canInlinePdf = !/iPad|iPhone|iPod|Android/i.test(navigator.userAgent) && window.matchMedia('(min-width:700px)').matches;
+  const canShare = hasFile && typeof navigator.canShare === 'function';
+  const catLabel = esc(CategoriesRepo.labelOf(cats, doc.category));
+
+  /* --- Aperçu --- */
+  let preview;
+  if (isImage && hasFile) preview = '<img src="' + currentFileURL + '" alt="' + esc(doc.title) + '">';
+  else if (isPdf && hasFile && canInlinePdf) preview = '<iframe src="' + currentFileURL + '#toolbar=0&navpanes=0" title="Aperçu du document" tabindex="-1"></iframe>';
+  else preview = '<span class="hero-cover" style="background:linear-gradient(135deg,' + t.c1 + ',' + t.c2 + ')">' + ic(t.icon) + '<em>' + esc(t.label) + '</em>' +
+    (hasFile ? '<small>Touchez pour ouvrir</small>' : (doc.needsFileDownload ? '<small>Fichier à récupérer du cloud</small>' : '')) + '</span>';
+
+  /* --- Validité : état, jours restants, progression --- */
+  let validity;
+  if (doc.expiryDate && b){
+    const dleft = b.days;
+    let pct = null;
+    if (doc.issueDate){
+      const total = new Date(doc.expiryDate + 'T00:00:00') - new Date(doc.issueDate + 'T00:00:00');
+      const elapsed = Date.now() - new Date(doc.issueDate + 'T00:00:00');
+      if (total > 0) pct = Math.max(0, Math.min(100, Math.round(elapsed / total * 100)));
+    }
+    const head = dleft < 0 ? 'Document expiré' : dleft === 0 ? 'Expire aujourd’hui' : 'Valide encore ' + plural(dleft, 'jour');
+    const icon = dleft < 0 ? 'alert' : (b.cls === 'green' || b.cls === 'blue') ? 'check' : 'clock';
+    validity = '<div class="validity ' + b.cls + '">' +
+      '<div class="v-top"><span class="v-ic">' + ic(icon) + '</span><span>' +
+        '<span class="v-head">' + head + '</span>' +
+        '<span class="v-sub">' + (dleft < 0 ? 'Expiré le ' : 'Expire le ') + formatDate(doc.expiryDate) + '</span></span></div>' +
+      (pct !== null
+        ? '<div><div class="v-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><span style="width:' + pct + '%"></span></div>' +
+          '<div class="v-foot"><span>Émis le ' + formatDate(doc.issueDate) + '</span><span>' + pct + ' % écoulé</span></div></div>'
+        : '') +
+      '</div>';
+  } else {
+    validity = '<div class="validity none"><div class="v-top"><span class="v-ic">' + ic('calendar') + '</span><span>' +
+      '<span class="v-head" style="color:var(--ink)">Aucune échéance suivie</span>' +
+      '<span class="v-sub">Ajoutez une date d’expiration pour suivre la validité de ce document.</span></span></div></div>';
+  }
+
+  /* --- Actions rapides --- */
+  const quick = '<div class="qa-row">' +
+    (hasFile ? '<button class="qa main" id="btnOpenFile">' + ic('expand') + 'Ouvrir</button>' : '') +
+    (canShare ? '<button class="qa" id="btnShare">' + ic('share') + 'Partager</button>' : '') +
+    (hasFile ? '<a class="qa" href="' + currentFileURL + '" download="' + esc(doc.fileName || 'document') + '">' + ic('download') + 'Enregistrer</a>' : '') +
+    (doc.needsFileDownload && doc.storagePath ? '<button class="qa" id="btnFetchFile">' + ic('cloud') + 'Récupérer</button>' : '') +
+    '<button class="qa" data-nav="#/edit/' + doc.id + '">' + ic('pencil') + 'Modifier</button>' +
+  '</div>';
+
+  const row = (icon, k, v) => '<div class="drow"><span class="di">' + ic(icon) + '</span><span class="dmain"><span class="dk">' + k + '</span><span class="dv">' + v + '</span></span></div>';
+
+  const retry = (doc.syncState === 'pending' && Cloud.isSignedIn())
+    ? '<button class="btn btn-ghost" id="btnRetrySync" style="padding:5px 12px;min-height:34px;font-size:.8rem">Réessayer</button>' : '';
 
   const conflictHTML = doc.syncState === 'conflict' && doc.conflictRemote ? `
-    <div class="card" style="padding:16px;border-color:var(--danger);margin-top:16px">
+    <div class="card" style="padding:16px;border-color:var(--danger);margin-top:20px">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;color:var(--danger);font-weight:800">
         ${ic('alert', 17)} Conflit de synchronisation
       </div>
-      <p style="font-size:.85rem;color:var(--muted);margin-bottom:12px">
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:${doc.conflictRemote.deleted ? '8' : '12'}px">
         Ce document a aussi été modifié sur un autre appareil. Choisissez la version à conserver.
       </p>
+      ${doc.conflictRemote.deleted ? '<p style="font-size:.85rem;color:var(--danger);font-weight:700;margin-bottom:12px">Sur l’autre appareil, ce document a été mis à la corbeille.</p>' : ''}
       <div class="form-actions">
         <button class="btn btn-primary" id="btnKeepLocal">Garder ma version</button>
         <button class="btn btn-outline" id="btnTakeRemote">Prendre la version distante</button>
@@ -2369,82 +2975,130 @@ Views.doc = async function(params){
     </div>` : '';
 
   return `
-    <div class="pagehead">
-      <button class="btn btn-ghost" data-nav="#/documents" style="padding:7px 14px;margin-bottom:12px">${ic('arrow-left', 15)} Retour</button>
+    <div class="dhead">
+      <div class="topline">
+        <button class="iconbtn" data-nav="#/documents" aria-label="Retour">${ic('arrow-left')}</button>
+        ${syncBadge(doc)}
+      </div>
       <h2>${esc(doc.title)}</h2>
-      <p><span class="d-cat" style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;background:var(--primary-soft);color:var(--primary-deep);font-size:.75rem;font-weight:700">${CategoriesRepo.iconHTML(cats, doc.category, 12)} ${esc(CategoriesRepo.labelOf(cats, doc.category))}</span></p>
+      <div class="dtags">
+        <span class="dtag">${CategoriesRepo.iconHTML(cats, doc.category)} ${catLabel}</span>
+        <span class="dtag" style="background:#F1F3F7;color:var(--muted)">${esc(t.label)}${doc.size ? ' · ' + formatBytes(doc.size) : ''}</span>
+      </div>
     </div>
 
-    <div class="detail-preview">
-      ${isImage && fileURL ? '<img src="' + fileURL + '" alt="' + esc(doc.title) + '">'
-        : isPdf && fileURL ? '<iframe src="' + fileURL + '" title="Aperçu PDF"></iframe>'
-        : UI.fileIconHTML(doc)}
-    </div>
-    <div style="margin-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
-      ${fileURL ? '<a class="btn btn-ghost" href="' + fileURL + '" download="' + esc(doc.fileName || 'document') + '">' + ic('download', 15) + ' Enregistrer une copie</a>' : ''}
-      ${doc.needsFileDownload && doc.storagePath ? '<button class="btn btn-ghost" id="btnFetchFile">' + ic('cloud', 15) + ' Récupérer le fichier du cloud</button>' : ''}
+    <div class="detail-hero" id="detailHero" ${hasFile ? 'role="button" tabindex="0" aria-label="Ouvrir le document en plein écran"' : ''}>
+      ${preview}
+      ${hasFile ? '<span class="hero-hit"></span><span class="hero-zoom">' + ic('expand') + '</span>' : ''}
     </div>
 
-    <div class="section-title">Informations</div>
-    <div class="card">
-      <div class="meta-list">
-        <div class="meta-row"><span class="k">Fichier</span><span class="v">${esc(doc.fileName || '—')}</span></div>
-        <div class="meta-row"><span class="k">Taille</span><span class="v">${formatBytes(doc.size)}</span></div>
-        <div class="meta-row"><span class="k">Date d'émission</span><span class="v">${formatDate(doc.issueDate)}</span></div>
-        <div class="meta-row"><span class="k">Expiration</span>
-          <span class="v" style="display:flex;align-items:center;gap:8px">${formatDate(doc.expiryDate)} ${b ? '<span class="badge ' + b.cls + '">' + b.txt + '</span>' : ''}</span></div>
-        <div class="meta-row"><span class="k">Synchronisation</span><span class="v">${syncBadge(doc)}</span></div>
-        ${doc.syncError ? '<div class="meta-row"><span class="k">Détail</span><span class="v" style="color:var(--danger)">' + esc(doc.syncError) + '</span></div>' : ''}
-        <div class="meta-row"><span class="k">Ajouté le</span><span class="v">${formatDateTime(doc.createdAt)}</span></div>
-        <div class="meta-row"><span class="k">Modifié le</span><span class="v">${formatDateTime(doc.updatedAt)}</span></div>
+    ${validity}
+    ${quick}
+    ${conflictHTML}
+
+    <div class="dgroup">
+      <h3>Détails</h3>
+      <div class="card">
+        ${row('folder', 'Catégorie', catLabel)}
+        ${row('calendar', 'Date d’émission', formatDate(doc.issueDate))}
+        ${row('clock', 'Date d’expiration', formatDate(doc.expiryDate) + (b ? ' <span class="badge ' + b.cls + '">' + b.txt + '</span>' : ''))}
       </div>
     </div>
 
     ${doc.notes ? `
-    <div class="section-title">Notes</div>
-    <div class="card" style="padding:16px;font-size:.92rem;white-space:pre-wrap">${esc(doc.notes)}</div>` : ''}
+    <div class="dgroup">
+      <h3>Notes</h3>
+      <div class="card" style="padding:16px;font-size:.92rem;white-space:pre-wrap">${esc(doc.notes)}</div>
+    </div>` : ''}
 
-    ${conflictHTML}
-
-    <div class="form-actions" style="margin-top:20px">
-      <button class="btn btn-primary" data-nav="#/edit/${doc.id}">${ic('pencil', 15)} Modifier</button>
-      <button class="btn btn-danger" id="btnTrash">${ic('trash', 15)} Corbeille</button>
+    <div class="dgroup">
+      <h3>Fichier</h3>
+      <div class="card">
+        ${doc.fileName || doc.size
+          ? row('file', 'Nom', esc(doc.fileName || '—')) + row('database', 'Type et taille', esc(t.label) + ' · ' + formatBytes(doc.size))
+          : row('file', 'Fichier', 'Aucun fichier joint')}
+      </div>
     </div>
+
+    <div class="dgroup">
+      <h3>Suivi</h3>
+      <div class="card">
+        ${row('plus', 'Ajouté le', formatDateTime(doc.createdAt))}
+        ${row('pencil', 'Modifié le', formatDateTime(doc.updatedAt))}
+        ${row('cloud', 'Synchronisation', syncBadge(doc) + retry)}
+        ${doc.syncError ? row('alert', 'Détail', '<span style="color:var(--danger)">' + esc(doc.syncError) + '</span>') : ''}
+      </div>
+    </div>
+
+    <button class="btn btn-trash" id="btnTrash">${ic('trash', 16)} Mettre à la corbeille</button>
   `;
 };
 
 async function bindDocView(){
+  const currentId = () => Router.parse().path.split('/')[1];
+
+  /* Ouverture du lecteur plein écran (aperçu ou bouton Ouvrir). */
+  const openDetail = async () => {
+    if (!currentFileURL) return;
+    const d = await DB.getDoc(currentId());
+    if (d) openFullscreenViewer(d, currentFileURL);
+  };
+  const heroEl = $('#detailHero');
+  if (heroEl && currentFileURL){
+    heroEl.onclick = openDetail;
+    heroEl.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openDetail(); } };
+  }
+  const openBtn = $('#btnOpenFile');
+  if (openBtn) openBtn.onclick = openDetail;
+
+  /* Partage natif du fichier (feuille de partage du téléphone). */
+  const shareBtn = $('#btnShare');
+  if (shareBtn) shareBtn.onclick = async () => {
+    const d = await DB.getDoc(currentId());
+    if (!d || !(d.file instanceof Blob)) return;
+    const f = new File([d.file], d.fileName || 'document', { type: d.file.type || d.mime || 'application/octet-stream' });
+    try {
+      if (navigator.canShare && navigator.canShare({ files:[f] })) await navigator.share({ files:[f], title:d.title });
+      else UI.toast('Le partage de fichiers n’est pas pris en charge sur cet appareil.');
+    } catch (e){
+      if (e && e.name !== 'AbortError') UI.toast('Partage impossible.');
+    }
+  };
+
+  const retryBtn = $('#btnRetrySync');
+  if (retryBtn) retryBtn.onclick = async () => {
+    UI.toast('Synchronisation en cours…');
+    await SyncService.run({ force:true });
+    Router.reload();
+  };
+
   const btn = $('#btnTrash');
   if (btn) btn.onclick = async () => {
     const ok = await UI.confirm({
-      title:'Mettre à la corbeille ?', text:'Vous pourrez le restaurer depuis la corbeille.',
+      title:'Mettre à la corbeille ?', text:'Vous pourrez le restaurer pendant ' + TRASH_DAYS + ' jours depuis la corbeille.',
       confirmLabel:'Mettre à la corbeille', danger:true,
     });
     if (!ok) return;
-    const id = Router.parse().path.split('/')[1];
-    await DocumentsRepo.trash(id);
+    await DocumentsRepo.trash(currentId());
     UI.toast('Document déplacé dans la corbeille.');
     Router.navigate('#/documents');
   };
 
   const keep = $('#btnKeepLocal');
   if (keep) keep.onclick = async () => {
-    const id = Router.parse().path.split('/')[1];
     UI.toast('Envoi de votre version…');
-    await SyncService.resolveKeepLocal(id);
+    await SyncService.resolveKeepLocal(currentId());
     Router.reload();
   };
   const take = $('#btnTakeRemote');
   if (take) take.onclick = async () => {
-    const id = Router.parse().path.split('/')[1];
     UI.toast('Récupération de la version distante…');
-    await SyncService.resolveTakeRemote(id);
+    await SyncService.resolveTakeRemote(currentId());
     Router.reload();
   };
   const fetchBtn = $('#btnFetchFile');
   if (fetchBtn) fetchBtn.onclick = async () => {
-    const id = Router.parse().path.split('/')[1];
-    const doc = await DB.getDoc(id);
+    const doc = await DB.getDoc(currentId());
     if (doc && doc.storagePath){
       try {
         doc.file = await Cloud.storageDownload(doc.storagePath);
@@ -2460,31 +3114,76 @@ async function bindDocView(){
   };
 }
 
+/* ---------- Nouveau mot de passe (lien de récupération) ---------- */
+Views.reset = async function(){
+  return `
+    <div class="authwrap">
+      <div class="authcard">
+        <div style="display:flex;justify-content:center;margin-bottom:12px">
+          <span style="width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:rgba(var(--tint),.12);color:var(--primary)">${ic('key', 30)}</span>
+        </div>
+        <h2 style="text-align:center;margin-bottom:6px">Nouveau mot de passe</h2>
+        <p class="w-note" style="margin-bottom:16px">Choisissez un mot de passe d'au moins 6 caractères pour votre coffre.</p>
+        <form id="resetForm" style="display:flex;flex-direction:column;gap:12px">
+          <div class="field">
+            <label>Nouveau mot de passe</label>
+            <input id="rstPw" type="password" required minlength="6" autocomplete="new-password" placeholder="••••••••">
+          </div>
+          <div class="field">
+            <label>Confirmer le mot de passe</label>
+            <input id="rstPw2" type="password" required minlength="6" autocomplete="new-password" placeholder="••••••••">
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%">${ic('key', 15)} Enregistrer</button>
+        </form>
+        <button class="authlink" data-nav="#/">Retour au coffre</button>
+      </div>
+    </div>`;
+};
+
+function bindResetView(){
+  $('#resetForm').onsubmit = async e => {
+    e.preventDefault();
+    const a = $('#rstPw').value, b = $('#rstPw2').value;
+    if (a !== b){ UI.toast('Les deux mots de passe ne correspondent pas.'); return; }
+    try {
+      await Cloud.updatePassword(a);
+      UI.toast('Mot de passe mis à jour. Bienvenue dans votre coffre.');
+      location.hash = '#/';
+    } catch (err){
+      UI.toast('Échec : ' + err.message);
+    }
+  };
+}
+
 /* ---------- Corbeille ---------- */
 Views.trash = async function(){
   const deleted = await DocumentsRepo.listDeleted();
-  const cats = await CategoriesRepo.all();
   deleted.sort((a, b) => b.updatedAt - a.updatedAt);
+  const cats = await CategoriesRepo.all();
 
   return `
-    <div class="pagehead"><h2>Corbeille</h2><p>Les documents supprimés restent récupérables ici.</p></div>
+    <div class="pagehead"><h2>Corbeille</h2><p>Les documents sont supprimés définitivement après ${TRASH_DAYS} jours.</p></div>
     ${deleted.length ? `
       <div style="margin-bottom:14px;text-align:right">
         <button class="btn btn-danger" id="btnEmptyTrash">Vider la corbeille</button>
       </div>
       <div class="card rowlist">
-        ${deleted.map(d => `
-          <div class="rowitem">
-            <span class="rowchip ${catChipClass(cats, d.category)}">${CategoriesRepo.iconHTML(cats, d.category, 17)}</span>
+        ${deleted.map(d => {
+          const left = Math.max(0, TRASH_DAYS - Math.floor((Date.now() - (d.updatedAt || 0)) / DAY_MS));
+          return `
+          <div class="rowitem trashrow">
+            ${docPreviewHTML(d, 'rowthumb')}
             <span class="r-main">
               <span class="r-title">${esc(d.title)}</span>
               <span class="r-sub">${esc(CategoriesRepo.labelOf(cats, d.category))} · supprimé le ${formatDateTime(d.updatedAt)}</span>
+              <span class="r-sub" style="color:var(--warn);font-weight:700">Suppression définitive ${left === 0 ? 'aujourd’hui' : 'dans ' + plural(left, 'jour')}</span>
             </span>
-            <span class="r-right" style="flex-direction:row;gap:8px">
-              <button class="btn btn-ghost" data-restore="${d.id}" style="padding:7px 12px">Restaurer</button>
-              <button class="btn btn-danger" data-purge="${d.id}" style="padding:7px 12px">Supprimer</button>
+            <span class="r-actions">
+              <button class="btn btn-ghost" data-restore="${d.id}">Restaurer</button>
+              <button class="btn btn-danger" data-purge="${d.id}">Supprimer</button>
             </span>
-          </div>`).join('')}
+          </div>`;
+        }).join('')}
       </div>` : `
       <div class="card empty"><div class="big">${ic('trash', 46)}</div><strong>La corbeille est vide</strong></div>`}
   `;
@@ -2520,57 +3219,173 @@ async function bindTrashView(){
 }
 
 /* ---------- Bienvenue (onboarding) ---------- */
-const WELCOME_SLIDES = [
-  { icon:'shield', title:'Bienvenue dans MON COFFRE',
-    text:'Vos documents essentiels au même endroit : identité, études, travail, santé… en sécurité sur votre appareil.' },
-  { icon:'folder', title:'Organisés et retrouvables',
-    text:'Classez par catégories, retrouvez une pièce en quelques secondes et soyez alerté avant chaque expiration.' },
-  { icon:'cloud', title:'Sur tous vos appareils',
-    text:'Connectez-vous pour synchroniser automatiquement votre coffre. Accessible hors ligne, jamais public.' },
+/* Illustrations vectorielles de l'introduction (couleurs liées au thème choisi). */
+function wGlyph(name, x, y, size, color){
+  return '<svg x="' + x + '" y="' + y + '" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[name] || ICONS.file) + '</svg>';
+}
+function wChip(name, x, y, bg, fg, cls){
+  return '<g class="w-float ' + cls + '"><rect x="' + x + '" y="' + y + '" width="44" height="44" rx="13" fill="' + bg + '" stroke="rgba(15,23,42,.07)"/>' + wGlyph(name, x + 11, y + 11, 22, fg) + '</g>';
+}
+const W_FONT = 'font-family="Noto Sans,system-ui,sans-serif"';
+
+const WELCOME_ART = [
+  /* 1 — coffre */
+  () => `<svg viewBox="0 0 260 220" aria-hidden="true">
+    <circle cx="130" cy="112" r="96" fill="var(--primary-soft)"/>
+    <circle cx="130" cy="112" r="66" fill="#fff" opacity=".75"/>
+    <g class="w-float">
+      <rect x="80" y="62" width="100" height="100" rx="28" fill="var(--primary)"/>
+      <path d="M130 84l27 11v19c0 17-11 29-27 36-16-7-27-19-27-36V95z" fill="none" stroke="#fff" stroke-width="6.5" stroke-linejoin="round"/>
+      <path d="M118 117l9 9 17-19" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    ${wChip('id-card', 22, 44, '#EEF2FF', '#4F46E5', 'd1')}
+    ${wChip('graduation', 194, 52, '#E0F2FE', '#0369A1', 'd2')}
+    ${wChip('briefcase', 30, 138, '#D1FAE5', '#047857', 'd3')}
+    ${wChip('health', 190, 142, '#FFE4E6', '#BE123C', 'd4')}
+  </svg>`,
+
+  /* 2 — rangement */
+  () => `<svg viewBox="0 0 260 220" aria-hidden="true">
+    <circle cx="130" cy="112" r="96" fill="var(--primary-soft)"/>
+    <g transform="rotate(-10 130 118)">
+      <rect x="72" y="44" width="104" height="132" rx="14" fill="#fff" stroke="var(--line)"/>
+      <rect x="72" y="44" width="104" height="26" rx="14" fill="#F59E0B"/><rect x="72" y="58" width="104" height="12" fill="#F59E0B"/>
+    </g>
+    <g transform="rotate(8 130 118)">
+      <rect x="84" y="46" width="104" height="132" rx="14" fill="#fff" stroke="var(--line)"/>
+      <rect x="84" y="46" width="104" height="26" rx="14" fill="#0284C7"/><rect x="84" y="60" width="104" height="12" fill="#0284C7"/>
+    </g>
+    <g class="w-float">
+      <rect x="78" y="50" width="104" height="132" rx="14" fill="#fff" stroke="var(--line)"/>
+      <rect x="78" y="50" width="104" height="26" rx="14" fill="var(--primary)"/><rect x="78" y="64" width="104" height="12" fill="var(--primary)"/>
+      <rect x="92" y="94" width="76" height="8" rx="4" fill="#E5E7EB"/>
+      <rect x="92" y="110" width="58" height="8" rx="4" fill="#E5E7EB"/>
+      <rect x="92" y="126" width="68" height="8" rx="4" fill="#E5E7EB"/>
+      <rect x="92" y="146" width="36" height="18" rx="9" fill="var(--primary-soft)"/>
+      <text x="110" y="159" text-anchor="middle" font-size="10" font-weight="800" fill="var(--primary-deep)" ${W_FONT}>PDF</text>
+    </g>
+    <g class="w-float d2">
+      <circle cx="188" cy="156" r="22" fill="#fff" stroke="var(--primary)" stroke-width="6"/>
+      <path d="m204 172 16 16" stroke="var(--primary)" stroke-width="8" stroke-linecap="round"/>
+    </g>
+  </svg>`,
+
+  /* 3 — échéances */
+  () => `<svg viewBox="0 0 260 220" aria-hidden="true">
+    <circle cx="130" cy="112" r="96" fill="var(--primary-soft)"/>
+    <g class="w-float">
+      <rect x="46" y="36" width="168" height="152" rx="18" fill="#fff" stroke="var(--line)"/>
+      <rect x="46" y="36" width="168" height="38" rx="18" fill="var(--primary)"/><rect x="46" y="56" width="168" height="18" fill="var(--primary)"/>
+      <circle cx="82" cy="36" r="5" fill="#fff"/><circle cx="178" cy="36" r="5" fill="#fff"/>
+      <text x="130" y="61" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" letter-spacing="1.5" ${W_FONT}>ÉCHÉANCES</text>
+      <circle cx="68" cy="100" r="6" fill="#DC2626"/><rect x="82" y="96" width="62" height="8" rx="4" fill="#E5E7EB"/>
+      <rect x="158" y="90" width="40" height="20" rx="10" fill="#FEF2F2"/><text x="178" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#DC2626" ${W_FONT}>7 j</text>
+      <circle cx="68" cy="130" r="6" fill="#D97706"/><rect x="82" y="126" width="50" height="8" rx="4" fill="#E5E7EB"/>
+      <rect x="158" y="120" width="40" height="20" rx="10" fill="#FFFBEB"/><text x="178" y="134" text-anchor="middle" font-size="10.5" font-weight="800" fill="#D97706" ${W_FONT}>30 j</text>
+      <circle cx="68" cy="160" r="6" fill="#15803D"/><rect x="82" y="156" width="68" height="8" rx="4" fill="#E5E7EB"/>
+      <rect x="158" y="150" width="40" height="20" rx="10" fill="#F0FDF4"/><text x="178" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D" ${W_FONT}>OK</text>
+    </g>
+  </svg>`,
+
+  /* 4 — protégé et synchronisé */
+  () => `<svg viewBox="0 0 260 220" aria-hidden="true">
+    <circle cx="130" cy="112" r="96" fill="var(--primary-soft)"/>
+    <g class="w-float">
+      <rect x="90" y="32" width="80" height="156" rx="18" fill="#fff" stroke="var(--primary)" stroke-width="5"/>
+      <rect x="118" y="42" width="24" height="5" rx="2.5" fill="var(--line)"/>
+      <circle cx="130" cy="108" r="27" fill="var(--primary-soft)"/>
+      ${wGlyph('lock', 114, 92, 32, 'var(--primary)')}
+      <rect x="106" y="150" width="48" height="8" rx="4" fill="#E5E7EB"/>
+      <rect x="114" y="166" width="32" height="6" rx="3" fill="#E5E7EB"/>
+    </g>
+    ${wChip('cloud', 26, 40, '#E0F2FE', '#0369A1', 'd1')}
+    ${wChip('refresh', 190, 78, '#D1FAE5', '#047857', 'd2')}
+    ${wChip('shield', 28, 136, '#EEF2FF', '#4F46E5', 'd3')}
+  </svg>`,
 ];
-let welcomeIndex = 0;
+
+const WELCOME_SLIDES = [
+  { title:'Bienvenue dans MON COFFRE',
+    text:'Vos documents essentiels, toujours à portée de main : identité, études, travail, santé…' },
+  { title:'Tout est bien rangé',
+    text:'Classez vos pièces par dossiers et retrouvez n’importe laquelle en quelques secondes grâce à la recherche.' },
+  { title:'Gardez un œil sur les échéances',
+    text:'Chaque document affiche sa validité. Repérez d’un coup d’œil ce qui est à renouveler.' },
+  { title:'Protégé, sur tous vos appareils',
+    text:'Verrouillez l’app avec un code, synchronisez votre coffre avec un compte et consultez-le même sans connexion.' },
+];
 
 Views.welcome = async function(){
   return `
-    <div class="welcome">
-      <span class="w-orb o1"></span><span class="w-orb o2"></span>
-      <div id="slideHost"></div>
-      <div class="dots" id="welcomeDots"></div>
-      <div class="w-actions">
+    <div class="welcome2">
+      <div class="w-top">
+        <span class="w-brand"><span class="logo">${ic('shield', 17)}</span> MON COFFRE</span>
+        <button class="w-skip" id="btnWelcomeSkip">Passer</button>
+      </div>
+      <div class="w-track" id="wTrack">
+        ${WELCOME_SLIDES.map((s, i) => `
+        <section class="w-slide" aria-label="Page ${i + 1} sur ${WELCOME_SLIDES.length}">
+          <div class="w-art">${WELCOME_ART[i]()}</div>
+          <h1>${esc(s.title)}</h1>
+          <p>${esc(s.text)}</p>
+        </section>`).join('')}
+      </div>
+      <div class="w-dots" id="welcomeDots"></div>
+      <div class="w-actions2">
+        <button class="btn ghost" id="btnWelcomePrev">Retour</button>
         <button class="btn solid" id="btnWelcomeNext">Continuer</button>
-        <button class="btn ghost" id="btnWelcomeSkip">Passer</button>
       </div>
     </div>`;
 };
 
-function renderWelcomeSlide(){
-  const s = WELCOME_SLIDES[welcomeIndex];
-  $('#slideHost').innerHTML = `
-    <div class="w-icon">${ic(s.icon)}</div>
-    <h1>${esc(s.title)}</h1>
-    <p>${esc(s.text)}</p>`;
-  $('#welcomeDots').innerHTML = WELCOME_SLIDES.map((_, i) =>
-    '<span class="' + (i === welcomeIndex ? 'on' : '') + '"></span>').join('');
-  $('#btnWelcomeNext').textContent = welcomeIndex === WELCOME_SLIDES.length - 1 ? 'Commencer' : 'Continuer';
-}
-
 async function bindWelcomeView(){
   const replay = await DB.kvGet('welcomeReplay', false);
-  welcomeIndex = 0;
-  renderWelcomeSlide();
+  const track = $('#wTrack');
+  const slides = $$('.w-slide');
+  const n = slides.length;
+  const prev = $('#btnWelcomePrev'), next = $('#btnWelcomeNext'), skip = $('#btnWelcomeSkip');
+  const dotsHost = $('#welcomeDots');
+  let idx = 0;
+
+  dotsHost.innerHTML = slides.map((_, i) => '<button class="wdot" aria-label="Page ' + (i + 1) + '"></button>').join('');
+  const dots = $$('.wdot');
+
   const finish = async () => {
-    if (replay){
-      await DB.kvDelete('welcomeReplay');
-      Router.navigate('#/');
-    } else {
-      Router.navigate('#/auth');
-    }
+    if (replay){ await DB.kvDelete('welcomeReplay'); Router.navigate('#/'); }
+    else Router.navigate('#/auth');
   };
-  $('#btnWelcomeNext').onclick = () => {
-    if (welcomeIndex < WELCOME_SLIDES.length - 1){ welcomeIndex++; renderWelcomeSlide(); }
-    else finish();
+  const paint = () => {
+    dots.forEach((d, i) => d.classList.toggle('on', i === idx));
+    slides.forEach((sl, i) => sl.classList.toggle('active', i === idx));
+    prev.style.visibility = idx === 0 ? 'hidden' : 'visible';
+    skip.style.visibility = idx === n - 1 ? 'hidden' : 'visible';
+    next.textContent = idx === n - 1 ? 'Commencer' : 'Continuer';
   };
-  $('#btnWelcomeSkip').onclick = finish;
+  const goTo = i => {
+    idx = Math.max(0, Math.min(n - 1, i));
+    const left = idx * (track.clientWidth || 1);
+    if (track.scrollTo) track.scrollTo({ left, behavior:'smooth' }); else track.scrollLeft = left;
+    paint();
+  };
+
+  /* Le balayage du doigt fait défiler les pages (scroll-snap) : on suit la position. */
+  track.addEventListener('scroll', () => {
+    const i = Math.round(track.scrollLeft / (track.clientWidth || 1));
+    if (i !== idx && i >= 0 && i < n){ idx = i; paint(); }
+  }, { passive:true });
+
+  next.onclick = () => { if (idx < n - 1) goTo(idx + 1); else finish(); };
+  prev.onclick = () => goTo(idx - 1);
+  skip.onclick = finish;
+  dots.forEach((d, i) => d.onclick = () => goTo(i));
+
+  const onKey = e => {
+    if (!track.isConnected){ document.removeEventListener('keydown', onKey); return; }
+    if (e.key === 'ArrowRight') next.click();
+    else if (e.key === 'ArrowLeft' && idx > 0) goTo(idx - 1);
+  };
+  document.addEventListener('keydown', onKey);
+  paint();
 }
 
 /* ---------- Connexion / inscription / invité ---------- */
@@ -2579,7 +3394,7 @@ Views.auth = async function(){
     <div class="authwrap">
       <div class="authcard">
         <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:16px;color:var(--primary-deep);font-weight:800;letter-spacing:.5px">
-          <span style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--primary),var(--accent))">${ic('shield', 19)}</span>
+          <span style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;background:var(--primary)">${ic('shield', 19)}</span>
           MON COFFRE
         </div>
         <div class="authtabs">
@@ -2607,12 +3422,20 @@ Views.auth = async function(){
             <label>Email</label>
             <input id="authEmail" type="email" required autocomplete="email" placeholder="vous@exemple.com">
           </div>
-          <div class="field">
+          <div class="field" id="pwField">
             <label>Mot de passe</label>
-            <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••••">
+            <div class="pwwrap">
+              <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••••">
+              <button type="button" class="pwtoggle" id="pwToggle" aria-label="Afficher le mot de passe">${ic('eye', 18)}</button>
+            </div>
+          </div>
+          <div class="field" id="pw2Field" hidden>
+            <label>Confirmer le mot de passe</label>
+            <input id="authPassword2" type="password" minlength="6" autocomplete="new-password" placeholder="••••••••">
           </div>
           <button class="btn btn-primary" type="submit" id="btnAuthSubmit" style="width:100%">${ic('key', 15)} Se connecter</button>
         </form>
+        <p class="w-note" id="authMsg" hidden style="margin-top:10px"></p>
         <button class="authlink" id="btnForgot">Mot de passe oublié ?</button>
         <div class="authsep">ou</div>
         <button class="btn btn-outline" id="btnGuest" style="width:100%">Continuer en mode invité</button>
@@ -2624,21 +3447,44 @@ Views.auth = async function(){
 function bindAuthView(){
   let mode = 'signin';
   const tabIn = $('#tabSignin'), tabUp = $('#tabSignup');
+  const tabs = $('.authtabs');
   const submit = $('#btnAuthSubmit');
   const extra = $('#signupExtra');
   const regFirst = $('#regFirst'), regLast = $('#regLast'), regUser = $('#regUser');
+  const pwField = $('#pwField'), pwInput = $('#authPassword');
+  const forgotBtn = $('#btnForgot');
+  const authMsg = $('#authMsg');
 
   function setMode(m){
     mode = m;
+    tabs.style.display = m === 'forgot' ? 'none' : 'flex';
     tabIn.classList.toggle('on', m === 'signin');
     tabUp.classList.toggle('on', m === 'signup');
-    submit.innerHTML = m === 'signin' ? ic('key', 15) + ' Se connecter' : ic('user', 15) + ' Créer mon compte';
+    submit.innerHTML = m === 'signin' ? ic('key', 15) + ' Se connecter'
+      : m === 'signup' ? ic('user', 15) + ' Créer mon compte'
+      : ic('cloud', 15) + ' Recevoir le lien';
     extra.hidden = m !== 'signup';
     extra.style.display = m === 'signup' ? 'flex' : 'none';
     [regFirst, regLast].forEach(i => i.required = m === 'signup');
+    pwField.hidden = m === 'forgot';
+    pwInput.required = m !== 'forgot';
+    pwInput.autocomplete = m === 'signup' ? 'new-password' : 'current-password';
+    $('#pw2Field').hidden = m !== 'signup';
+    $('#authPassword2').required = m === 'signup';
+    forgotBtn.textContent = m === 'forgot' ? 'Retour à la connexion' : 'Mot de passe oublié ?';
+    authMsg.hidden = true;
   }
+  $('#pwToggle').onclick = () => {
+    const show = pwInput.type === 'password';
+    pwInput.type = show ? 'text' : 'password';
+    $('#authPassword2').type = pwInput.type;
+    $('#pwToggle').innerHTML = ic(show ? 'eye-off' : 'eye', 18);
+    $('#pwToggle').setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+  };
   tabIn.onclick = () => setMode('signin');
   tabUp.onclick = () => setMode('signup');
+  forgotBtn.onclick = () => setMode(mode === 'forgot' ? 'signin' : 'forgot');
+  setMode('signin');
 
   $('#authForm').onsubmit = async e => {
     e.preventDefault();
@@ -2649,7 +3495,16 @@ function bindAuthView(){
     const email = $('#authEmail').value.trim();
     const password = $('#authPassword').value;
     try {
+      if (mode === 'forgot'){
+        await Cloud.resetPassword(email);
+        authMsg.hidden = false;
+        authMsg.textContent = 'Si un compte existe pour ' + email +
+          ', un e-mail avec un lien de réinitialisation vient d\u2019être envoyé. Ouvre ce lien pour choisir un nouveau mot de passe.';
+        UI.toast('E-mail de récupération envoyé.');
+        return;
+      }
       if (mode === 'signup'){
+        if (password !== $('#authPassword2').value){ UI.toast('Les deux mots de passe ne correspondent pas.'); return; }
         const profile = {
           firstName: regFirst.value.trim(),
           lastName:  regLast.value.trim(),
@@ -2669,9 +3524,10 @@ function bindAuthView(){
         UI.toast('Bienvenue ' + (profile.firstName || '') + ', votre compte est prêt.');
       } else {
         await Cloud.signIn(email, password);
-        await syncProfileFromCloud();
         UI.toast('Connecté.');
       }
+      await adoptAccountData();        /* isolation par compte + rattachement des documents invités */
+      await syncProfileFromCloud();
       await DB.kvSet('guestMode', false);
       await DB.kvDelete('lastPullAt'); // synchronisation complète pour ce compte
       await SyncService.refreshStatus();
@@ -2692,18 +3548,6 @@ function bindAuthView(){
       });
     }
   }
-
-  $('#btnForgot').onclick = async () => {
-    if (!Cloud.isConfigured()){ UI.toast('Synchronisation non configurée.'); return; }
-    const email = $('#authEmail').value.trim();
-    if (!email){ UI.toast('Saisissez votre email ci-dessus, puis touchez « Mot de passe oublié ».'); return; }
-    try {
-      await Cloud.resetPassword(email);
-      UI.toast('E-mail de réinitialisation envoyé à ' + email + '.');
-    } catch (err){
-      UI.toast('Échec : ' + err.message);
-    }
-  };
 
   $('#btnGuest').onclick = async () => {
     await DB.kvSet('guestMode', true);
@@ -2736,7 +3580,8 @@ function cloudSectionHTML(){
       <div class="form-actions" style="margin-top:12px">
         <button class="btn btn-primary" id="btnSyncNow">${ic('refresh', 15)} Synchroniser maintenant</button>
         <button class="btn btn-outline" id="btnSignOut">${ic('log-out', 15)} Déconnexion</button>
-      </div>`;
+      </div>
+      <button class="btn btn-ghost" id="btnChangePw" style="width:100%;margin-top:10px">${ic('key', 15)} Changer le mot de passe</button>`;
   }
 
   /* 2) Configuration cloud absente du code : local uniquement */
@@ -2745,8 +3590,7 @@ function cloudSectionHTML(){
       <div class="card" style="padding:16px">
         <div style="display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:6px">${ic('cloud-off', 18)} Synchronisation non configurée</div>
         <p style="font-size:.82rem;color:var(--muted)">
-          L'application fonctionne en local. Pour activer la synchronisation, renseignez
-          Exécutez le SQL de préparation dans le SQL Editor de votre projet Supabase, puis créez un compte.
+          L'application fonctionne en local. Pour activer la synchronisation, exécutez le SQL de préparation dans le SQL Editor de votre projet Supabase, puis créez un compte.
         </p>
       </div>`;
   }
@@ -2771,6 +3615,7 @@ Views.settings = async function(){
   const activeDocs = await DocumentsRepo.listActive();
   const removedDefaults = await DB.kvGet('removedDefaults', []);
   const profile = await getProfile();
+  const devMode = await DB.kvGet('devMode', false);
   let storageInfo = '';
   if (navigator.storage && navigator.storage.estimate){
     try {
@@ -2821,15 +3666,34 @@ Views.settings = async function(){
     </div>
 
     <div class="settings-group">
+      <div class="sg-title">Sécurité</div>
+      <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+        ${Lock.enabled() ? `
+          <div style="display:flex;align-items:center;gap:8px;font-weight:800;color:var(--ok)">${ic('lock', 18)} Code PIN activé</div>
+          <div class="field">
+            <label>Verrouillage automatique</label>
+            <select id="lockDelay">
+              ${[[0, 'Dès que je quitte l\u2019application'], [60, 'Après 1 minute'], [300, 'Après 5 minutes'], [900, 'Après 15 minutes']]
+                .map(o => '<option value="' + o[0] + '"' + ((Lock.cfg.delay || 0) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('')}
+            </select>
+          </div>
+          <button class="btn btn-primary" id="btnLockNow">${ic('lock', 15)} Verrouiller maintenant</button>
+          <button class="btn btn-outline" id="btnChangePin">${ic('key', 15)} Changer le code</button>
+          <button class="btn btn-danger" id="btnDisablePin">Désactiver le code</button>
+        ` : `
+          <p style="font-size:.85rem;color:var(--muted)">Protégez l\u2019accès à vos documents avec un code à 4 chiffres, demandé à l\u2019ouverture et après un temps d\u2019inactivité.</p>
+          <button class="btn btn-primary" id="btnEnablePin">${ic('lock', 15)} Activer un code PIN</button>
+        `}
+        <p style="font-size:.75rem;color:var(--muted)">Le code bloque l\u2019accès à l\u2019application. Il ne chiffre pas les fichiers enregistrés sur l\u2019appareil : gardez aussi le verrouillage de votre téléphone.</p>
+      </div>
+    </div>
+
+    <div class="settings-group">
       <div class="sg-title">Synchronisation Supabase</div>
       <div id="cloudZone">${cloudSectionHTML()}</div>
-      <div class="form-actions" style="margin-top:12px">
-        <button class="btn btn-outline" id="btnShowSQL">${ic('info', 15)} SQL de préparation</button>
-      </div>
+      ${devMode ? '<div class="form-actions" style="margin-top:12px"><button class="btn btn-outline" id="btnShowSQL">' + ic('info', 15) + ' SQL de préparation</button></div>' : ''}
       <p style="font-size:.75rem;color:var(--muted);margin-top:10px;padding:0 4px">
-        Sécurité : seule la clé publishable, intégrée au code, est utilisée.
-        La clé service_role ne doit jamais figurer dans le code client.
-        Les fichiers restent dans un bucket privé, jamais publics, et les copies locales sont toujours conservées.
+        Vos fichiers sont stockés dans un espace privé, jamais public. Une copie reste sur cet appareil tant que vous êtes connecté.
       </p>
     </div>
 
@@ -2839,8 +3703,23 @@ Views.settings = async function(){
         <div class="meta-list">
           <div class="meta-row"><span class="k">Mode de stockage</span><span class="v">${DB.persistent ? 'IndexedDB (persistant)' : 'Mémoire de session (aperçu)'}</span></div>
           ${storageInfo ? '<div class="meta-row"><span class="k">Espace navigateur</span><span class="v">' + esc(storageInfo) + '</span></div>' : ''}
-          <div class="meta-row"><span class="k">Version</span><span class="v">${APP.version}</span></div>
+          <div class="meta-row" id="verRow"><span class="k">Version</span><span class="v">${APP.version}${devMode ? ' · mode développeur' : ''}</span></div>
         </div>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="sg-title">Application</div>
+      <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+        ${isStandalone() ? `
+          <div style="display:flex;align-items:center;gap:8px;font-weight:800;color:var(--ok)">${ic('check', 18)} Application installée</div>
+          <p style="font-size:.8rem;color:var(--muted)">MON COFFRE s\u2019ouvre comme une application, même hors connexion.</p>
+        ` : `
+          <button class="btn btn-primary" id="btnInstall" ${window.__installPrompt ? '' : 'hidden'}>${ic('download', 15)} Installer l\u2019application</button>
+          <p style="font-size:.8rem;color:var(--muted)"><strong>Android (Chrome)</strong> : menu ⋮ puis « Installer l\u2019application ».<br>
+          <strong>iPhone (Safari)</strong> : bouton Partager puis « Sur l\u2019écran d\u2019accueil ».<br>
+          <strong>Ordinateur (Chrome/Edge)</strong> : icône d\u2019installation dans la barre d\u2019adresse.</p>
+        `}
       </div>
     </div>
 
@@ -2849,8 +3728,9 @@ Views.settings = async function(){
       <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
         <button class="btn btn-ghost" id="btnExport">${ic('download', 15)} Créer une sauvegarde complète</button>
         <p style="font-size:.78rem;color:var(--muted)">Inclut les informations, les catégories et les fichiers PDF/images. Le fichier de sauvegarde peut être volumineux : conserve-le dans un endroit sûr.</p>
+        <p style="font-size:.78rem;color:var(--muted)">La sauvegarde peut être protégée par un mot de passe (chiffrement AES-256, fichier <strong>.mcbak</strong>). Sans mot de passe, elle contient vos pièces en clair.</p>
         <label class="btn btn-outline" for="backupImport" style="width:100%;cursor:pointer">${ic('upload', 15)} Restaurer une sauvegarde</label>
-        <input type="file" id="backupImport" accept=".json,application/json" hidden>
+        <input type="file" id="backupImport" accept=".mcbak,.json,application/json,application/octet-stream" hidden>
         <p style="font-size:.78rem;color:var(--muted)">La restauration ajoute les documents sauvegardés sans remplacer ceux déjà présents.</p>
         <button class="btn btn-danger" id="btnWipe">Effacer toutes les données locales</button>
       </div>
@@ -2890,7 +3770,68 @@ Views.settings = async function(){
   `;
 };
 
+const settingsOpen = {};
 async function bindSettingsView(){
+  const installBtn = $('#btnInstall');
+  if (installBtn) installBtn.onclick = async () => {
+    const ev = window.__installPrompt;
+    if (!ev) return;
+    ev.prompt();
+    try { await ev.userChoice; } catch { /* ignore */ }
+    window.__installPrompt = null;
+    installBtn.hidden = true;
+  };
+
+  /* --- Sécurité : code PIN --- */
+  const enablePin = $('#btnEnablePin');
+  if (enablePin) enablePin.onclick = async () => {
+    if (await Lock.setup()){ UI.toast('Code PIN activé.'); settingsOpen['Sécurité'] = true; Router.reload(); }
+  };
+  const changePin = $('#btnChangePin');
+  if (changePin) changePin.onclick = async () => {
+    if (!(await Lock.requireCurrent('Changer le code'))) return;
+    if (await Lock.setup()) UI.toast('Code modifié.');
+  };
+  const disablePin = $('#btnDisablePin');
+  if (disablePin) disablePin.onclick = async () => {
+    if (await Lock.disable()){ UI.toast('Code PIN désactivé.'); Router.reload(); }
+  };
+  const lockNow = $('#btnLockNow');
+  if (lockNow) lockNow.onclick = () => Lock.lock();
+  const lockDelay = $('#lockDelay');
+  if (lockDelay) lockDelay.onchange = async () => { await Lock.setDelay(parseInt(lockDelay.value, 10)); UI.toast('Délai enregistré.'); };
+
+  /* Sections repliables (Profil ouvert par défaut) */
+  $$('.settings-group').forEach((g, i) => {
+    const title = g.querySelector('.sg-title');
+    if (!title) return;
+    const key = title.textContent.trim();
+    if (settingsOpen[key] === undefined) settingsOpen[key] = (i === 0);
+    const apply = () => {
+      g.classList.toggle('collapsed', !settingsOpen[key]);
+      title.setAttribute('aria-expanded', String(!!settingsOpen[key]));
+    };
+    title.setAttribute('role', 'button');
+    title.tabIndex = 0;
+    const toggle = () => { settingsOpen[key] = !settingsOpen[key]; apply(); };
+    title.onclick = toggle;
+    title.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); } };
+    apply();
+  });
+
+  /* Mode développeur : 5 appuis sur la version */
+  let verTaps = 0;
+  const verRow = $('#verRow');
+  if (verRow) verRow.onclick = async () => {
+    if (++verTaps >= 5){
+      verTaps = 0;
+      const on = !(await DB.kvGet('devMode', false));
+      await DB.kvSet('devMode', on);
+      UI.toast(on ? 'Mode développeur activé.' : 'Mode développeur désactivé.');
+      Router.reload();
+    }
+  };
+
   /* Palettes */
   $$('[data-pal]').forEach(b => b.onclick = () => {
     PaletteService.apply(b.dataset.pal);
@@ -2960,15 +3901,48 @@ async function bindSettingsView(){
   };
   const signOutBtn = $('#btnSignOut');
   if (signOutBtn) signOutBtn.onclick = async () => {
+    UI.toast('Vérification de la synchronisation…');
+    try { await SyncService.run({ pushOnly:true }); } catch { /* on contrôle la file juste après */ }
+    const waiting = await SyncService.queueCount();
     const ok = await UI.confirm({
-      title:'Se déconnecter ?', text:'Vos documents restent sur cet appareil et sur le cloud.',
-      confirmLabel:'Se déconnecter',
+      title:'Se déconnecter ?',
+      text: waiting > 0
+        ? waiting + ' modification(s) ne sont pas encore envoyées au cloud et seront perdues si vous vous déconnectez maintenant.'
+        : 'Vos documents restent dans votre compte. Les copies de cet appareil sont effacées pour protéger votre vie privée.',
+      confirmLabel:'Se déconnecter', danger: waiting > 0,
     });
     if (!ok) return;
     await Cloud.signOut();
+    await wipeLocalData();
+    await DB.kvSet('guestMode', false);
     await SyncService.refreshStatus();
-    UI.toast('Déconnecté.');
+    UI.toast('Déconnecté. Les données de cet appareil ont été effacées.');
     Router.navigate('#/welcome');
+  };
+
+  /* Changement de mot de passe */
+  const pwBtn = $('#btnChangePw');
+  if (pwBtn) pwBtn.onclick = () => {
+    const root = UI.openModal(`
+      <div class="modal">
+        <h3>Changer le mot de passe</h3>
+        <form id="pwForm" style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+          <div class="field"><label>Nouveau mot de passe</label><input id="npw1" type="password" required minlength="6" autocomplete="new-password"></div>
+          <div class="field"><label>Confirmer</label><input id="npw2" type="password" required minlength="6" autocomplete="new-password"></div>
+          <div class="m-actions">
+            <button type="button" class="btn btn-outline" data-act="close">Annuler</button>
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+          </div>
+        </form>
+      </div>`);
+    root.querySelector('[data-act=close]').onclick = () => UI.closeModal();
+    root.querySelector('#pwForm').onsubmit = async e => {
+      e.preventDefault();
+      const a = $('#npw1').value, b = $('#npw2').value;
+      if (a !== b){ UI.toast('Les deux mots de passe ne correspondent pas.'); return; }
+      try { await Cloud.updatePassword(a); UI.closeModal(); UI.toast('Mot de passe mis à jour.'); }
+      catch (err){ UI.toast('Échec : ' + err.message); }
+    };
   };
 
   /* Quitter le mode invité */
@@ -3003,6 +3977,11 @@ async function bindSettingsView(){
 
   const exp = $('#btnExport');
   if (exp) exp.onclick = async () => {
+    let choice = { plain:true };
+    if (BackupCrypto.supported()){
+      choice = await askBackupPassword('create');
+      if (!choice) return;
+    }
     try {
       exp.disabled = true;
       exp.textContent = 'Préparation de la sauvegarde…';
@@ -3024,12 +4003,17 @@ async function bindSettingsView(){
         removedDefaults:await DB.kvGet('removedDefaults', []),
         documents:packed,
       };
-      const url = URL.createObjectURL(new Blob([JSON.stringify(payload)], { type:'application/json' }));
+      exp.textContent = choice.plain ? 'Création du fichier…' : 'Chiffrement en cours…';
+      const stamp = new Date().toISOString().slice(0,10);
+      const blob = choice.plain
+        ? new Blob([JSON.stringify(payload)], { type:'application/json' })
+        : await BackupCrypto.encrypt(JSON.stringify(payload), choice.pass);
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = 'mon-coffre-sauvegarde-' + new Date().toISOString().slice(0,10) + '.json';
+      a.href = url; a.download = 'mon-coffre-sauvegarde-' + stamp + (choice.plain ? '.json' : '.mcbak');
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 10000);
-      UI.toast('Sauvegarde complète créée.');
+      UI.toast(choice.plain ? 'Sauvegarde créée (non chiffrée : gardez-la en lieu sûr).' : 'Sauvegarde chiffrée créée.');
     } catch (err){
       UI.toast('Sauvegarde impossible : ' + (err.message || 'erreur inconnue'));
     } finally {
@@ -3043,10 +4027,21 @@ async function bindSettingsView(){
     const file = backupInput.files && backupInput.files[0];
     if (!file) return;
     try {
-      const raw = await file.text();
-      const payload = JSON.parse(raw);
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      let raw;
+      if (BackupCrypto.isEncrypted(bytes)){
+        if (!BackupCrypto.supported()) throw new Error('Ce navigateur ne peut pas déchiffrer (connexion https requise).');
+        const ans = await askBackupPassword('open');
+        if (!ans){ backupInput.value = ''; return; }
+        UI.toast('Déchiffrement…');
+        raw = await BackupCrypto.decrypt(bytes, ans.pass);
+      } else {
+        raw = new TextDecoder().decode(bytes);
+      }
+      let payload;
+      try { payload = JSON.parse(raw); } catch { throw new Error('Fichier illisible.'); }
       if (!payload || payload.format !== 'mon-coffre-backup' || !Array.isArray(payload.documents)){
-        throw new Error('Ce fichier ne correspond pas à une sauvegarde MON COFFRE V3.');
+        throw new Error('Ce fichier ne correspond pas à une sauvegarde MON COFFRE.');
       }
       const ok = await UI.confirm({
         title:'Restaurer cette sauvegarde ?',
@@ -3098,7 +4093,7 @@ async function bindSettingsView(){
   if (wipe) wipe.onclick = async () => {
     const ok = await UI.confirm({
       title:'Tout effacer ?', text:'Les documents et réglages locaux seront supprimés de cet appareil. Le cloud n\u2019est pas modifié.',
-      confirmLabel:'Tout effacer', danger:true,
+      confirmLabel:'Tout effacer', danger:true, requireText:'EFFACER',
     });
     if (!ok) return;
     await DB.clearAll();
@@ -3164,8 +4159,9 @@ const Router = {
     const p0 = seg[0], p1 = seg[1];
 
     /* Garde d'accès : onboarding/connexion tant que l'utilisateur n'est
-       ni connecté ni en mode invité. Écrans pleine page sans navigation. */
-    const bare = (p0 === 'welcome' || p0 === 'auth');
+       pas connecté (le mode invité garde l'accès aux écrans de connexion).
+       Écrans pleine page sans navigation. */
+    const bare = (p0 === 'welcome' || p0 === 'auth' || p0 === 'reset-password');
     document.body.dataset.chrome = bare ? 'bare' : 'app';
     const guest = await DB.kvGet('guestMode', false);
     const replay = await DB.kvGet('welcomeReplay', false);
@@ -3173,7 +4169,11 @@ const Router = {
       location.hash = '#/welcome';
       return;
     }
-    if (bare && (Cloud.isSignedIn() || guest) && !replay){
+    if (p0 === 'reset-password' && !Cloud.isSignedIn()){
+      location.hash = '#/welcome';
+      return;
+    }
+    if (bare && p0 !== 'reset-password' && Cloud.isSignedIn() && !replay){
       location.hash = '#/';
       return;
     }
@@ -3187,7 +4187,7 @@ const Router = {
     try {
       switch (p0){
         case '':
-          view.innerHTML = await Views.dashboard(); break;
+          view.innerHTML = await Views.dashboard(); bindDashboardView(); break;
         case 'documents':
           view.innerHTML = await Views.documents(params);
           renderDocList();
@@ -3205,6 +4205,8 @@ const Router = {
           view.innerHTML = await Views.welcome(); bindWelcomeView(); break;
         case 'auth':
           view.innerHTML = await Views.auth(); bindAuthView(); break;
+        case 'reset-password':
+          view.innerHTML = await Views.reset(); bindResetView(); break;
         case 'settings':
           view.innerHTML = await Views.settings(); bindSettingsView(); break;
         default:
@@ -3228,6 +4230,16 @@ const Router = {
     });
     const sort = $('#docSort');
     if (sort) sort.addEventListener('change', () => { docState.sort = sort.value; renderDocList(); });
+    const vGrid = $('#viewGrid'), vList = $('#viewList');
+    const setView = v => {
+      docState.view = v;
+      DB.kvSet('docView', v);
+      if (vGrid) vGrid.classList.toggle('on', v === 'grid');
+      if (vList) vList.classList.toggle('on', v === 'list');
+      renderDocList();
+    };
+    if (vGrid) vGrid.onclick = () => setView('grid');
+    if (vList) vList.onclick = () => setView('list');
   },
 
   navigate(hash){ location.hash = hash; },
@@ -3251,7 +4263,12 @@ window.addEventListener('hashchange', () => Router.render());
   await DB.init();
   await PaletteService.init();
   await Cloud.load();
+  await Cloud.detectRecovery();
+  await migrateOrphanCategories();
+  if (Cloud.isSignedIn() && !(await DB.kvGet('dataOwner', null))) await DB.kvSet('dataOwner', Cloud.userId());
+  await DocumentsRepo.purgeExpiredTrash();
   SyncService.init();
+  await Lock.init();      /* verrouille dès l'ouverture si un code est défini */
   Router.render();
 })();
 </script>
