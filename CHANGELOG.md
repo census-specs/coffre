@@ -1,5 +1,16 @@
 # Journal des modifications
 
+## 1.1.0 — 2026-11-29
+
+### Nouveautés
+- **Sous-dossiers** à profondeur illimitée : seuls les dossiers principaux sont affichés à l'accueil, fil d'Ariane, création « dans » un dossier, déplacement, suppression avec reclassement du contenu. L'arborescence se synchronise entre appareils (table `app_settings` : relancer `supabase/setup.sql`).
+- **Scanner de documents** : caméra avec détection du contour en direct et capture automatique, ajustement des 4 coins, correction de perspective, filtres (couleur nette, gris, noir et blanc, éclaircir), rotation, taille de sortie, import de photos existantes, **scan de plusieurs pages** (réordonner, retirer, refaire un recadrage) assemblées en un PDF, informations saisies avant l'enregistrement. Accessible depuis l'accueil et le formulaire d'ajout.
+- Miniatures de la première page des PDF.
+
+### Corrections
+- **Lecteur PDF intégré** : remplacement de l'iframe (qui ne s'affichait pas sur Android et iPhone) par PDF.js embarqué (`vendor/pdfjs`, Apache-2.0), avec zoom, pages chargées à la demande et mémoire libérée.
+- Le service worker met en cache le lecteur PDF pour un usage hors ligne.
+
 ## 1.0.0 — 2026-11-28
 
 Première version publiée.

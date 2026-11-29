@@ -20,12 +20,17 @@ assurances… avec leurs dates d'expiration. Elle fonctionne hors ligne et se sy
   <img src="docs/screenshots/04-detail.png" alt="Détail d'un document" width="150">
   <img src="docs/screenshots/05-reglages.png" alt="Réglages" width="150">
   <img src="docs/screenshots/06-verrouillage.png" alt="Verrouillage par code" width="150">
+  <img src="docs/screenshots/07-scanner-recadrage.png" alt="Scanner : recadrage" width="150">
+  <img src="docs/screenshots/08-scanner-filtres.png" alt="Scanner : filtres" width="150">
 </p>
 
 ## Fonctionnalités
 
 **Documents**
 - Ajout de PDF et d'images (20 Mo maximum, grosses photos réduites automatiquement), avec aperçu avant enregistrement.
+- **Dossiers et sous-dossiers** sans limite de profondeur (seuls les dossiers principaux apparaissent à l'accueil), fil d'Ariane, déplacement, synchronisés entre appareils.
+- **Scanner intégré** : caméra avec détection automatique du document, recadrage des 4 coins, correction de perspective, filtres (couleur nette, gris, noir et blanc, éclaircir), rotation, taille, **plusieurs pages en un seul PDF**, puis saisie des informations avant l'enregistrement. Tout est traité sur l'appareil.
+- **Lecteur PDF intégré** (PDF.js embarqué, fonctionne aussi sur Android et iPhone), miniatures de première page, zoom, mode hors ligne.
 - Catégories par défaut et catégories personnalisées, recherche (titre, notes, nom du fichier, catégorie), tri et filtre « À renouveler ».
 - Affichage en cartes ou en liste, avec miniature ou tuile colorée selon le type de fichier.
 - Écran de détail : carte de validité (jours restants, barre de progression), actions rapides (Ouvrir, Partager, Enregistrer, Modifier), lecteur plein écran.
@@ -85,10 +90,11 @@ Le service worker et le mode hors ligne exigent `https` ou `localhost` ; ouvrir 
 - Une sauvegarde **sans mot de passe** contient vos pièces en clair. Choisissez toujours le chiffrement, et notez le mot de passe :
   il ne peut pas être récupéré.
 
-## Limites connues de la 1.0
+## Limites connues de la 1.1
 
-- Un seul fichier par document (pas de recto/verso séparés).
-- Les catégories personnalisées ne sont pas synchronisées entre appareils.
+- Un seul fichier par document (le scanner regroupe les pages d'un même document en un PDF).
+- Le scanner n'a pas de reconnaissance de texte (OCR) : les documents scannés ne sont pas cherchables par leur contenu.
+- La caméra exige https (ou localhost) et l'autorisation du navigateur ; sans caméra, on peut importer des photos.
 - Pas de notifications d'expiration : les échéances s'affichent à l'ouverture de l'application.
 - Le code PIN est à 4 chiffres, non biométrique.
 
@@ -100,6 +106,7 @@ manifest.webmanifest       informations d'installation (nom, icônes, raccourcis
 sw.js                      service worker : fonctionnement hors ligne
 favicon.svg / favicon.ico  icône d'onglet
 icons/                     icônes 192, 512, maskable, iOS, 32 px
+vendor/pdfjs/              lecteur PDF.js (Apache-2.0), embarqué : aucun CDN
 supabase/setup.sql         tables, politiques RLS et bucket privé
 docs/                      guide d'installation et captures d'écran
 .github/workflows/         déploiement automatique sur GitHub Pages
@@ -108,10 +115,11 @@ docs/                      guide d'installation et captures d'écran
 ## Publier une mise à jour
 
 1. Modifiez `index.html`.
-2. Incrémentez le numéro de version à **deux endroits** : `APP.version` dans `index.html` (ligne 691) et `VERSION` dans `sw.js`.
+2. Incrémentez le numéro de version à **deux endroits** : `APP.version` dans `index.html` et `VERSION` dans `sw.js`.
    Sans changer `VERSION`, les appareils déjà installés peuvent garder l'ancienne copie en cache.
 3. Notez le changement dans `CHANGELOG.md`, puis poussez sur `main`.
 
 ## Licence
 
 Tous droits réservés © 2026 Pierre Valdeze MBOM. Voir [`LICENSE`](LICENSE).
+Le dossier `vendor/pdfjs/` contient PDF.js (© Mozilla, licence Apache-2.0, texte fourni).

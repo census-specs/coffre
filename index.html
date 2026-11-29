@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================
-   MON COFFRE 1.0 — Design system « Professional Clean Storage »
+   MON COFFRE 1.1 — Design system « Professional Clean Storage »
    Fond clair stable, surfaces blanches, bordures fines,
    arrondis uniformes, ombres minimales, une seule typographie.
    ========================================================== */
@@ -383,7 +383,7 @@ body[data-chrome="bare"] main#view{max-width:none;margin:0;padding:0}
 
 /* ---------- Modale ---------- */
 #modalRoot:not(:empty){
-  position:fixed;inset:0;z-index:100;background:rgba(32,41,56,.45);
+  position:fixed;inset:0;z-index:320;background:rgba(32,41,56,.45);
   display:flex;align-items:flex-end;justify-content:center;
 }
 @media (min-width:600px){#modalRoot:not(:empty){align-items:center}}
@@ -399,7 +399,7 @@ body[data-chrome="bare"] main#view{max-width:none;margin:0;padding:0}
 .modal .m-actions .btn{flex:1}
 
 /* ---------- Toast ---------- */
-#toastRoot{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + 20px);z-index:120;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+#toastRoot{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + 20px);z-index:340;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
 @media (min-width:960px){#toastRoot{bottom:28px}}
 .toast{
   background:#202938;color:#fff;padding:11px 20px;border-radius:999px;font-size:.85rem;font-weight:600;
@@ -621,6 +621,115 @@ body[data-locked] #toastRoot{z-index:650}
 .w-actions2 .btn.solid{background:var(--primary);color:#fff;flex:1}
 .w-actions2 .btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);flex:0 0 108px}
 @media (prefers-reduced-motion:reduce){.w-float{animation:none}}
+
+/* ==========================================================
+   V1.1 — sous-dossiers
+   ========================================================== */
+.fn-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:14px 0 2px;font-size:.86rem;font-weight:700}
+.fn-crumbs button{padding:7px 8px;border-radius:8px;color:var(--primary);min-height:34px}
+.fn-crumbs button:hover{background:var(--primary-soft)}
+.fn-crumbs .sep{color:var(--muted)}
+.fn-crumbs .cur{padding:7px 8px;color:var(--ink)}
+.subfolders{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.subfolder{display:flex;align-items:center;gap:10px;padding:12px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);text-align:left;min-height:52px}
+.subfolder:hover{border-color:#CBD5E1}
+.subfolder svg{color:var(--primary);flex:none}
+.sf-name{font-weight:700;font-size:.88rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sf-count{font-size:.72rem;color:var(--muted);font-weight:700}
+.fn-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.fn-btn{padding:8px 12px;min-height:38px;font-size:.82rem}
+.tree-actions{display:flex;gap:6px;flex:none}
+.tree-actions .btn{padding:7px 10px;min-height:34px}
+.tree-guide{color:var(--line);margin-right:2px}
+
+/* ==========================================================
+   V1.1 — lecteur PDF intégré (PDF.js)
+   ========================================================== */
+.viewer-body.pdf{display:flex;flex-direction:column;padding:0;overflow:hidden;place-items:unset}
+.pdf-bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;color:#fff;font-weight:700;font-size:.85rem;background:rgba(255,255,255,.06);flex:none}
+.pdf-bar button{min-width:40px;height:36px;padding:0 12px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);color:#fff;font-weight:800;font-size:.95rem}
+.pdf-bar button:active{background:rgba(255,255,255,.24)}
+.pdf-bar .pdf-pg{min-width:70px;text-align:center}
+.pdf-scroll{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;background:#1e293b;padding-bottom:env(safe-area-inset-bottom)}
+.pdf-inner{width:max-content;min-width:100%;display:flex;flex-direction:column;align-items:center;padding:10px 0}
+.pdf-page{background:#fff;margin:0 0 10px;box-shadow:0 2px 14px rgba(0,0,0,.35);position:relative;flex:none}
+.pdf-page canvas{display:block;width:100%;height:100%}
+.pdf-status{color:#fff;text-align:center;padding:48px 24px;line-height:1.6;font-weight:600;opacity:.9}
+.viewer-body.pdf .pdf-status{margin:auto}
+img.pdfthumb{object-position:top center}
+/* ===== Scanner (V1.1) ===== */
+.scan-cta{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;margin:0 0 16px;border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;border:0;cursor:pointer;box-shadow:0 6px 18px rgba(var(--tint),.28)}
+.scan-cta svg{flex:none}
+.scan-cta b{display:block;font-size:.98rem}
+.scan-cta small{display:block;opacity:.85;font-size:.78rem;margin-top:2px}
+.scan-cta.home{margin:16px 0 0}
+.scanner{position:fixed;inset:0;z-index:250;background:#0b0f19;color:#fff;font-family:inherit;display:flex;flex-direction:column;overscroll-behavior:contain}
+.scanner .sc-screen{display:flex;flex-direction:column;flex:1;min-height:0;padding-top:env(safe-area-inset-top)}
+.scanner button{font-family:inherit;color:inherit}
+.sc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;flex:none}
+.sc-top-mid{display:flex;gap:8px;align-items:center}
+.sc-top-r{width:40px}
+.sc-title{font-weight:700;font-size:.95rem}
+.sc-ib{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.14);display:grid;place-items:center;cursor:pointer;flex:none}
+.sc-ib.on,.sc-chip.on{background:#22c55e;color:#06210f}
+.sc-ib.big{width:48px;height:48px}
+.sc-ib[hidden],.sc-pages[hidden]{display:none}
+.sc-chip{border:0;border-radius:999px;background:rgba(255,255,255,.14);padding:9px 14px;font-weight:700;font-size:.85rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.sc-video{position:relative;flex:1;min-height:0;background:#000;overflow:hidden}
+.sc-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.sc-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sc-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .15s}
+.sc-flash.on{opacity:.8}
+.sc-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:7px 14px;border-radius:999px;font-size:.82rem;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.sc-bottom{display:flex;align-items:center;justify-content:space-between;padding:14px 20px calc(14px + env(safe-area-inset-bottom));flex:none;gap:12px}
+.sc-shutter{width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:transparent;padding:4px;cursor:pointer}
+.sc-shutter span{display:block;width:100%;height:100%;border-radius:50%;background:#fff}
+.sc-shutter:active span{transform:scale(.9)}
+.sc-shutter:disabled{opacity:.35}
+.sc-pages{position:relative;width:48px;height:48px;border-radius:10px;border:2px solid #fff;padding:0;overflow:hidden;background:#222;cursor:pointer}
+.sc-pages img{width:100%;height:100%;object-fit:cover;display:block}
+.sc-pages b{position:absolute;right:2px;bottom:2px;background:var(--primary);border-radius:999px;font-size:.7rem;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px}
+.sc-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:28px}
+.sc-msg-ic{opacity:.7}
+.sc-msg p{margin:0;max-width:340px;line-height:1.45}
+.sc-msg .sc-sub{opacity:.65;font-size:.82rem}
+.sc-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px;touch-action:none}
+.sc-wrap{position:relative;display:inline-block;line-height:0;max-width:100%;max-height:100%}
+.sc-wrap img{max-width:calc(100vw - 20px);max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px);display:block;user-select:none;-webkit-user-drag:none}
+.sc-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sc-svg polygon{fill:rgba(34,197,94,.18);stroke:#22c55e;stroke-width:.004;vector-effect:non-scaling-stroke;stroke-width:2.5px}
+.sc-handle{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;touch-action:none;cursor:grab;border-radius:50%}
+.sc-handle::after{content:"";position:absolute;left:12px;top:12px;width:20px;height:20px;border-radius:50%;background:#22c55e;border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+.sc-handle.drag::after{transform:scale(1.35)}
+.sc-hint2{text-align:center;font-size:.82rem;opacity:.8;padding:0 16px 4px;flex:none}
+.sc-go{min-width:130px}
+.sc-preview{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px 14px;background:#141a28}
+.sc-preview canvas{max-width:100%;max-height:100%;box-shadow:0 6px 24px rgba(0,0,0,.5);background:#fff}
+.sc-filters{display:flex;gap:8px;overflow-x:auto;padding:10px 12px 4px;flex:none;scrollbar-width:none}
+.sc-filters::-webkit-scrollbar{display:none}
+.sc-fchip{flex:none;border:0;border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.12);font-weight:600;font-size:.82rem;cursor:pointer}
+.sc-fchip.on{background:#fff;color:#111827}
+.sc-tools{display:flex;justify-content:space-around;padding:6px 8px;flex:none}
+.sc-tool{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.7rem;padding:6px 8px;cursor:pointer;opacity:.9;min-width:52px}
+.sc-tool:disabled{opacity:.3;cursor:default}
+.sc-tool.danger{color:#fca5a5}
+.sc-all{border:0;background:none;color:#a5b4fc;font-size:.78rem;padding:2px 0 6px;cursor:pointer;flex:none}
+.sc-strip{display:flex;gap:8px;overflow-x:auto;padding:6px 12px;flex:none;scrollbar-width:none}
+.sc-th{position:relative;flex:none;width:46px;height:60px;border-radius:7px;overflow:hidden;border:2px solid transparent;padding:0;background:#222;cursor:pointer}
+.sc-th.on{border-color:#22c55e}
+.sc-th img{width:100%;height:100%;object-fit:cover;display:block}
+.sc-th b{position:absolute;left:2px;bottom:2px;background:rgba(0,0,0,.65);font-size:.65rem;border-radius:4px;padding:0 4px}
+.sc-th.add{display:grid;place-items:center;background:rgba(255,255,255,.1);border:2px dashed rgba(255,255,255,.35)}
+.sc-foot{display:flex;align-items:flex-end;gap:10px;padding:8px 14px calc(12px + env(safe-area-inset-bottom));flex:none;flex-wrap:wrap}
+.sc-sel{display:flex;flex-direction:column;gap:3px;font-size:.68rem;opacity:.9}
+.sc-sel select{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:8px;padding:8px 8px;font-size:.82rem}
+.sc-sel select option{color:#111}
+.sc-foot .sc-go{margin-left:auto}
+.sc-busy{position:absolute;inset:0;background:rgba(5,8,15,.72);display:flex;align-items:center;justify-content:center;gap:12px;z-index:5;font-weight:600}
+.sc-spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:scspin .8s linear infinite}
+@keyframes scspin{to{transform:rotate(360deg)}}
+@media (min-width:900px){.sc-wrap img{max-height:calc(100vh - 250px)}.sc-preview{padding:12px 40px}}
 </style>
 </head>
 <body>
@@ -637,7 +746,7 @@ body[data-locked] #toastRoot{z-index:650}
   <button class="sideitem" data-nav="#/trash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 4h4M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>Corbeille</button>
   <button class="sideitem" data-nav="#/settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg>Réglages</button>
   <button class="sidebtn" data-nav="#/add"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Ajouter un document</button>
-  <div class="sidefoot">V1.0 · Coffre privé synchronisé<br>Mode invité disponible</div>
+  <div class="sidefoot">V1.1 · Coffre privé synchronisé<br>Mode invité disponible</div>
 </aside>
 
 <!-- Barre supérieure (mobile) -->
@@ -664,7 +773,7 @@ body[data-locked] #toastRoot{z-index:650}
 <script>
 'use strict';
 /* ============================================================
-   MON COFFRE — V1.0 (Supabase)
+   MON COFFRE — V1.1 (Supabase)
    Architecture modulaire en sections :
      1.  CONFIG       — constantes, palettes, catégories
      2.  ICONS        — bibliothèque d'icônes SVG
@@ -688,7 +797,7 @@ body[data-locked] #toastRoot{z-index:650}
    ============================================================ */
 
 /* ============ 1. CONFIG ============ */
-const APP = { name:'MON COFFRE', version:'1.0.0' };
+const APP = { name:'MON COFFRE', version:'1.1.0' };
 
 /* ===== CONFIGURATION SUPABASE =====
    Projet MON COFFRE. La clé publishable peut être exposée dans le navigateur.
@@ -841,6 +950,12 @@ const ICONS = {
   'calendar':   '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
   'check':      '<path d="m5 12 5 5 9-10"/>',
   'lock':       '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  'x':          '<path d="M18 6 6 18M6 6l12 12"/>',
+  'camera':     '<path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/>',
+  'zap':        '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  'rotate-cw':  '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/>',
+  'crop':       '<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M2 6h14a2 2 0 0 1 2 2v14"/>',
+  'scan':       '<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/>',
   'backspace':  '<path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="m12 9 5 6M17 9l-5 6"/>',
 };
 
@@ -1008,8 +1123,9 @@ function docPreviewHTML(d, cls, overlay){
   const t = fileTypeStyle(d);
   const th = UI.thumbFor(d);
   const over = overlay || '';
-  if (th && isImageDoc(d)) return '<span class="' + cls + '"><img src="' + th + '" alt="" loading="lazy">' + over + '</span>';
-  return '<span class="' + cls + ' tile" style="background:linear-gradient(135deg,' + t.c1 + ',' + t.c2 + ')">' +
+  if (th) return '<span class="' + cls + '"><img' + (isImageDoc(d) ? '' : ' class="pdfthumb"') + ' src="' + th + '" alt="" loading="lazy">' + over + '</span>';
+  const needThumb = isPdfDoc(d) && d.file instanceof Blob;   /* remplacé par la 1re page dès qu'elle est prête */
+  return '<span class="' + cls + ' tile"' + (needThumb ? ' data-tid="' + esc(d.id) + '"' : '') + ' style="background:linear-gradient(135deg,' + t.c1 + ',' + t.c2 + ')">' +
     '<span class="tile-ic">' + ic(t.icon) + '</span><em class="tile-lbl">' + esc(t.label) + '</em>' + over + '</span>';
 }
 
@@ -1369,6 +1485,13 @@ const Cloud = (() => {
     });
     return Array.isArray(rows) ? rows[0] : rows;
   }
+  async function restUpsert(table, row, onConflict){
+    await json('/rest/v1/' + table + '?on_conflict=' + encodeURIComponent(onConflict), {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json', 'Prefer':'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify(row),
+    });
+  }
   async function restUpdate(table, filters, patch){
     const q = Object.entries(filters).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
     const rows = await json('/rest/v1/' + table + '?' + q, {
@@ -1417,7 +1540,7 @@ const Cloud = (() => {
   return {
     BUCKET, load, isConfigured, isSignedIn, userEmail, userId,
     signUp, signIn, signOut, resetPassword, ensureSession, userMeta, updateUserMeta, updatePassword, detectRecovery,
-    restSelect, restInsert, restUpdate, restDelete,
+    restSelect, restInsert, restUpsert, restUpdate, restDelete,
     storageUpload, storageDownload, storageRemove,
   };
 })();
@@ -1546,6 +1669,23 @@ create policy mon_coffre_storage_delete_own
     bucket_id = 'mon-coffre-documents'
     and (storage.foldername(name))[1] = (select auth.uid())::text
   );
+
+-- 6. Réglages synchronisés (arborescence des dossiers) : une ligne par compte.
+create table if not exists public.app_settings (
+  user_id uuid primary key default auth.uid(),
+  folders jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.app_settings enable row level security;
+revoke all on table public.app_settings from public, anon;
+grant select, insert, update, delete on table public.app_settings to authenticated;
+
+drop policy if exists app_settings_own on public.app_settings;
+create policy app_settings_own
+  on public.app_settings for all to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
 
 -- Fin du script. Les utilisateurs doivent créer un compte dans MON COFFRE.
 `;
@@ -1847,6 +1987,11 @@ const SyncService = (() => {
 
       if (!opts.pushOnly) await pull();
 
+      /* Arborescence des dossiers (table app_settings) : ne bloque jamais la synchro des documents. */
+      try {
+        if (await FolderSync.run() && ['', 'documents', 'settings'].includes(Router.parse().path)) Router.reload();
+      } catch (e){ if (e.code === 'NETWORK') throw e; }
+
       const q = (await getQueue()).slice().sort((a, b) => a.queuedAt - b.queuedAt);
       const now = Date.now();
       for (const item of q){
@@ -1981,6 +2126,7 @@ const DocumentsRepo = {
       conflictRemote: null,
     };
     await DB.putDoc(doc);
+    UI.revokeThumb(doc.id);
     if (Cloud.isConfigured()){
       await SyncService.enqueue(doc.id, 'upsert');
       SyncService.kick();
@@ -2036,67 +2182,211 @@ const DocumentsRepo = {
   },
 };
 
+/* Synchronise l'arborescence des dossiers (dossiers personnalisés + dossiers d'origine retirés)
+   dans une ligne par compte. Dernière modification gagnante ; si les deux côtés ont changé,
+   les dossiers créés localement sont ajoutés (union) pour n'en perdre aucun. */
+const FolderSync = (() => {
+  let unavailable = false;
+  const arr = x => Array.isArray(x) ? x : [];
+  async function localState(){
+    return { custom: await DB.kvGet('customCategories', []), removed: await DB.kvGet('removedDefaults', []) };
+  }
+  async function touch(){
+    await DB.kvSet('foldersMeta', { updatedAt: Date.now(), dirty: true });
+    if (Cloud.isConfigured() && Cloud.isSignedIn()) SyncService.kick();
+  }
+  /** Retourne true si l'arborescence locale a été modifiée par la synchro. */
+  async function run(){
+    if (unavailable) return false;
+    let meta = await DB.kvGet('foldersMeta', { updatedAt:0, dirty:false });
+    let rows;
+    try { rows = await Cloud.restSelect('app_settings', 'select=folders,updated_at&limit=1'); }
+    catch (e){
+      if (e.code === 'NETWORK') throw e;
+      unavailable = true;          /* table absente (script SQL à relancer) : on n'insiste pas */
+      return false;
+    }
+    const remote = rows[0] || null;
+    const remoteAt = remote ? (Date.parse(remote.updated_at) || 0) : 0;
+    const rf = (remote && remote.folders) || {};
+    const lp = await localState();
+    let changed = false;
+
+    if (remote && remoteAt > meta.updatedAt){
+      let custom = arr(rf.custom);
+      if (meta.dirty){
+        const ids = new Set(custom.map(c => c.id));
+        custom = custom.concat(lp.custom.filter(c => !ids.has(c.id)));
+      }
+      const removed = arr(rf.removed);
+      changed = JSON.stringify(custom) !== JSON.stringify(lp.custom) || JSON.stringify(removed) !== JSON.stringify(lp.removed);
+      await DB.kvSet('customCategories', custom);
+      await DB.kvSet('removedDefaults', removed);
+      meta = meta.dirty ? { updatedAt: Date.now(), dirty:true } : { updatedAt: remoteAt, dirty:false };
+      await DB.kvSet('foldersMeta', meta);
+    }
+
+    const cur = await localState();
+    if (meta.dirty || (!remote && (cur.custom.length || cur.removed.length))){
+      const at = meta.updatedAt || Date.now();
+      try {
+        await Cloud.restUpsert('app_settings', { user_id: Cloud.userId(), folders: cur, updated_at: new Date(at).toISOString() }, 'user_id');
+        await DB.kvSet('foldersMeta', { updatedAt: at, dirty:false });
+      } catch (e){
+        if (e.code === 'NETWORK') throw e;
+        unavailable = true;
+      }
+    }
+    return changed;
+  }
+  return { run, touch, isUnavailable: () => unavailable };
+})();
+
 const CategoriesRepo = {
   async all(){
     const custom = await DB.kvGet('customCategories', []);
     const removed = await DB.kvGet('removedDefaults', []);
-    return DEFAULT_CATEGORIES.filter(c => !removed.includes(c.id)).concat(custom);
+    return DEFAULT_CATEGORIES.filter(c => !removed.includes(c.id)).map(c => ({ ...c, parentId:null }))
+      .concat(custom.map(c => ({ ...c, custom:true, parentId:c.parentId || null })));
+  },
+
+  /* --- Arborescence : fonctions pures sur la liste « cats » (profondeur illimitée) --- */
+  isRoot(cats, c){ return !c.parentId || c.parentId === c.id || !cats.some(x => x.id === c.parentId); },
+  roots(cats){ return cats.filter(c => this.isRoot(cats, c)); },
+  children(cats, id){ return cats.filter(c => c.parentId === id && c.id !== id); },
+  /** Chemin de la racine jusqu'au dossier : [{…}, …]. Protégé contre les boucles. */
+  path(cats, id){
+    const m = new Map(cats.map(c => [c.id, c]));
+    const out = [], seen = new Set();
+    let cur = m.get(id);
+    while (cur && !seen.has(cur.id)){
+      seen.add(cur.id); out.unshift(cur);
+      cur = cur.parentId ? m.get(cur.parentId) : null;
+    }
+    return out;
+  },
+  pathLabel(cats, id, sep){ return this.path(cats, id).map(c => c.label).join(sep || ' › '); },
+  /** Identifiants du dossier et de tous ses descendants. */
+  subtree(cats, id){
+    const out = new Set([id]);
+    const stack = [id];
+    while (stack.length){
+      const x = stack.pop();
+      for (const c of this.children(cats, x)) if (!out.has(c.id)){ out.add(c.id); stack.push(c.id); }
+    }
+    return out;
+  },
+  /** Liste à plat dans l'ordre de l'arbre : [{ cat, depth }]. */
+  flat(cats){
+    const out = [], seen = new Set();
+    const walk = (c, depth) => {
+      if (seen.has(c.id)) return;
+      seen.add(c.id); out.push({ cat:c, depth });
+      this.children(cats, c.id).forEach(k => walk(k, depth + 1));
+    };
+    this.roots(cats).forEach(r => walk(r, 0));
+    return out;
+  },
+  /** Un document dont le dossier est inconnu (pas encore synchronisé, supprimé) apparaît dans « Autres », sans être modifié. */
+  resolveId(cats, id){
+    if (cats.some(c => c.id === id)) return id;
+    return cats.some(c => c.id === FALLBACK_CATEGORY) ? FALLBACK_CATEGORY : (cats[0] ? cats[0].id : id);
   },
   iconHTML(cats, id, size){
-    const c = cats.find(x => x.id === id);
+    const c = cats.find(x => x.id === this.resolveId(cats, id));
     return ic(c ? c.icon : 'file', size);
   },
-  labelOf: (cats, id) => (cats.find(c => c.id === id) || { label:'Sans catégorie' }).label,
-  async add(label, iconName){
-    const clean = label.trim();
+  labelOf(cats, id){
+    const c = cats.find(x => x.id === this.resolveId(cats, id));
+    return c ? c.label : 'Sans dossier';
+  },
+  /** Nombre de documents dans un dossier, sous-dossiers compris. */
+  countIn(docs, cats, id){
+    const ids = this.subtree(cats, id);
+    return docs.filter(d => ids.has(this.resolveId(cats, d.category))).length;
+  },
+
+  async saveCustom(cats){
+    await DB.kvSet('customCategories', cats.filter(c => c.custom).map(c => ({
+      id:c.id, label:c.label, icon:c.icon, custom:true, parentId:c.parentId || null,
+    })));
+    await FolderSync.touch();
+  },
+  async add(label, iconName, parentId){
+    const clean = (label || '').trim();
     if (!clean) return null;
     const cats = await this.all();
+    const parent = parentId && cats.some(c => c.id === parentId) ? parentId : null;
     const id = 'c_' + clean.toLowerCase().normalize('NFD').replace(/[^\w]/g,'') + '_' + Date.now().toString(36);
-    cats.push({ id, label:clean, icon:PICKER_ICONS.includes(iconName) ? iconName : 'folder', custom:true });
-    await DB.kvSet('customCategories', cats.filter(c => c.custom));
+    cats.push({ id, label:clean, icon:PICKER_ICONS.includes(iconName) ? iconName : 'folder', custom:true, parentId:parent });
+    await this.saveCustom(cats);
     return id;
   },
+  /** Renomme, change l'icône ou déplace un dossier personnalisé. */
+  async update(id, patch){
+    const cats = await this.all();
+    const c = cats.find(x => x.id === id);
+    if (!c || !c.custom) return { ok:false, msg:'Ce dossier ne peut pas être modifié.' };
+    const clean = (patch.label !== undefined ? patch.label : c.label).trim();
+    if (!clean) return { ok:false, msg:'Le nom est obligatoire.' };
+    if (patch.parentId !== undefined){
+      const np = patch.parentId || null;
+      if (np && !cats.some(x => x.id === np)) return { ok:false, msg:'Dossier parent introuvable.' };
+      if (np && this.subtree(cats, id).has(np)) return { ok:false, msg:'Un dossier ne peut pas être placé dans lui-même ni dans un de ses sous-dossiers.' };
+      c.parentId = np;
+    }
+    c.label = clean;
+    if (patch.icon && PICKER_ICONS.includes(patch.icon)) c.icon = patch.icon;
+    await this.saveCustom(cats);
+    return { ok:true, msg:'Dossier mis à jour.' };
+  },
+  /** Supprime un dossier : ses documents passent au dossier parent (ou « Autres »), ses sous-dossiers remontent d'un niveau. */
   async remove(id){
     if (id === FALLBACK_CATEGORY){
-      return { ok:false, msg:'La catégorie « Autres » sert de repli et ne peut pas être supprimée.' };
-    }
-    const docs = await DB.allDocs();
-    if (docs.some(d => d.category === id)){
-      return { ok:false, msg:'Impossible : des documents utilisent encore cette catégorie.' };
+      return { ok:false, msg:'Le dossier « Autres » sert de repli et ne peut pas être supprimé.' };
     }
     const cats = await this.all();
-    if (cats.some(c => c.custom && c.id === id)){
-      await DB.kvSet('customCategories', cats.filter(c => c.custom && c.id !== id));
-    } else {
+    const c = cats.find(x => x.id === id);
+    if (!c) return { ok:false, msg:'Dossier introuvable.' };
+    const root = this.isRoot(cats, c);
+    const target = root ? FALLBACK_CATEGORY : c.parentId;
+    const newParent = root ? null : c.parentId;
+
+    let moved = 0;
+    for (const d of await DB.allDocs()){
+      if (d.category !== id) continue;
+      d.category = target;
+      d.updatedAt = Date.now();
+      d.syncState = Cloud.isConfigured() ? 'pending' : 'local_only';
+      await DB.putDoc(d);
+      if (Cloud.isConfigured()) await SyncService.enqueue(d.id, 'upsert');
+      moved++;
+    }
+    if (moved && Cloud.isConfigured()) SyncService.kick();
+
+    const customs = cats.filter(x => x.custom && x.id !== id).map(x => x.parentId === id ? { ...x, parentId:newParent } : x);
+    if (!c.custom){
       const removed = await DB.kvGet('removedDefaults', []);
-      removed.push(id);
+      if (!removed.includes(id)) removed.push(id);
       await DB.kvSet('removedDefaults', removed);
     }
-    return { ok:true, msg:'Catégorie supprimée.' };
+    await this.saveCustom(customs);
+    return { ok:true, moved, msg:'Dossier supprimé' + (moved ? ' (' + moved + ' document' + (moved > 1 ? 's' : '') + ' déplacé' + (moved > 1 ? 's' : '') + ').' : '.') };
   },
   async resetDefaults(){
     await DB.kvDelete('removedDefaults');
-  }
+    await FolderSync.touch();
+  },
 };
 
-/* Réaffecte à « Autres » les documents dont la catégorie n'existe plus
-   (utile après réduction des catégories de base). */
-async function migrateOrphanCategories(){
-  const cats = await CategoriesRepo.all();
-  const ids = new Set(cats.map(c => c.id));
-  if (!ids.has(FALLBACK_CATEGORY)) return;
-  const docs = await DB.allDocs();
-  for (const d of docs){
-    if (d.category && !ids.has(d.category)){
-      await DB.putDoc({ ...d, category: FALLBACK_CATEGORY });
-    }
-  }
-}
+/* Conservé pour compatibilité : les documents au dossier inconnu s'affichent dans « Autres »
+   sans être modifiés (l'arborescence peut arriver après les documents lors d'une synchronisation). */
+async function migrateOrphanCategories(){}
 
 /* Efface les documents et l'état de synchro de cet appareil (les réglages d'apparence restent). */
 async function wipeLocalData(){
   await DB.clearDocs();
-  for (const k of ['syncQueue', 'lastPullAt', 'lastSyncAt', 'profile', 'dataOwner']) await DB.kvDelete(k);
+  for (const k of ['syncQueue', 'lastPullAt', 'lastSyncAt', 'profile', 'dataOwner', 'customCategories', 'removedDefaults', 'foldersMeta']) await DB.kvDelete(k);
   UI.thumbUrls.forEach(u => URL.revokeObjectURL(u));
   UI.thumbUrls.clear();
 }
@@ -2216,20 +2506,217 @@ const UI = {
   },
 
   thumbFor(doc){
-    if (!doc.file || !doc.mime || !doc.mime.startsWith('image/')) return null;
-    if (!this.thumbUrls.has(doc.id) && doc.file instanceof Blob){
-      this.thumbUrls.set(doc.id, URL.createObjectURL(doc.file));
+    if (doc.file instanceof Blob && doc.mime && doc.mime.startsWith('image/')){
+      if (!this.thumbUrls.has(doc.id)) this.thumbUrls.set(doc.id, URL.createObjectURL(doc.file));
+      return this.thumbUrls.get(doc.id);
     }
-    return this.thumbUrls.get(doc.id) || null;
+    /* PDF : première page mise en cache (générée par PdfThumbs). */
+    if (doc.thumb instanceof Blob){
+      const k = 'pdf:' + doc.id;
+      if (!this.thumbUrls.has(k)) this.thumbUrls.set(k, URL.createObjectURL(doc.thumb));
+      return this.thumbUrls.get(k);
+    }
+    return null;
   },
   revokeThumb(id){
-    const u = this.thumbUrls.get(id);
-    if (u){ URL.revokeObjectURL(u); this.thumbUrls.delete(id); }
+    for (const k of [id, 'pdf:' + id]){
+      const u = this.thumbUrls.get(k);
+      if (u){ URL.revokeObjectURL(u); this.thumbUrls.delete(k); }
+    }
   },
 
   fileIconHTML(doc, size){
     const ext = ((doc.fileName || '').split('.').pop() || 'FICHIER').toUpperCase().slice(0, 4);
     return '<div class="filetype">' + ic('file', size || 34) + '<span>' + esc(ext) + '</span></div>';
+  },
+};
+
+/* ============ 8d. LECTEUR PDF (PDF.js embarqué dans vendor/pdfjs) ============ */
+const PdfLib = {
+  mod: null,
+  async load(){
+    if (this.mod) return this.mod;
+    const m = await import('./vendor/pdfjs/pdf.min.mjs');
+    m.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', document.baseURI).href;
+    this.mod = m;
+    return m;
+  },
+  async open(blob){
+    const m = await this.load();
+    const data = new Uint8Array(await blob.arrayBuffer());
+    return m.getDocument({ data, isEvalSupported:false }).promise;
+  },
+};
+
+/* Lecteur : pages dessinées à la demande (économe en mémoire), zoom, double-appui, indicateur de page. */
+async function mountPdfReader(host, blob){
+  host.innerHTML = '<div class="pdf-status">Chargement du PDF…</div>';
+  let pdf;
+  try { pdf = await PdfLib.open(blob); }
+  catch (e){
+    host.innerHTML = '<div class="pdf-status">Le lecteur intégré n’a pas pu ouvrir ce PDF.<br>Utilisez « Nouvel onglet » ou « Enregistrer ».</div>';
+    return null;
+  }
+  const n = pdf.numPages;
+  host.innerHTML =
+    '<div class="pdf-bar"><button type="button" data-z="out" aria-label="Zoom arrière">−</button>' +
+    '<span class="pdf-pg" id="pdfPg">1 / ' + n + '</span>' +
+    '<button type="button" data-z="in" aria-label="Zoom avant">+</button>' +
+    '<button type="button" data-z="fit" aria-label="Ajuster à la largeur">↔</button></div>' +
+    '<div class="pdf-scroll" id="pdfScroll"><div class="pdf-inner" id="pdfInner"></div></div>';
+  const scroll = host.querySelector('#pdfScroll');
+  const inner = host.querySelector('#pdfInner');
+  const label = host.querySelector('#pdfPg');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  let zoom = 1, destroyed = false, raf = 0;
+
+  /* Proportions de chaque page (les PDF peuvent mélanger portrait et paysage). */
+  const ratios = new Array(n).fill(1.414);
+  try {
+    const lim = Math.min(n, 120);
+    const pages = await Promise.all(Array.from({ length: lim }, (_, i) => pdf.getPage(i + 1)));
+    pages.forEach((pg, i) => { const v = pg.getViewport({ scale:1 }); ratios[i] = v.height / v.width; });
+    for (let i = lim; i < n; i++) ratios[i] = ratios[0];
+  } catch { /* proportions par défaut */ }
+
+  const els = ratios.map((r, i) => {
+    const d = document.createElement('div');
+    d.className = 'pdf-page'; d.dataset.n = String(i + 1);
+    const c = document.createElement('canvas');
+    d.appendChild(c); inner.appendChild(d);
+    return d;
+  });
+
+  const fitW = () => Math.max(220, scroll.clientWidth - 20);
+  const layout = () => {
+    const w = Math.round(fitW() * zoom);
+    els.forEach((d, i) => { d.style.width = w + 'px'; d.style.height = Math.round(w * ratios[i]) + 'px'; d._key = null; });
+  };
+
+  const renderOne = async d => {
+    const key = d.clientWidth + '@' + dpr;
+    if (d._busy || d._key === key) return;
+    d._busy = true;
+    try {
+      const page = await pdf.getPage(+d.dataset.n);
+      const base = page.getViewport({ scale:1 });
+      let scale = (d.clientWidth / base.width) * dpr;
+      const maxPx = 12e6;                                   /* plafond mémoire des navigateurs mobiles */
+      if (base.width * base.height * scale * scale > maxPx) scale = Math.sqrt(maxPx / (base.width * base.height));
+      const vp = page.getViewport({ scale });
+      const canvas = d.firstChild, ctx = canvas.getContext('2d');
+      canvas.width = Math.floor(vp.width); canvas.height = Math.floor(vp.height);
+      await page.render({ canvasContext: ctx, viewport: vp, canvas }).promise;
+      d._key = key;
+    } catch { /* page illisible : on laisse le cadre blanc */ }
+    finally { d._busy = false; }
+  };
+
+  const update = () => {
+    raf = 0;
+    if (destroyed) return;
+    const top = scroll.scrollTop, h = scroll.clientHeight;
+    let best = 0, bestDist = Infinity;
+    els.forEach((d, i) => {
+      const y0 = d.offsetTop - inner.offsetTop, y1 = y0 + d.offsetHeight;
+      const near = y1 > top - h * 1.2 && y0 < top + h * 2.2;
+      if (near) renderOne(d);
+      else if (d._key){ d.firstChild.width = 0; d.firstChild.height = 0; d._key = null; }   /* libère la mémoire */
+      const dist = Math.abs((y0 + y1) / 2 - (top + h / 2));
+      if (dist < bestDist){ bestDist = dist; best = i; }
+    });
+    label.textContent = (best + 1) + ' / ' + n;
+  };
+  const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+
+  const setZoom = z => {
+    const ratio = scroll.scrollHeight ? (scroll.scrollTop + scroll.clientHeight / 2) / scroll.scrollHeight : 0;
+    zoom = Math.min(4, Math.max(0.5, z));
+    layout();
+    scroll.scrollTop = ratio * scroll.scrollHeight - scroll.clientHeight / 2;
+    schedule();
+  };
+  host.querySelector('.pdf-bar').onclick = e => {
+    const b = e.target.closest('[data-z]');
+    if (!b) return;
+    setZoom(b.dataset.z === 'in' ? zoom * 1.25 : b.dataset.z === 'out' ? zoom / 1.25 : 1);
+  };
+  /* Double-appui / double-clic : zoom ×2,2 ou retour à la largeur */
+  let lastTap = 0;
+  scroll.addEventListener('click', () => {
+    const now = Date.now();
+    if (now - lastTap < 320){ setZoom(zoom > 1.05 ? 1 : 2.2); lastTap = 0; } else lastTap = now;
+  });
+  scroll.addEventListener('scroll', schedule, { passive:true });
+  const onResize = () => { layout(); schedule(); };
+  window.addEventListener('resize', onResize);
+
+  layout();
+  schedule();
+  return {
+    pages: n,
+    destroy(){
+      destroyed = true;
+      window.removeEventListener('resize', onResize);
+      try { pdf.destroy(); } catch { /* ignore */ }
+    },
+  };
+}
+
+/* Miniatures : première page des PDF, calculée à la demande puis conservée dans le document. */
+const PdfThumbs = {
+  running: false, again: false,
+  /** Dessine la première page : retourne { blob (JPEG), pages }. */
+  async render(blob, width){
+    const pdf = await PdfLib.open(blob);
+    try {
+      const page = await pdf.getPage(1);
+      const base = page.getViewport({ scale:1 });
+      const vp = page.getViewport({ scale: width / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.floor(vp.width); canvas.height = Math.floor(vp.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport: vp, canvas }).promise;
+      const out = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.82));
+      return { blob: out, pages: pdf.numPages };
+    } finally { try { pdf.destroy(); } catch { /* ignore */ } }
+  },
+  async ensure(id){
+    const doc = await DB.getDoc(id);
+    if (!doc || !(doc.file instanceof Blob)) return null;
+    if (!(doc.thumb instanceof Blob)){
+      const { blob } = await this.render(doc.file, 420);
+      if (!blob) return null;
+      doc.thumb = blob;
+      await DB.putDoc(doc);
+    }
+    return UI.thumbFor(doc);
+  },
+  /** Remplace les tuiles « PDF » visibles par la première page, une à la fois. */
+  async scan(root){
+    if (!root) return;
+    if (this.running){ this.again = true; return; }
+    this.running = true;
+    try {
+      do {
+        this.again = false;
+        const els = Array.from(document.querySelectorAll('[data-tid]')).slice(0, 30);
+        for (const el of els){
+          const id = el.dataset.tid;
+          el.removeAttribute('data-tid');
+          try {
+            const url = await this.ensure(id);
+            if (url && el.isConnected){
+              el.classList.remove('tile');
+              el.style.background = '';
+              el.querySelectorAll('.tile-ic,.tile-lbl').forEach(x => x.remove());
+              el.insertAdjacentHTML('afterbegin', '<img class="pdfthumb" src="' + url + '" alt="" loading="lazy">');
+            }
+          } catch { /* lecteur indisponible (ex. fichier ouvert sans serveur) : on garde la tuile */ }
+        }
+      } while (this.again);
+    } finally { this.running = false; }
   },
 };
 
@@ -2400,6 +2887,7 @@ const Lock = {
     if (!this.cfg) return;
     this.locked = true;
     document.querySelectorAll('.viewer').forEach(v => v.remove());   /* ferme le lecteur de document */
+    if (Scanner.isOpen()) Scanner.close(true);                       /* coupe la caméra */
     UI.closeModal();
     document.body.dataset.locked = '1';
     this.render();
@@ -2526,6 +3014,945 @@ const Lock = {
   },
 };
 
+/* ============ 8c. FENÊTRE DES DOSSIERS ============ */
+function folderOptionsHTML(cats, selectedId, blocked, rootLabel){
+  return (rootLabel ? '<option value="">' + esc(rootLabel) + '</option>' : '') +
+    CategoriesRepo.flat(cats).filter(f => !(blocked && blocked.has(f.cat.id))).map(f =>
+      '<option value="' + esc(f.cat.id) + '"' + (f.cat.id === selectedId ? ' selected' : '') + '>' +
+      '  '.repeat(f.depth) + (f.depth ? '↳ ' : '') + esc(f.cat.label) + '</option>').join('');
+}
+
+const FolderUI = {
+  /** Crée un dossier ({ parentId }) ou modifie un dossier personnalisé ({ id }).
+      Retourne { id } à la création, { updated:true } / { deleted:true } sinon, ou null si annulé. */
+  async open(opts){
+    const cats = await CategoriesRepo.all();
+    const editing = opts.id ? cats.find(c => c.id === opts.id) : null;
+    const blocked = editing ? CategoriesRepo.subtree(cats, editing.id) : new Set();
+    let icon = editing ? editing.icon : 'folder';
+    const parentVal = editing ? (editing.parentId || '') : (opts.parentId || '');
+    return new Promise(resolve => {
+      const root = UI.openModal(`
+        <div class="modal">
+          <h3>${editing ? 'Modifier le dossier' : (parentVal ? 'Nouveau sous-dossier' : 'Nouveau dossier')}</h3>
+          <form id="folderForm" style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+            <div class="field"><label>Nom</label>
+              <input id="fdName" required maxlength="40" autocomplete="off" value="${editing ? esc(editing.label) : ''}" placeholder="Ex. Passeports, Factures 2026…"></div>
+            <div class="field"><label>Placé dans</label>
+              <select id="fdParent">${folderOptionsHTML(cats, parentVal, blocked, 'Racine (affiché à l’accueil)')}</select></div>
+            <div>
+              <p style="font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:8px">Icône</p>
+              <div class="iconpicker" id="fdIcons">
+                ${PICKER_ICONS.map(n => '<button type="button" class="ipick' + (n === icon ? ' active' : '') + '" data-icon="' + n + '" aria-label="' + n + '">' + ic(n, 19) + '</button>').join('')}
+              </div>
+            </div>
+            <div class="m-actions">
+              <button type="button" class="btn btn-outline" data-act="cancel">Annuler</button>
+              <button type="submit" class="btn btn-primary">${editing ? 'Enregistrer' : 'Créer'}</button>
+            </div>
+            ${editing ? '<button type="button" class="btn btn-ghost" data-act="delete" style="color:var(--danger)">' + ic('trash', 15) + ' Supprimer ce dossier</button>' : ''}
+          </form>
+        </div>`, () => resolve(null));
+      root.querySelectorAll('#fdIcons .ipick').forEach(b => b.onclick = () => {
+        icon = b.dataset.icon;
+        root.querySelectorAll('#fdIcons .ipick').forEach(x => x.classList.toggle('active', x === b));
+      });
+      root.querySelector('[data-act=cancel]').onclick = () => { UI.closeModal(); resolve(null); };
+      const del = root.querySelector('[data-act=delete]');
+      if (del) del.onclick = async () => {
+        const all = await CategoriesRepo.all();
+        const root0 = CategoriesRepo.isRoot(all, editing);
+        const dest = root0 ? 'Autres' : CategoriesRepo.labelOf(all, editing.parentId);
+        const ok = await UI.confirm({
+          title:'Supprimer ce dossier ?',
+          text:'Les documents qu’il contient passent dans « ' + dest + ' », et ses sous-dossiers remontent d’un niveau. Aucun document n’est supprimé.',
+          confirmLabel:'Supprimer', danger:true,
+        });
+        if (!ok){ resolve(null); return; }
+        const res = await CategoriesRepo.remove(editing.id);
+        UI.toast(res.msg);
+        resolve(res.ok ? { deleted:true } : null);
+      };
+      root.querySelector('#folderForm').onsubmit = async e => {
+        e.preventDefault();
+        const name = root.querySelector('#fdName').value;
+        const parent = root.querySelector('#fdParent').value || null;
+        if (editing){
+          const res = await CategoriesRepo.update(editing.id, { label:name, icon, parentId:parent });
+          UI.toast(res.msg);
+          if (!res.ok) return;
+          UI.closeModal(); resolve({ updated:true });
+        } else {
+          const id = await CategoriesRepo.add(name, icon, parent);
+          if (!id){ UI.toast('Le nom est obligatoire.'); return; }
+          UI.toast('Dossier créé.');
+          UI.closeModal(); resolve({ id });
+        }
+      };
+    });
+  },
+};
+
+/* ============ 8e. SCANNER DE DOCUMENTS ============ */
+/* Tout est calculé sur l'appareil (aucune image n'est envoyée à un service externe) :
+   détection du contour, correction de perspective, filtres, assemblage de pages en PDF. */
+
+const ScanImg = {
+  /* Associe un rapport largeur/hauteur à un format courant (A4, carte) ou le laisse libre. */
+  snap(ratio){
+    for (const [r, f] of [[1 / 1.4142, 'A4'], [1.4142, 'A4'], [1 / 1.5858, 'Carte'], [1.5858, 'Carte']]){
+      if (Math.abs(ratio / r - 1) < 0.06) return { ratio:r, fmt:f };
+    }
+    return { ratio, fmt:'Libre' };
+  },
+
+  /* Taille de la page PDF en points (1 pt = 1/72 pouce). */
+  pageSize(w, h){
+    const r = w / h, s = this.snap(r);
+    if (s.fmt === 'A4')    return r >= 1 ? [841.89, 595.28] : [595.28, 841.89];
+    if (s.fmt === 'Carte') return r >= 1 ? [242.65, 153] : [153, 242.65];
+    return r >= 1 ? [841.89, 841.89 / r] : [841.89 * r, 841.89];
+  },
+
+  /* Contour du document : le plus grand objet clair (ou sombre) sur fond contrasté.
+     img = ImageData réduite. Retourne { quad:[HG, HD, BD, BG] (0..1), area } ou null. */
+  detect(img){
+    const w = img.width, h = img.height, N = w * h, d = img.data;
+    const g = new Uint8Array(N);
+    for (let i = 0, j = 0; i < N; i++, j += 4) g[i] = (77 * d[j] + 150 * d[j + 1] + 29 * d[j + 2]) >> 8;
+    const b = new Uint8Array(g);                       /* flou 3×3 : lisse le bruit du capteur */
+    for (let y = 1; y < h - 1; y++){
+      for (let x = 1; x < w - 1; x++){
+        const i = y * w + x;
+        b[i] = (g[i - w - 1] + g[i - w] + g[i - w + 1] + g[i - 1] + g[i] + g[i + 1] + g[i + w - 1] + g[i + w] + g[i + w + 1]) / 9;
+      }
+    }
+    /* Seuil d'Otsu */
+    const hist = new Uint32Array(256);
+    for (let i = 0; i < N; i++) hist[b[i]]++;
+    let sumAll = 0;
+    for (let t = 0; t < 256; t++) sumAll += t * hist[t];
+    let sumB = 0, wB = 0, bestV = -1, thr = 128;
+    for (let t = 0; t < 256; t++){
+      wB += hist[t];
+      if (!wB) continue;
+      const wF = N - wB;
+      if (!wF) break;
+      sumB += t * hist[t];
+      const mB = sumB / wB, mF = (sumAll - sumB) / wF;
+      const v = wB * wF * (mB - mF) * (mB - mF);
+      if (v > bestV){ bestV = v; thr = t; }
+    }
+
+    let best = null;
+    const stack = new Int32Array(N);
+    /* couleur du fond = médiane du pourtour de l'image */
+    const ring = [[], [], []];
+    const addRing = p => { const j = p * 4; ring[0].push(d[j]); ring[1].push(d[j + 1]); ring[2].push(d[j + 2]); };
+    for (let x = 0; x < w; x += 2){ addRing(x); addRing((h - 1) * w + x); }
+    for (let y = 0; y < h; y += 2){ addRing(y * w); addRing(y * w + w - 1); }
+    const med = ring.map(a => a.sort((p, q) => p - q)[a.length >> 1]);
+    for (const mode of [0, 1, 2]){
+      const seen = new Uint8Array(N);
+      const inMask = mode === 0 ? (p => b[p] > thr)
+        : mode === 1 ? (p => b[p] <= thr)
+        : (p => { const j = p * 4; return Math.abs(d[j] - med[0]) + Math.abs(d[j + 1] - med[1]) + Math.abs(d[j + 2] - med[2]) > 70; });   /* « différent du fond » : garde aussi les en-têtes sombres */
+      let top = null;
+      for (let s0 = 0; s0 < N; s0++){
+        if (seen[s0]) continue;
+        seen[s0] = 1;
+        if (!inMask(s0)) continue;
+        let sp = 0;
+        stack[sp++] = s0;
+        let area = 0, minS = 1e9, maxS = -1e9, minD = 1e9, maxD = -1e9, tl = 0, br = 0, tr = 0, bl = 0;
+        while (sp){
+          const p = stack[--sp];
+          const x = p % w, y = (p / w) | 0;
+          area++;
+          const sS = x + y, dD = x - y;
+          if (sS < minS){ minS = sS; tl = p; }
+          if (sS > maxS){ maxS = sS; br = p; }
+          if (dD > maxD){ maxD = dD; tr = p; }
+          if (dD < minD){ minD = dD; bl = p; }
+          let q;
+          if (x > 0)     { q = p - 1; if (!seen[q]){ seen[q] = 1; if (inMask(q)) stack[sp++] = q; } }
+          if (x < w - 1) { q = p + 1; if (!seen[q]){ seen[q] = 1; if (inMask(q)) stack[sp++] = q; } }
+          if (y > 0)     { q = p - w; if (!seen[q]){ seen[q] = 1; if (inMask(q)) stack[sp++] = q; } }
+          if (y < h - 1) { q = p + w; if (!seen[q]){ seen[q] = 1; if (inMask(q)) stack[sp++] = q; } }
+        }
+        if (!top || area > top.area) top = { area, tl, tr, br, bl };
+      }
+      if (!top) continue;
+      const frac = top.area / N;
+      if (frac < 0.10 || frac > 0.92) continue;
+      const pt = p => ({ x: p % w, y: (p / w) | 0 });
+      const q4 = [pt(top.tl), pt(top.tr), pt(top.br), pt(top.bl)];
+      let qa = 0;
+      for (let i = 0; i < 4; i++){ const a = q4[i], c = q4[(i + 1) % 4]; qa += a.x * c.y - c.x * a.y; }
+      qa = Math.abs(qa) / 2;
+      if (!qa) continue;
+      const onEdge = q4.filter(p => p.x <= 1 || p.y <= 1 || p.x >= w - 2 || p.y >= h - 2).length;
+      if (onEdge >= 3) continue;                       /* c'est le fond (ou le cadre entier), pas le document */
+      const fill = top.area / qa;                      /* un document est presque un quadrilatère plein */
+      if (fill < 0.72 || fill > 1.25) continue;
+      let ok = true, sign = 0;
+      const minEdge = 0.12 * Math.min(w, h);
+      for (let i = 0; i < 4; i++){
+        const a = q4[i], c = q4[(i + 1) % 4], e = q4[(i + 2) % 4];
+        if (Math.hypot(c.x - a.x, c.y - a.y) < minEdge) ok = false;
+        const cr = (c.x - a.x) * (e.y - c.y) - (c.y - a.y) * (e.x - c.x);
+        if (cr === 0) ok = false;
+        const sg = cr > 0 ? 1 : -1;
+        if (sign && sg !== sign) ok = false;
+        sign = sg;
+      }
+      if (!ok) continue;
+      const score = frac * Math.min(1, fill);
+      if (!best || score > best.score) best = { score, area:frac, quad:q4.map(p => ({ x:(p.x + 0.5) / w, y:(p.y + 0.5) / h })) };
+    }
+    return best ? { quad:best.quad, area:best.area } : null;
+  },
+
+  /* Longueurs moyennes des côtés (en pixels) : [largeur, hauteur]. */
+  quadSize(q, W, H){
+    const L = (a, c) => Math.hypot((a.x - c.x) * W, (a.y - c.y) * H);
+    return [Math.max(L(q[0], q[1]), L(q[3], q[2])), Math.max(L(q[0], q[3]), L(q[1], q[2]))];
+  },
+
+  /* Résout l'homographie qui envoie le rectangle de sortie sur le quadrilatère source. */
+  solve(src, dst){
+    const A = [], B = [];
+    for (let i = 0; i < 4; i++){
+      const x = dst[i].x, y = dst[i].y, u = src[i].x, v = src[i].y;
+      A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); B.push(u);
+      A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); B.push(v);
+    }
+    const n = 8;
+    for (let c = 0; c < n; c++){
+      let p = c;
+      for (let r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+      [A[c], A[p]] = [A[p], A[c]]; [B[c], B[p]] = [B[p], B[c]];
+      const pv = A[c][c];
+      if (Math.abs(pv) < 1e-12) return null;
+      for (let r = c + 1; r < n; r++){
+        const f = A[r][c] / pv;
+        for (let k = c; k < n; k++) A[r][k] -= f * A[c][k];
+        B[r] -= f * B[c];
+      }
+    }
+    const hh = new Array(n);
+    for (let r = n - 1; r >= 0; r--){
+      let sum = B[r];
+      for (let k = r + 1; k < n; k++) sum -= A[r][k] * hh[k];
+      hh[r] = sum / A[r][r];
+    }
+    return hh;
+  },
+
+  /* Redresse le quadrilatère (pixels de la source) en rectangle W×H, interpolation bilinéaire. */
+  warp(src, quadPx, W, H){
+    const hh = this.solve(quadPx, [{ x:0, y:0 }, { x:W, y:0 }, { x:W, y:H }, { x:0, y:H }]);
+    if (!hh) return null;
+    const out = new ImageData(W, H), od = out.data, sd = src.data, sw = src.width, sh = src.height;
+    const mx = sw - 1.001, my = sh - 1.001;
+    for (let y = 0; y < H; y++){
+      let o = y * W * 4;
+      const yc = y + 0.5;
+      for (let x = 0; x < W; x++, o += 4){
+        const xc = x + 0.5;
+        const den = hh[6] * xc + hh[7] * yc + 1;
+        let u = (hh[0] * xc + hh[1] * yc + hh[2]) / den - 0.5;
+        let v = (hh[3] * xc + hh[4] * yc + hh[5]) / den - 0.5;
+        u = u < 0 ? 0 : u > mx ? mx : u;
+        v = v < 0 ? 0 : v > my ? my : v;
+        const x0 = u | 0, y0 = v | 0, fx = u - x0, fy = v - y0;
+        const i00 = (y0 * sw + x0) * 4, i10 = i00 + 4, i01 = i00 + sw * 4, i11 = i01 + 4;
+        const w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy), w01 = (1 - fx) * fy, w11 = fx * fy;
+        od[o]     = sd[i00]     * w00 + sd[i10]     * w10 + sd[i01]     * w01 + sd[i11]     * w11;
+        od[o + 1] = sd[i00 + 1] * w00 + sd[i10 + 1] * w10 + sd[i01 + 1] * w01 + sd[i11 + 1] * w11;
+        od[o + 2] = sd[i00 + 2] * w00 + sd[i10 + 2] * w10 + sd[i01 + 2] * w01 + sd[i11 + 2] * w11;
+        od[o + 3] = 255;
+      }
+    }
+    return out;
+  },
+
+  /* Carte d'éclairage : luminosité du « papier » à basse résolution (dilatation puis flou). */
+  bgMap(d, w, h){
+    const s = Math.max(2, Math.round(Math.max(w, h) / 120));
+    const sw = Math.ceil(w / s), sh = Math.ceil(h / s);
+    let a = new Float32Array(sw * sh);
+    for (let by = 0; by < sh; by++){
+      for (let bx = 0; bx < sw; bx++){
+        let sum = 0, cnt = 0;
+        const ye = Math.min(h, (by + 1) * s), xe = Math.min(w, (bx + 1) * s);
+        for (let y = by * s; y < ye; y += 2){
+          for (let x = bx * s; x < xe; x += 2){
+            const j = (y * w + x) * 4;
+            sum += 0.299 * d[j] + 0.587 * d[j + 1] + 0.114 * d[j + 2];
+            cnt++;
+          }
+        }
+        a[by * sw + bx] = sum / cnt;
+      }
+    }
+    const pass = (src, horizontal, r, mode) => {
+      const out = new Float32Array(src.length);
+      const len = horizontal ? sw : sh, lines = horizontal ? sh : sw;
+      for (let l = 0; l < lines; l++){
+        for (let i = 0; i < len; i++){
+          let acc = mode === 'max' ? -1 : 0, cnt = 0;
+          for (let k = -r; k <= r; k++){
+            const j = Math.min(len - 1, Math.max(0, i + k));
+            const v = src[horizontal ? l * sw + j : j * sw + l];
+            if (mode === 'max'){ if (v > acc) acc = v; } else { acc += v; cnt++; }
+          }
+          out[horizontal ? l * sw + i : i * sw + l] = mode === 'max' ? acc : acc / cnt;
+        }
+      }
+      return out;
+    };
+    a = pass(pass(a, true, 9, 'max'), false, 9, 'max');        /* > épaisseur d'un en-tête sombre */
+    a = pass(pass(a, true, 5, 'avg'), false, 5, 'avg');
+    return { a, sw, sh, s };
+  },
+
+  /* Filtres : original | auto (couleur nette) | gray | bw | bright. Modifie le canevas. */
+  apply(canvas, name){
+    if (!name || name === 'original') return;
+    const w = canvas.width, h = canvas.height, ctx = canvas.getContext('2d');
+    const img = ctx.getImageData(0, 0, w, h), d = img.data;
+    const c8 = v => v < 0 ? 0 : v > 255 ? 255 : v;
+    if (name === 'bright'){
+      for (let i = 0; i < d.length; i += 4){
+        d[i] = c8((d[i] - 6) * 1.18 + 16); d[i + 1] = c8((d[i + 1] - 6) * 1.18 + 16); d[i + 2] = c8((d[i + 2] - 6) * 1.18 + 16);
+      }
+    } else {
+      const m = this.bgMap(d, w, h);
+      const gam = (g) => { const t = new Uint8Array(256); for (let i = 0; i < 256; i++) t[i] = c8(255 * Math.pow(i / 255, g)); return t; };
+      const lutAuto = gam(1.25), lutGray = gam(1.35);
+      const { a, sw, sh, s } = m;
+      for (let y = 0; y < h; y++){
+        const fy = Math.min(sh - 1.001, Math.max(0, (y + 0.5) / s - 0.5)), y0 = fy | 0, ty = fy - y0;
+        for (let x = 0; x < w; x++){
+          const fx = Math.min(sw - 1.001, Math.max(0, (x + 0.5) / s - 0.5)), x0 = fx | 0, tx = fx - x0;
+          const bg = Math.max(55,
+            a[y0 * sw + x0] * (1 - tx) * (1 - ty) + a[y0 * sw + x0 + 1] * tx * (1 - ty) +
+            a[(y0 + 1) * sw + x0] * (1 - tx) * ty + a[(y0 + 1) * sw + x0 + 1] * tx * ty);
+          const i = (y * w + x) * 4;
+          const r = d[i], gg = d[i + 1], bb = d[i + 2];
+          if (name === 'auto'){
+            const k = 244 / bg;
+            d[i] = lutAuto[c8(r * k) | 0]; d[i + 1] = lutAuto[c8(gg * k) | 0]; d[i + 2] = lutAuto[c8(bb * k) | 0];
+          } else {
+            const lum = 0.299 * r + 0.587 * gg + 0.114 * bb;
+            let v;
+            if (name === 'gray') v = lutGray[c8(lum * 244 / bg) | 0];
+            else { const t = Math.min(1, Math.max(0, (lum / bg - 0.66) / 0.22)); v = 255 * t * t * (3 - 2 * t); }   /* noir et blanc */
+            d[i] = d[i + 1] = d[i + 2] = v;
+          }
+        }
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  },
+};
+
+/* Assemble des pages JPEG en un PDF (une image par page, taille de page A4 / carte / libre). */
+const PdfWriter = {
+  async build(pages, title){
+    const enc = new TextEncoder();
+    const parts = [], offsets = [];
+    let pos = 0;
+    const push = u8 => { parts.push(u8); pos += u8.length; };
+    const str = t => push(enc.encode(t));
+    const hexTitle = '<FEFF' + Array.from(String(title || 'Scan')).map(c => c.charCodeAt(0).toString(16).padStart(4, '0')).join('') + '>';
+    push(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x34, 0x0a, 0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a]));   /* %PDF-1.4 + octets > 127 */
+    const obj = (n, body) => { offsets[n] = pos; str(n + ' 0 obj\n' + body + '\nendobj\n'); };
+    const total = 3 + pages.length * 3;
+    const kids = pages.map((_, i) => (4 + i * 3) + ' 0 R').join(' ');
+    const now = new Date(), p2 = v => String(v).padStart(2, '0');
+    const date = 'D:' + now.getFullYear() + p2(now.getMonth() + 1) + p2(now.getDate()) + p2(now.getHours()) + p2(now.getMinutes()) + p2(now.getSeconds());
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2, '<< /Type /Pages /Kids [' + kids + '] /Count ' + pages.length + ' >>');
+    obj(3, '<< /Title ' + hexTitle + ' /Producer (MON COFFRE) /Creator (MON COFFRE) /CreationDate (' + date + ') >>');
+    for (let i = 0; i < pages.length; i++){
+      const pg = pages[i], pn = 4 + i * 3, cn = pn + 1, im = pn + 2;
+      const [pw, ph] = ScanImg.pageSize(pg.w, pg.h);
+      const bytes = new Uint8Array(await pg.blob.arrayBuffer());
+      const content = 'q ' + pw.toFixed(2) + ' 0 0 ' + ph.toFixed(2) + ' 0 0 cm /Im0 Do Q';
+      obj(pn, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pw.toFixed(2) + ' ' + ph.toFixed(2) + '] /Resources << /XObject << /Im0 ' + im + ' 0 R >> >> /Contents ' + cn + ' 0 R >>');
+      obj(cn, '<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream');
+      offsets[im] = pos;
+      str(im + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + pg.w + ' /Height ' + pg.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + bytes.length + ' >>\nstream\n');
+      push(bytes);
+      str('\nendstream\nendobj\n');
+    }
+    const xref = pos;
+    str('xref\n0 ' + (total + 1) + '\n0000000000 65535 f \n');
+    for (let n = 1; n <= total; n++) str(String(offsets[n]).padStart(10, '0') + ' 00000 n \n');
+    str('trailer\n<< /Size ' + (total + 1) + ' /Root 1 0 R /Info 3 0 R >>\nstartxref\n' + xref + '\n%%EOF');
+    return new Blob(parts, { type:'application/pdf' });
+  },
+};
+
+const Scanner = (() => {
+  const SIZES = [[1200, 'Petite'], [1800, 'Moyenne'], [2400, 'Grande']];
+  const FILTERS = [['original', 'Original'], ['auto', 'Couleur nette'], ['gray', 'Gris'], ['bw', 'Noir et blanc'], ['bright', 'Éclaircir']];
+  const MAX_PAGES = 30;
+  let S = null, root = null;
+
+  /* ---------- utilitaires image ---------- */
+  const toBlob = (cv, type, q) => new Promise(res => cv.toBlob(res, type || 'image/jpeg', q || 0.9));
+  async function decodeImage(blob){
+    try { return await createImageBitmap(blob, { imageOrientation:'from-image' }); }
+    catch { /* option non supportée */ }
+    try { return await createImageBitmap(blob); }
+    catch { /* repli */ }
+    return await new Promise((res, rej) => {
+      const url = URL.createObjectURL(blob), im = new Image();
+      im.onload = () => { URL.revokeObjectURL(url); res(im); };
+      im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Image illisible')); };
+      im.src = url;
+    });
+  }
+  const dimsOf = im => [im.width || im.naturalWidth, im.height || im.naturalHeight];
+  function drawFit(im, maxSide){
+    const [w, h] = dimsOf(im), sc = Math.min(1, maxSide / Math.max(w, h));
+    const cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(w * sc)); cv.height = Math.max(1, Math.round(h * sc));
+    const ctx = cv.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(im, 0, 0, cv.width, cv.height);
+    return cv;
+  }
+  async function srcBlobOf(im){ return toBlob(drawFit(im, 3200), 'image/jpeg', 0.92); }
+  function detectOn(canvasOrVideo, w, h){
+    const sw = 300, sh = Math.max(1, Math.round(sw * h / w));
+    const cv = document.createElement('canvas'); cv.width = sw; cv.height = sh;
+    const ctx = cv.getContext('2d', { willReadFrequently:true });
+    ctx.drawImage(canvasOrVideo, 0, 0, sw, sh);
+    return ScanImg.detect(ctx.getImageData(0, 0, sw, sh));
+  }
+  const insetQuad = f => [{ x:f, y:f }, { x:1 - f, y:f }, { x:1 - f, y:1 - f }, { x:f, y:1 - f }];
+  const rotQuad = q => [q[3], q[0], q[1], q[2]].map(p => ({ x:1 - p.y, y:p.x }));   /* quart de tour horaire */
+
+  /* Redresse la source selon le quadrilatère → image « de base » (JPEG, sans filtre). */
+  async function warpToBase(srcBlob, quad){
+    const im = await decodeImage(srcBlob);
+    const [sw, sh] = dimsOf(im);
+    const cv = document.createElement('canvas'); cv.width = sw; cv.height = sh;
+    const ctx = cv.getContext('2d', { willReadFrequently:true });
+    ctx.drawImage(im, 0, 0);
+    if (im.close) im.close();
+    const src = ctx.getImageData(0, 0, sw, sh);
+    const [qw, qh] = ScanImg.quadSize(quad, sw, sh);
+    const snap = ScanImg.snap(qw / qh);
+    const long = Math.max(900, Math.min(2400, Math.round(Math.max(qw, qh))));
+    const W = snap.ratio >= 1 ? long : Math.round(long * snap.ratio);
+    const H = snap.ratio >= 1 ? Math.round(long / snap.ratio) : long;
+    const cx = quad.reduce((t, p) => t + p.x, 0) / 4, cy = quad.reduce((t, p) => t + p.y, 0) / 4;
+    const out = ScanImg.warp(src, quad.map(p => ({ x:(cx + (p.x - cx) * 0.994) * sw, y:(cy + (p.y - cy) * 0.994) * sh })), W, H);   /* rogne 0,6 % : évite le liseré du fond */
+    if (!out) throw new Error('Recadrage impossible : coins mal placés.');
+    const oc = document.createElement('canvas'); oc.width = W; oc.height = H;
+    oc.getContext('2d').putImageData(out, 0, 0);
+    return { blob: await toBlob(oc, 'image/jpeg', 0.93), w:W, h:H, fmt:snap.fmt };
+  }
+
+  /* Page (image de base + rotation) → canevas de la taille voulue, sans filtre. */
+  async function decodePage(page, maxSide){
+    const bmp = await decodeImage(page.baseBlob);
+    const [w, h] = dimsOf(bmp), rot = page.rot % 4, odd = rot % 2 === 1;
+    const rw = odd ? h : w, rh = odd ? w : h, sc = Math.min(1, maxSide / Math.max(rw, rh));
+    const cw = Math.max(1, Math.round(rw * sc)), ch = Math.max(1, Math.round(rh * sc));
+    const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+    const ctx = cv.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.translate(cw / 2, ch / 2); ctx.rotate(rot * Math.PI / 2);
+    const dw = odd ? ch : cw, dh = odd ? cw : ch;
+    ctx.drawImage(bmp, -dw / 2, -dh / 2, dw, dh);
+    if (bmp.close) bmp.close();
+    return cv;
+  }
+  async function makeThumb(page){
+    const cv = await decodePage(page, 170);
+    ScanImg.apply(cv, page.filter);
+    page.thumb = cv.toDataURL('image/jpeg', 0.72);
+  }
+
+  /* ---------- squelette ---------- */
+  function setScreen(name, html){
+    S.screen = name;
+    root.innerHTML = '<div class="sc-screen sc-' + name + '">' + html + '</div>';
+  }
+  const busy = text => {
+    let b = root.querySelector('.sc-busy');
+    if (!text){ if (b) b.remove(); return; }
+    if (!b){ b = document.createElement('div'); b.className = 'sc-busy'; root.appendChild(b); }
+    b.innerHTML = '<span class="sc-spin"></span><span>' + esc(text) + '</span>';
+  };
+
+  function open(opts){
+    if (S) return;
+    S = { onDone:opts.onDone, pages:[], cur:0, size:1800, filter:'auto', format:'pdf', facing:'environment',
+          auto:false, stream:null, timer:0, stable:0, last:null, busy:false, screen:'', queue:[], adj:null, cache:null };
+    root = document.createElement('div');
+    root.className = 'scanner';
+    root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Scanner de documents');
+    document.body.appendChild(root);
+    root.addEventListener('click', onClick);
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('visibilitychange', onVis);
+    showCamera();
+  }
+
+  function cleanup(){
+    stopCamera();
+    document.removeEventListener('keydown', onKey);
+    document.removeEventListener('visibilitychange', onVis);
+    if (root) root.remove();
+    root = null; S = null;
+  }
+  async function close(force){
+    if (!S) return;
+    if (!force && S.pages.length){
+      const ok = await UI.confirm({
+        title:'Abandonner le scan ?',
+        text:'Les ' + S.pages.length + ' page' + (S.pages.length > 1 ? 's' : '') + ' scannée' + (S.pages.length > 1 ? 's' : '') + ' seront perdues.',
+        confirmLabel:'Abandonner', danger:true,
+      });
+      if (!ok || !S) return;
+    }
+    cleanup();
+  }
+  const onKey = e => { if (e.key === 'Escape' && !document.getElementById('modalRoot').firstElementChild) close(); };
+  const onVis = () => {
+    if (!S) return;
+    if (document.hidden) stopCamera();
+    else if (S.screen === 'camera') startCamera();
+  };
+
+  /* ---------- caméra ---------- */
+  function showCamera(){
+    stopCamera();
+    setScreen('camera', `
+      <div class="sc-top">
+        <button class="sc-ib" data-sc="close" aria-label="Fermer">${ic('x', 20)}</button>
+        <div class="sc-top-mid">
+          <button class="sc-ib" data-sc="torch" aria-label="Lampe" hidden>${ic('zap', 20)}</button>
+          <button class="sc-chip ${S.auto ? 'on' : ''}" data-sc="auto" aria-pressed="${S.auto}">Auto</button>
+          <button class="sc-ib" data-sc="flip" aria-label="Changer de caméra">${ic('refresh', 20)}</button>
+        </div>
+        <span class="sc-top-r"></span>
+      </div>
+      <div class="sc-video" id="scVideoBox">
+        <video id="scVideo" playsinline muted autoplay></video>
+        <canvas class="sc-ov" id="scOv"></canvas>
+        <div class="sc-flash" id="scFlash"></div>
+        <div class="sc-hint" id="scHint">Démarrage de la caméra…</div>
+      </div>
+      <div class="sc-bottom">
+        <label class="sc-ib big" for="scImport" aria-label="Importer des images">${ic('image', 22)}</label>
+        <input type="file" id="scImport" accept="image/*" multiple hidden>
+        <button class="sc-shutter" data-sc="shot" aria-label="Prendre la photo"><span></span></button>
+        <button class="sc-pages" data-sc="review" ${S.pages.length ? '' : 'hidden'} aria-label="Voir les pages">
+          ${S.pages.length ? '<img src="' + (S.pages[S.pages.length - 1].thumb || '') + '" alt=""><b>' + S.pages.length + '</b>' : ''}
+        </button>
+      </div>`);
+    root.querySelector('#scImport').onchange = e => importFiles(Array.from(e.target.files || []));
+    startCamera();
+  }
+
+  function showNoCamera(msg){
+    if (!S || S.screen !== 'camera') return;
+    const box = root.querySelector('#scVideoBox');
+    if (!box) return;
+    box.innerHTML = `
+      <div class="sc-msg">
+        <div class="sc-msg-ic">${ic('camera', 40)}</div>
+        <p>${esc(msg)}</p>
+        <label class="btn btn-primary" for="scCapture">${ic('camera', 16)} Prendre une photo</label>
+        <input type="file" id="scCapture" accept="image/*" capture="environment" hidden>
+        <p class="sc-sub">ou utilisez le bouton image en bas pour importer vos photos.</p>
+      </div>`;
+    box.querySelector('#scCapture').onchange = e => importFiles(Array.from(e.target.files || []));
+    const sh = root.querySelector('[data-sc=shot]'); if (sh) sh.disabled = true;
+  }
+
+  async function startCamera(){
+    stopCamera();
+    const me = S;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      showNoCamera('La caméra n’est pas disponible dans ce navigateur (ou la page n’est pas en https).'); return;
+    }
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:{ ideal:me.facing }, width:{ ideal:1920 }, height:{ ideal:1080 } }, audio:false });
+    } catch (e){
+      showNoCamera(e && e.name === 'NotAllowedError'
+        ? 'L’accès à la caméra est refusé. Autorisez-le dans les réglages du navigateur, ou utilisez une photo existante.'
+        : 'Aucune caméra utilisable sur cet appareil.');
+      return;
+    }
+    if (S !== me || me.screen !== 'camera'){ stream.getTracks().forEach(t => t.stop()); return; }
+    me.stream = stream;
+    const video = root.querySelector('#scVideo');
+    if (!video){ stopCamera(); return; }
+    video.srcObject = stream;
+    try { await video.play(); } catch { /* lecture automatique bloquée */ }
+    const tr = stream.getVideoTracks()[0];
+    const caps = tr && tr.getCapabilities ? tr.getCapabilities() : {};
+    const tb = root.querySelector('[data-sc=torch]');
+    if (tb) tb.hidden = !caps.torch;
+    setHint('Cadrez le document sur un fond contrasté');
+    me.stable = -6; me.last = null;                    /* laisse le temps de changer de page avant une capture auto */
+    me.timer = setInterval(tick, 300);
+  }
+
+  function stopCamera(){
+    if (!S) return;
+    if (S.timer){ clearInterval(S.timer); S.timer = 0; }
+    if (S.stream){ S.stream.getTracks().forEach(t => t.stop()); S.stream = null; }
+    const v = root && root.querySelector('#scVideo');
+    if (v) v.srcObject = null;
+  }
+  const setHint = t => { const h = root && root.querySelector('#scHint'); if (h) h.textContent = t; };
+
+  /* Détection en direct : contour + format sur l'aperçu, capture automatique quand l'image est stable. */
+  function tick(){
+    if (!S || S.screen !== 'camera' || S.busy) return;
+    const video = root.querySelector('#scVideo'), ov = root.querySelector('#scOv'), box = root.querySelector('#scVideoBox');
+    if (!video || !ov || !video.videoWidth) return;
+    const vw = video.videoWidth, vh = video.videoHeight, bw = box.clientWidth, bh = box.clientHeight;
+    const r = detectOn(video, vw, vh);
+    const dpr = window.devicePixelRatio || 1;
+    if (ov.width !== Math.round(bw * dpr)){ ov.width = Math.round(bw * dpr); ov.height = Math.round(bh * dpr); }
+    const ctx = ov.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, bw, bh);
+    const sc = Math.min(bw / vw, bh / vh), ox = (bw - vw * sc) / 2, oy = (bh - vh * sc) / 2;   /* vidéo en « contain » */
+    if (!r){ S.stable = 0; S.last = null; setHint('Cadrez le document sur un fond contrasté'); return; }
+    const P = r.quad.map(p => ({ x:ox + p.x * vw * sc, y:oy + p.y * vh * sc }));
+    ctx.beginPath();
+    P.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(34,197,94,.16)'; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = '#22c55e'; ctx.stroke();
+    ctx.fillStyle = '#22c55e';
+    P.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, 7); ctx.fill(); });
+    const [qw, qh] = ScanImg.quadSize(r.quad, vw, vh);
+    const fmt = ScanImg.snap(qw / qh).fmt;
+    ctx.font = '700 13px system-ui,sans-serif';
+    const label = fmt === 'Libre' ? 'Document' : fmt, tw = ctx.measureText(label).width + 16;
+    ctx.fillStyle = '#16a34a'; ctx.fillRect(P[0].x, Math.max(0, P[0].y - 26), tw, 22);
+    ctx.fillStyle = '#fff'; ctx.fillText(label, P[0].x + 8, Math.max(16, P[0].y - 10));
+
+    const moved = S.last ? Math.max(...r.quad.map((p, i) => Math.hypot(p.x - S.last[i].x, p.y - S.last[i].y))) : 1;
+    S.last = r.quad;
+    S.stable = moved < 0.03 ? S.stable + 1 : 0;
+    if (S.auto){
+      if (S.stable >= 1 && S.stable < 5) setHint('Ne bougez plus…');
+      else if (S.stable >= 5){ S.stable = -10; shoot(); return; }
+      else setHint('Document détecté');
+    } else setHint(label + ' détecté : touchez le bouton pour capturer');
+  }
+
+  async function shoot(){
+    if (!S || S.busy || S.screen !== 'camera') return;
+    S.busy = true;
+    const me = S;
+    const fl = root.querySelector('#scFlash');
+    if (fl){ fl.classList.add('on'); setTimeout(() => fl.classList.remove('on'), 160); }
+    if (navigator.vibrate) try { navigator.vibrate(25); } catch { /* ignore */ }
+    try {
+      let bmp = null;
+      const tr = me.stream && me.stream.getVideoTracks()[0];
+      if (tr && window.ImageCapture){                    /* photo en pleine définition quand le navigateur sait la faire */
+        try { bmp = await createImageBitmap(await new ImageCapture(tr).takePhoto()); } catch { bmp = null; }
+      }
+      if (!bmp){
+        const v = root.querySelector('#scVideo');
+        const cv = document.createElement('canvas'); cv.width = v.videoWidth; cv.height = v.videoHeight;
+        cv.getContext('2d').drawImage(v, 0, 0);
+        bmp = cv;
+      }
+      if (S !== me) return;
+      const blob = await srcBlobOf(bmp);
+      if (bmp.close) bmp.close();
+      if (S !== me) return;
+      me.busy = false;
+      showAdjust(blob, null, null);
+    } catch (e){
+      me.busy = false;
+      UI.toast('Capture impossible : ' + (e.message || 'erreur'));
+    }
+  }
+
+  async function importFiles(files){
+    files = files.filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif|bmp|gif)$/i.test(f.name));
+    if (!files.length || !S) return;
+    if (S.pages.length + files.length > MAX_PAGES){ UI.toast('Maximum ' + MAX_PAGES + ' pages par document.'); files = files.slice(0, Math.max(0, MAX_PAGES - S.pages.length)); }
+    S.queue = files;
+    await nextQueued();
+  }
+  async function nextQueued(){
+    if (!S) return;
+    const f = S.queue.shift();
+    if (!f){ if (S.pages.length) showReview(S.pages.length - 1); else showCamera(); return; }
+    busy('Chargement de l’image…');
+    try {
+      const im = await decodeImage(f);
+      const blob = await srcBlobOf(im);
+      if (im.close) im.close();
+      busy('');
+      showAdjust(blob, null, null);
+    } catch {
+      busy('');
+      UI.toast('Image illisible : ' + f.name);
+      await nextQueued();
+    }
+  }
+
+  /* ---------- recadrage ---------- */
+  async function showAdjust(srcBlob, quad, editIdx){
+    stopCamera();
+    const me = S;
+    const url = URL.createObjectURL(srcBlob);
+    S.adj = { srcBlob, quad:quad || null, editIdx, url, detected:false };
+    setScreen('adjust', `
+      <div class="sc-top">
+        <button class="sc-chip" data-sc="adj-cancel">Annuler</button>
+        <span class="sc-title">Ajustez les coins</span>
+        <button class="sc-chip" data-sc="adj-full">Tout</button>
+      </div>
+      <div class="sc-stage"><div class="sc-wrap" id="scWrap">
+        <img id="scImg" alt="Document capturé" src="${url}">
+        <svg class="sc-svg" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><polygon id="scPoly" points=""/></svg>
+        ${[0, 1, 2, 3].map(i => '<div class="sc-handle" data-i="' + i + '" role="slider" aria-label="Coin ' + (i + 1) + '"></div>').join('')}
+      </div></div>
+      <div class="sc-hint2" id="scAdjHint">Analyse du document…</div>
+      <div class="sc-bottom">
+        <button class="sc-chip" data-sc="adj-rot">${ic('rotate-cw', 16)} Pivoter</button>
+        <button class="btn btn-primary sc-go" data-sc="adj-ok">${ic('check', 16)} Valider</button>
+      </div>`);
+    const img = root.querySelector('#scImg');
+    await new Promise(res => { if (img.complete) res(); else { img.onload = res; img.onerror = res; } });
+    if (S !== me) return;
+    if (!S.adj.quad){
+      let r = null;
+      try { r = detectOn(img, img.naturalWidth, img.naturalHeight); } catch { r = null; }
+      S.adj.quad = r ? r.quad : insetQuad(0.08);
+      S.adj.detected = !!r;
+    }
+    const hint = root.querySelector('#scAdjHint');
+    if (hint) hint.textContent = S.adj.detected ? 'Contour détecté : ajustez les coins si besoin.' : 'Faites glisser les 4 coins sur les bords du document.';
+    paintAdjust();
+    bindHandles();
+  }
+  function paintAdjust(){
+    if (!S || !S.adj) return;
+    const q = S.adj.quad;
+    const poly = root.querySelector('#scPoly');
+    if (poly) poly.setAttribute('points', q.map(p => p.x + ',' + p.y).join(' '));
+    root.querySelectorAll('.sc-handle').forEach((h, i) => { h.style.left = (q[i].x * 100) + '%'; h.style.top = (q[i].y * 100) + '%'; });
+  }
+  function bindHandles(){
+    const wrap = root.querySelector('#scWrap');
+    root.querySelectorAll('.sc-handle').forEach(h => {
+      h.onpointerdown = e => {
+        e.preventDefault();
+        h.setPointerCapture(e.pointerId);
+        h.classList.add('drag');
+        const i = +h.dataset.i;
+        const move = ev => {
+          const r = wrap.getBoundingClientRect();
+          S.adj.quad[i] = { x:Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)), y:Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height)) };
+          paintAdjust();
+        };
+        const up = () => { h.classList.remove('drag'); h.removeEventListener('pointermove', move); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up); };
+        h.addEventListener('pointermove', move); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+      };
+    });
+  }
+  async function rotateSource(){
+    const a = S.adj, im = await decodeImage(a.srcBlob), [w, h] = dimsOf(im);
+    const cv = document.createElement('canvas'); cv.width = h; cv.height = w;
+    const ctx = cv.getContext('2d');
+    ctx.translate(h / 2, w / 2); ctx.rotate(Math.PI / 2); ctx.drawImage(im, -w / 2, -h / 2);
+    if (im.close) im.close();
+    URL.revokeObjectURL(a.url);
+    await showAdjust(await toBlob(cv, 'image/jpeg', 0.92), rotQuad(a.quad), a.editIdx);
+  }
+  async function adjustOk(){
+    const a = S.adj, me = S;
+    busy('Redressement du document…');
+    try {
+      const base = await warpToBase(a.srcBlob, a.quad);
+      if (S !== me) return;
+      const page = { id:uid(), srcBlob:a.srcBlob, quad:a.quad, baseBlob:base.blob, w:base.w, h:base.h, filter:S.filter, rot:0, thumb:'' };
+      if (a.editIdx != null && S.pages[a.editIdx]){
+        const old = S.pages[a.editIdx];
+        page.rot = old.rot; page.filter = old.filter;
+        S.pages[a.editIdx] = page; S.cur = a.editIdx;
+      } else { S.pages.push(page); S.cur = S.pages.length - 1; }
+      S.cache = null;
+      await makeThumb(page);
+      URL.revokeObjectURL(a.url);
+      S.adj = null;
+      busy('');
+      if (S.queue.length) await nextQueued(); else showReview(S.cur);
+    } catch (e){
+      busy('');
+      UI.toast(e.message || 'Redressement impossible.');
+    }
+  }
+
+  /* ---------- pages, filtres, enregistrement ---------- */
+  async function showReview(i){
+    stopCamera();
+    if (!S.pages.length){ showCamera(); return; }
+    S.cur = Math.max(0, Math.min(S.pages.length - 1, i));
+    const pg = S.pages[S.cur];
+    setScreen('review', `
+      <div class="sc-top">
+        <button class="sc-chip" data-sc="rev-cam">${ic('camera', 15)} Ajouter</button>
+        <span class="sc-title">Page ${S.cur + 1} / ${S.pages.length}</span>
+        <button class="sc-ib" data-sc="close" aria-label="Fermer">${ic('x', 20)}</button>
+      </div>
+      <div class="sc-preview"><canvas id="scPrev"></canvas></div>
+      <div class="sc-filters" role="group" aria-label="Filtres">
+        ${FILTERS.map(f => '<button class="sc-fchip ' + (pg.filter === f[0] ? 'on' : '') + '" data-sc="filter" data-f="' + f[0] + '">' + f[1] + '</button>').join('')}
+      </div>
+      <div class="sc-tools">
+        <button class="sc-tool" data-sc="rev-rot">${ic('rotate-cw', 18)}<span>Pivoter</span></button>
+        <button class="sc-tool" data-sc="rev-crop">${ic('crop', 18)}<span>Recadrer</span></button>
+        <button class="sc-tool" data-sc="rev-left" ${S.cur === 0 ? 'disabled' : ''}>${ic('arrow-left', 18)}<span>Avant</span></button>
+        <button class="sc-tool" data-sc="rev-right" ${S.cur === S.pages.length - 1 ? 'disabled' : ''}><span style="display:inline-block;transform:scaleX(-1);line-height:0">${ic('arrow-left', 18)}</span><span>Après</span></button>
+        <button class="sc-tool danger" data-sc="rev-del">${ic('trash', 18)}<span>Retirer</span></button>
+      </div>
+      <button class="sc-all" data-sc="filter-all">Appliquer ce filtre à toutes les pages</button>
+      <div class="sc-strip" id="scStrip">
+        ${S.pages.map((p, k) => '<button class="sc-th ' + (k === S.cur ? 'on' : '') + '" data-sc="sel" data-i="' + k + '" aria-label="Page ' + (k + 1) + '"><img src="' + p.thumb + '" alt=""><b>' + (k + 1) + '</b></button>').join('')}
+        ${S.pages.length < MAX_PAGES ? '<button class="sc-th add" data-sc="rev-cam" aria-label="Ajouter une page">' + ic('plus', 22) + '</button>' : ''}
+      </div>
+      <div class="sc-foot">
+        <label class="sc-sel"><span>Taille</span>
+          <select id="scSize">${SIZES.map(s => '<option value="' + s[0] + '"' + (S.size === s[0] ? ' selected' : '') + '>' + s[1] + '</option>').join('')}</select></label>
+        ${S.pages.length === 1 ? '<label class="sc-sel"><span>Format</span><select id="scFormat"><option value="pdf"' + (S.format === 'pdf' ? ' selected' : '') + '>PDF</option><option value="jpg"' + (S.format === 'jpg' ? ' selected' : '') + '>Image JPEG</option></select></label>' : ''}
+        <button class="btn btn-primary sc-go" data-sc="finish">${ic('check', 16)} Terminer (${S.pages.length})</button>
+      </div>`);
+    const sz = root.querySelector('#scSize'); if (sz) sz.onchange = () => { S.size = +sz.value; };
+    const fm = root.querySelector('#scFormat'); if (fm) fm.onchange = () => { S.format = fm.value; };
+    await paintPreview();
+  }
+
+  async function paintPreview(){
+    const me = S, pg = S.pages[S.cur];
+    if (!pg) return;
+    if (!S.cache || S.cache.id !== pg.id || S.cache.rot !== pg.rot){
+      const cv = await decodePage(pg, 1000);
+      if (S !== me) return;
+      S.cache = { id:pg.id, rot:pg.rot, cv };
+    }
+    const cv = root && root.querySelector('#scPrev');
+    if (!cv) return;
+    const src = S.cache.cv;
+    cv.width = src.width; cv.height = src.height;
+    cv.getContext('2d').drawImage(src, 0, 0);
+    ScanImg.apply(cv, pg.filter);
+  }
+
+  async function setFilter(f, all){
+    const targets = all ? S.pages : [S.pages[S.cur]];
+    targets.forEach(p => { p.filter = f; });
+    S.filter = f;
+    root.querySelectorAll('.sc-fchip').forEach(b => b.classList.toggle('on', b.dataset.f === f));
+    busy(all ? 'Application à toutes les pages…' : '');
+    await paintPreview();
+    for (const p of targets) await makeThumb(p);
+    busy('');
+    if (S && S.screen === 'review'){
+      root.querySelectorAll('.sc-th:not(.add)').forEach((el, k) => { const im = el.querySelector('img'); if (im && S.pages[k]) im.src = S.pages[k].thumb; });
+    }
+  }
+
+  async function finish(){
+    const me = S;
+    busy('Création du document…');
+    try {
+      const items = [];
+      for (let i = 0; i < S.pages.length; i++){
+        busy('Traitement de la page ' + (i + 1) + ' / ' + S.pages.length + '…');
+        const cv = await decodePage(S.pages[i], S.size);
+        ScanImg.apply(cv, S.pages[i].filter);
+        items.push({ blob: await toBlob(cv, 'image/jpeg', 0.86), w:cv.width, h:cv.height });
+        if (S !== me) return;
+      }
+      const stamp = new Date(), p2 = v => String(v).padStart(2, '0');
+      const base = 'scan-' + stamp.getFullYear() + '-' + p2(stamp.getMonth() + 1) + '-' + p2(stamp.getDate()) + '-' + p2(stamp.getHours()) + p2(stamp.getMinutes());
+      const asJpg = items.length === 1 && S.format === 'jpg';
+      const file = asJpg
+        ? new File([items[0].blob], base + '.jpg', { type:'image/jpeg' })
+        : new File([await PdfWriter.build(items, base)], base + '.pdf', { type:'application/pdf' });
+      if (file.size > MAX_FILE_BYTES){
+        busy('');
+        UI.toast('Document trop lourd (' + formatBytes(file.size) + ', maximum ' + formatBytes(MAX_FILE_BYTES) + ') : choisissez une taille plus petite.');
+        return;
+      }
+      const cb = S.onDone, info = { pages:items.length, preview:items[0].blob, fmt:ScanImg.snap(items[0].w / items[0].h).fmt };
+      cleanup();
+      if (cb) cb(file, info);
+    } catch (e){
+      busy('');
+      UI.toast('Création impossible : ' + (e.message || 'erreur'));
+    }
+  }
+
+  /* ---------- clics ---------- */
+  async function onClick(e){
+    const b = e.target.closest('[data-sc]');
+    if (!b || !S || b.disabled) return;
+    switch (b.dataset.sc){
+      case 'close': return close();
+      case 'auto': S.auto = !S.auto; S.stable = 0; b.classList.toggle('on', S.auto); b.setAttribute('aria-pressed', String(S.auto)); return;
+      case 'flip': S.facing = S.facing === 'environment' ? 'user' : 'environment'; return startCamera();
+      case 'torch': {
+        const tr = S.stream && S.stream.getVideoTracks()[0];
+        if (!tr) return;
+        S.torch = !S.torch;
+        try { await tr.applyConstraints({ advanced:[{ torch:S.torch }] }); b.classList.toggle('on', S.torch); } catch { S.torch = false; }
+        return;
+      }
+      case 'shot': return shoot();
+      case 'review': return showReview(S.pages.length - 1);
+      case 'adj-cancel':
+        if (S.adj){ URL.revokeObjectURL(S.adj.url); }
+        S.adj = null; S.queue = [];
+        return S.pages.length ? showReview(S.cur) : showCamera();
+      case 'adj-full': S.adj.quad = insetQuad(0.005); paintAdjust(); return;
+      case 'adj-rot': return rotateSource();
+      case 'adj-ok': return adjustOk();
+      case 'rev-cam': return showCamera();
+      case 'sel': return showReview(+b.dataset.i);
+      case 'filter': return setFilter(b.dataset.f, false);
+      case 'filter-all': return setFilter(S.pages[S.cur].filter, true);
+      case 'rev-rot': S.pages[S.cur].rot = (S.pages[S.cur].rot + 1) % 4; await paintPreview(); await makeThumb(S.pages[S.cur]); return showReview(S.cur);
+      case 'rev-crop': { const p = S.pages[S.cur]; return showAdjust(p.srcBlob, p.quad.map(q => ({ ...q })), S.cur); }
+      case 'rev-left': { const i = S.cur; [S.pages[i - 1], S.pages[i]] = [S.pages[i], S.pages[i - 1]]; return showReview(i - 1); }
+      case 'rev-right': { const i = S.cur; [S.pages[i + 1], S.pages[i]] = [S.pages[i], S.pages[i + 1]]; return showReview(i + 1); }
+      case 'rev-del': {
+        const ok = await UI.confirm({ title:'Retirer cette page ?', text:'La page ' + (S.cur + 1) + ' sera supprimée du scan.', confirmLabel:'Retirer', danger:true });
+        if (!ok || !S) return;
+        S.pages.splice(S.cur, 1); S.cache = null;
+        return S.pages.length ? showReview(Math.min(S.cur, S.pages.length - 1)) : showCamera();
+      }
+      case 'finish': return finish();
+    }
+  }
+
+  return { open, close, isOpen: () => !!S };
+})();
+
 /* ============ 9. VIEWS ============ */
 const Views = {};
 
@@ -2588,6 +4015,8 @@ Views.dashboard = async function(){
       <input id="homeSearchInput" type="search" placeholder="Rechercher un document…" autocomplete="off" enterkeyhint="search" aria-label="Rechercher un document">
     </form>
 
+    <button class="scan-cta home" data-nav="#/add?scan=1">${ic('scan', 22)}<span><b>Scanner un document</b><small>Filmez, recadrez, enregistrez en PDF</small></span></button>
+
     <div class="statstrip" aria-label="Statistiques">
       <div class="st">
         <span class="st-ic" style="background:var(--primary-soft);color:var(--primary-deep)">${ic('folder', 16)}</span>
@@ -2618,14 +4047,15 @@ Views.dashboard = async function(){
 
     <div class="section-title">Mes dossiers</div>
     <div class="foldergrid">
-      ${cats.map(c => {
-        const n = docs.filter(d => d.category === c.id).length;
+      ${CategoriesRepo.roots(cats).map(c => {
+        const n = CategoriesRepo.countIn(docs, cats, c.id);
+        const subs = CategoriesRepo.children(cats, c.id).length;
         const [fc, fa] = folderStyle(cats, c.id);
         return `
         <button class="folder" style="--fc:${fc};--fa:${fa}" data-nav="#/documents?cat=${c.id}" aria-label="${esc(c.label)}">
           <span class="fold-ic">${ic(c.icon, 18)}</span>
           <span class="fold-name">${esc(c.label)}</span>
-          <span class="fold-count">${n} document${n > 1 ? 's' : ''}</span>
+          <span class="fold-count">${n} document${n > 1 ? 's' : ''}${subs ? ' · ' + subs + ' sous-dossier' + (subs > 1 ? 's' : '') : ''}</span>
         </button>`;
       }).join('')}
     </div>
@@ -2635,6 +4065,7 @@ Views.dashboard = async function(){
 };
 
 function bindDashboardView(){
+  PdfThumbs.scan($('#view'));
   const form = $('#homeSearch');
   if (form) form.onsubmit = e => {
     e.preventDefault();
@@ -2660,11 +4091,8 @@ Views.documents = async function(params){
         ${ic('search', 18)}
         <input id="docSearch" type="search" placeholder="Rechercher un document…" value="${esc(docState.q)}" autocomplete="off">
       </div>
-      <div class="chips" id="catChips">
-        <button class="chip ${docState.cat === 'all' ? 'active' : ''}" data-cat="all">${ic('folder', 14)} Toutes</button>
-        <button class="chip ${docState.cat === 'renew' ? 'active' : ''}" data-cat="renew">${ic('clock', 14)} À renouveler</button>
-        ${cats.map(c => '<button class="chip ' + (docState.cat === c.id ? 'active' : '') + '" data-cat="' + c.id + '">' + ic(c.icon, 14) + ' ' + esc(c.label) + '</button>').join('')}
-      </div>
+      <div class="chips" id="catChips"></div>
+      <div id="folderNav"></div>
       <div class="toolrow">
         <div class="field" style="max-width:240px">
           <select id="docSort" aria-label="Trier">
@@ -2684,18 +4112,89 @@ Views.documents = async function(params){
   `;
 };
 
+/* Puces des dossiers primaires + fil d'Ariane + sous-dossiers du dossier courant. */
+function renderFolderNav(cats, docs){
+  const chipsHost = $('#catChips'), host = $('#folderNav');
+  if (!chipsHost || !host) return;
+  const cur = docState.cat;
+  const special = cur === 'all' || cur === 'renew';
+  const path = special ? [] : CategoriesRepo.path(cats, cur);
+  const rootId = path.length ? path[0].id : null;
+
+  chipsHost.innerHTML =
+    '<button class="chip ' + (cur === 'all' ? 'active' : '') + '" data-cat="all">' + ic('folder', 14) + ' Toutes</button>' +
+    '<button class="chip ' + (cur === 'renew' ? 'active' : '') + '" data-cat="renew">' + ic('clock', 14) + ' À renouveler</button>' +
+    CategoriesRepo.roots(cats).map(c =>
+      '<button class="chip ' + (c.id === rootId ? 'active' : '') + '" data-cat="' + esc(c.id) + '">' + ic(c.icon, 14) + ' ' + esc(c.label) + '</button>').join('');
+  chipsHost.onclick = e => {
+    const ch = e.target.closest('.chip');
+    if (!ch) return;
+    docState.cat = ch.dataset.cat;
+    renderDocList();
+  };
+
+  if (cur === 'renew'){ host.innerHTML = ''; host.onclick = null; return; }
+  if (cur === 'all'){
+    host.innerHTML = '<div class="fn-actions"><button class="btn btn-outline fn-btn" data-fn="new" data-parent="">' + ic('plus', 14) + ' Nouveau dossier</button></div>';
+  } else {
+    const me = path[path.length - 1];
+    const kids = CategoriesRepo.children(cats, cur);
+    host.innerHTML =
+      '<nav class="fn-crumbs" aria-label="Fil d’Ariane">' +
+        '<button data-fn="go" data-cat="all">Tous les documents</button>' +
+        path.map((c, i) => '<span class="sep">›</span>' + (i === path.length - 1
+          ? '<span class="cur">' + esc(c.label) + '</span>'
+          : '<button data-fn="go" data-cat="' + esc(c.id) + '">' + esc(c.label) + '</button>')).join('') +
+      '</nav>' +
+      (kids.length ? '<div class="subfolders">' + kids.map(k =>
+        '<button class="subfolder" data-fn="go" data-cat="' + esc(k.id) + '">' + ic(k.icon, 18) +
+        '<span class="sf-name">' + esc(k.label) + '</span><span class="sf-count">' + CategoriesRepo.countIn(docs, cats, k.id) + '</span></button>').join('') + '</div>' : '') +
+      '<div class="fn-actions">' +
+        '<button class="btn btn-outline fn-btn" data-fn="new" data-parent="' + esc(cur) + '">' + ic('plus', 14) + ' Sous-dossier</button>' +
+        (me && me.custom ? '<button class="btn btn-ghost fn-btn" data-fn="edit" data-id="' + esc(cur) + '">' + ic('pencil', 14) + ' Modifier</button>' : '') +
+        '<button class="btn btn-primary fn-btn" data-nav="#/add">' + ic('plus', 14) + ' Ajouter ici</button>' +
+      '</div>';
+  }
+  host.onclick = async e => {
+    const b = e.target.closest('[data-fn]');
+    if (!b) return;
+    const fn = b.dataset.fn;
+    if (fn === 'go'){ docState.cat = b.dataset.cat; renderDocList(); window.scrollTo(0, 0); return; }
+    if (fn === 'new'){
+      const r = await FolderUI.open({ parentId: b.dataset.parent || null });
+      if (r) renderDocList();
+    }
+    if (fn === 'edit'){
+      const r = await FolderUI.open({ id: b.dataset.id });
+      if (r){ if (r.deleted) docState.cat = 'all'; renderDocList(); }
+    }
+  };
+}
+
 async function renderDocList(){
   const docs = await DocumentsRepo.listActive();
   const cats = await CategoriesRepo.all();
   const q = docState.q.trim().toLowerCase();
 
+  /* Dossier disparu (supprimé, autre appareil) : retour à « Toutes ». */
+  if (docState.cat !== 'all' && docState.cat !== 'renew' && !cats.some(c => c.id === docState.cat)) docState.cat = 'all';
+  const cur = docState.cat;
+  const inFolder = cur !== 'all' && cur !== 'renew';
+  const scope = inFolder ? CategoriesRepo.subtree(cats, cur) : null;
+
+  renderFolderNav(cats, docs);
+
   let list = docs.filter(d => {
-    if (docState.cat === 'renew'){
+    const cid = CategoriesRepo.resolveId(cats, d.category);
+    if (cur === 'renew'){
       const n = daysUntil(d.expiryDate);
       if (n === null || n > 30) return false;
-    } else if (docState.cat !== 'all' && d.category !== docState.cat) return false;
+    } else if (inFolder){
+      /* Sans recherche : seulement ce dossier. Avec recherche : tout le sous-arbre. */
+      if (q ? !scope.has(cid) : cid !== cur) return false;
+    }
     if (!q) return true;
-    return [d.title, d.notes, d.fileName, CategoriesRepo.labelOf(cats, d.category)]
+    return [d.title, d.notes, d.fileName, CategoriesRepo.labelOf(cats, cid)]
       .some(f => (f || '').toLowerCase().includes(q));
   });
 
@@ -2704,16 +4203,24 @@ async function renderDocList(){
   else                                 list.sort((a, b) => b.createdAt - a.createdAt);
 
   const count = $('#docCount');
-  if (count) count.textContent = list.length + ' document' + (list.length > 1 ? 's' : '') +
-    (docState.cat === 'renew' ? ' à renouveler (expirés ou dans moins de 30 jours)' : '');
+  if (count){
+    let txt = list.length + ' document' + (list.length > 1 ? 's' : '');
+    if (cur === 'renew') txt += ' à renouveler (expirés ou dans moins de 30 jours)';
+    else if (inFolder && !q){
+      const total = CategoriesRepo.countIn(docs, cats, cur);
+      txt += ' dans ce dossier' + (total > list.length ? ' · ' + total + ' avec les sous-dossiers' : '');
+    }
+    count.textContent = txt;
+  }
 
   const root = $('#docList');
   if (!list.length){
-    root.innerHTML = `
+    const hasKids = inFolder && CategoriesRepo.children(cats, cur).length > 0;
+    root.innerHTML = hasKids && !q ? '' : `
       <div class="card empty">
         <div class="big">${ic('folder', 46)}</div>
         <strong>Aucun document trouvé</strong><br>
-        ${q || docState.cat !== 'all' ? 'Essayez une autre recherche ou catégorie.' : 'Ajoutez votre premier document avec le bouton +.'}
+        ${q || cur !== 'all' ? 'Essayez une autre recherche ou un autre dossier.' : 'Ajoutez votre premier document avec le bouton +.'}
       </div>`;
     return;
   }
@@ -2721,6 +4228,7 @@ async function renderDocList(){
   root.innerHTML = docState.view === 'list'
     ? '<div class="card rowlist">' + list.map(d => docRowHTML(d, cats)).join('') + '</div>'
     : '<div class="docgrid">' + list.map(d => docCardHTML(d, cats)).join('') + '</div>';
+  PdfThumbs.scan(root);
 }
 
 /* ---------- Ajout / modification ---------- */
@@ -2734,6 +4242,7 @@ Views.form = async function(params){
     <div class="pagehead"><h2>${isEdit ? 'Modifier le document' : 'Nouveau document'}</h2>
       <p>${isEdit ? 'Mettez à jour les informations de votre pièce.' : 'PDF ou image (20 Mo maximum), conservé sur votre appareil et synchronisé si vous êtes connecté.'}</p></div>
     <form class="card form" id="docForm">
+      ${isEdit ? '' : `<button type="button" class="scan-cta" id="btnScan">${ic('scan', 22)}<span><b>Scanner un document</b><small>Caméra, recadrage automatique, filtres, plusieurs pages</small></span></button>`}
       <div class="field">
         <label>Fichier ${isEdit ? '(laisser vide pour conserver l\u2019actuel)' : 'PDF ou image *'}</label>
         <label class="dropzone" id="dropzone">
@@ -2749,10 +4258,14 @@ Views.form = async function(params){
         <input name="title" required maxlength="120" placeholder="Ex. CNI, Attestation de travail…" value="${isEdit ? esc(doc.title) : ''}">
       </div>
       <div class="field">
-        <label>Catégorie</label>
-        <select name="category">
-          ${cats.map(c => '<option value="' + c.id + '" ' + (isEdit && doc.category === c.id ? 'selected' : '') + '>' + esc(c.label) + '</option>').join('')}
-        </select>
+        <label>Dossier</label>
+        <div style="display:flex;gap:8px">
+          <select name="category" id="fCategory" style="flex:1;min-width:0">
+            ${folderOptionsHTML(cats, isEdit ? CategoriesRepo.resolveId(cats, doc.category)
+              : (cats.some(c => c.id === docState.cat) ? docState.cat : FALLBACK_CATEGORY))}
+          </select>
+          <button type="button" class="btn btn-outline" id="btnFormNewFolder" aria-label="Nouveau dossier" style="flex:none;padding:0 14px">${ic('plus', 16)}</button>
+        </div>
       </div>
       <div class="formrow">
         <div class="field">
@@ -2776,7 +4289,7 @@ Views.form = async function(params){
   `;
 };
 
-function bindFormView(doc){
+function bindFormView(doc, params){
   const form = $('#docForm');
   const fileInput = $('#docFile');
   const dz = $('#dropzone');
@@ -2818,6 +4331,31 @@ function bindFormView(doc){
   fileInput.addEventListener('change', () => {
     if (fileInput.files[0]) acceptFile(fileInput.files[0]);
   });
+  const startScan = () => Scanner.open({ onDone:(file, info) => {
+    if (!acceptFile(file)) return;
+    const t = form.elements.title;
+    if (t && !t.value.trim()) t.value = 'Scan du ' + new Date().toLocaleDateString('fr-FR');
+    if (info && info.preview){
+      if (prevURL) URL.revokeObjectURL(prevURL);
+      prevURL = URL.createObjectURL(info.preview);
+      $('#dzPreview').innerHTML = '<img src="' + prevURL + '" alt="Aperçu">';
+    }
+    dzName.textContent = file.name + ' (' + formatBytes(file.size) + (info && info.pages > 1 ? ', ' + info.pages + ' pages' : '') + ')';
+    UI.toast('Scan prêt : complétez les informations puis ajoutez-le au coffre.');
+    if (t) t.focus();
+  } });
+  const scanBtn = $('#btnScan');
+  if (scanBtn) scanBtn.onclick = startScan;
+  if (!doc && params && params.scan === '1'){ history.replaceState(null, '', '#/add'); setTimeout(startScan, 60); }
+  const newFolderBtn = $('#btnFormNewFolder');
+  if (newFolderBtn) newFolderBtn.onclick = async () => {
+    const sel = $('#fCategory');
+    const r = await FolderUI.open({ parentId: sel.value || null });
+    if (r && r.id){
+      const cats = await CategoriesRepo.all();
+      sel.innerHTML = folderOptionsHTML(cats, r.id);
+    }
+  };
   ['dragover','dragenter'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('drag'); }));
   ['dragleave','drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('drag'); }));
   dz.addEventListener('drop', e => {
@@ -2871,17 +4409,22 @@ function openFullscreenViewer(doc, fileURL){
         <button type="button" class="btn" data-act="close">${ic('arrow-left', 15)} <span class="v-lbl">Fermer</span></button>
       </span>
     </div>
-    <div class="viewer-body">
-      ${isPdf ? '<iframe src="' + fileURL + '" title="' + esc(doc.title) + '"></iframe>'
-              : '<img src="' + fileURL + '" alt="' + esc(doc.title) + '">'}
+    <div class="viewer-body${isPdf ? ' pdf' : ''}">
+      ${isPdf ? '' : '<img src="' + fileURL + '" alt="' + esc(doc.title) + '">'}
     </div>`;
   document.body.appendChild(root);
-  let closed = false;
+  let closed = false, reader = null;
+  if (isPdf){
+    const blob = doc.file instanceof Blob ? doc.file : null;
+    if (blob) mountPdfReader(root.querySelector('.viewer-body'), blob).then(r => { reader = r; if (closed && r) r.destroy(); });
+    else root.querySelector('.viewer-body').innerHTML = '<div class="pdf-status">Fichier non disponible sur cet appareil.</div>';
+  }
   const onKey = e => { if (e.key === 'Escape') close(); };
   const onFs = () => { if (!document.fullscreenElement) close(); };
   const close = () => {
     if (closed) return;
     closed = true;
+    if (reader) reader.destroy();
     document.removeEventListener('keydown', onKey);
     document.removeEventListener('fullscreenchange', onFs);
     root.remove();
@@ -2906,15 +4449,12 @@ Views.doc = async function(params){
   if (currentFileURL){ URL.revokeObjectURL(currentFileURL); currentFileURL = null; }
   if (doc.file instanceof Blob){ currentFileURL = URL.createObjectURL(doc.file); }
   const hasFile = !!currentFileURL;
-  /* L'aperçu PDF intégré est fiable sur ordinateur ; sur mobile on propose le lecteur plein écran. */
-  const canInlinePdf = !/iPad|iPhone|iPod|Android/i.test(navigator.userAgent) && window.matchMedia('(min-width:700px)').matches;
   const canShare = hasFile && typeof navigator.canShare === 'function';
-  const catLabel = esc(CategoriesRepo.labelOf(cats, doc.category));
+  const catLabel = esc(CategoriesRepo.pathLabel(cats, CategoriesRepo.resolveId(cats, doc.category)));
 
   /* --- Aperçu --- */
   let preview;
   if (isImage && hasFile) preview = '<img src="' + currentFileURL + '" alt="' + esc(doc.title) + '">';
-  else if (isPdf && hasFile && canInlinePdf) preview = '<iframe src="' + currentFileURL + '#toolbar=0&navpanes=0" title="Aperçu du document" tabindex="-1"></iframe>';
   else preview = '<span class="hero-cover" style="background:linear-gradient(135deg,' + t.c1 + ',' + t.c2 + ')">' + ic(t.icon) + '<em>' + esc(t.label) + '</em>' +
     (hasFile ? '<small>Touchez pour ouvrir</small>' : (doc.needsFileDownload ? '<small>Fichier à récupérer du cloud</small>' : '')) + '</span>';
 
@@ -2999,7 +4539,7 @@ Views.doc = async function(params){
     <div class="dgroup">
       <h3>Détails</h3>
       <div class="card">
-        ${row('folder', 'Catégorie', catLabel)}
+        ${row('folder', 'Dossier', catLabel)}
         ${row('calendar', 'Date d’émission', formatDate(doc.issueDate))}
         ${row('clock', 'Date d’expiration', formatDate(doc.expiryDate) + (b ? ' <span class="badge ' + b.cls + '">' + b.txt + '</span>' : ''))}
       </div>
@@ -3015,7 +4555,7 @@ Views.doc = async function(params){
       <h3>Fichier</h3>
       <div class="card">
         ${doc.fileName || doc.size
-          ? row('file', 'Nom', esc(doc.fileName || '—')) + row('database', 'Type et taille', esc(t.label) + ' · ' + formatBytes(doc.size))
+          ? row('file', 'Nom', esc(doc.fileName || '—')) + row('database', 'Type et taille', esc(t.label) + ' · ' + formatBytes(doc.size) + (isPdf && hasFile ? ' · <span id="pdfPages"></span>' : ''))
           : row('file', 'Fichier', 'Aucun fichier joint')}
       </div>
     </div>
@@ -3050,6 +4590,22 @@ async function bindDocView(){
   }
   const openBtn = $('#btnOpenFile');
   if (openBtn) openBtn.onclick = openDetail;
+
+  /* PDF : la première page remplace la tuile dès qu'elle est dessinée. */
+  const hero = $('#detailHero');
+  if (hero && currentFileURL && hero.querySelector('.hero-cover')){
+    const pdfDoc = await DB.getDoc(currentId());
+    if (pdfDoc && isPdfDoc(pdfDoc) && pdfDoc.file instanceof Blob){
+      PdfThumbs.render(pdfDoc.file, 900).then(r => {
+        if (!r.blob || !hero.isConnected) return;
+        const url = URL.createObjectURL(r.blob);
+        hero.querySelector('.hero-cover').remove();
+        hero.insertAdjacentHTML('afterbegin', '<img src="' + url + '" alt="Première page">');
+        const pgHost = $('#pdfPages');
+        if (pgHost) pgHost.textContent = plural(r.pages, 'page');
+      }).catch(() => {});
+    }
+  }
 
   /* Partage natif du fichier (feuille de partage du téléphone). */
   const shareBtn = $('#btnShare');
@@ -3625,7 +5181,7 @@ Views.settings = async function(){
   }
 
   return `
-    <div class="pagehead"><h2>Réglages</h2><p>Apparence, synchronisation, stockage, données et catégories.</p></div>
+    <div class="pagehead"><h2>Réglages</h2><p>Apparence, synchronisation, stockage, données et dossiers.</p></div>
 
     <div class="settings-group">
       <div class="sg-title">Profil</div>
@@ -3737,34 +5293,32 @@ Views.settings = async function(){
     </div>
 
     <div class="settings-group">
-      <div class="sg-title">Catégories</div>
+      <div class="sg-title">Dossiers</div>
       <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+        <p style="font-size:.8rem;color:var(--muted)">Organisez vos documents en dossiers et sous-dossiers, sans limite de niveaux. Seuls les dossiers de premier niveau s’affichent sur l’accueil.</p>
         <div class="rowlist" style="border:1px solid var(--line);border-radius:12px">
-          ${cats.map(c => {
-            const n = activeDocs.filter(d => d.category === c.id).length;
+          ${CategoriesRepo.flat(cats).map(({ cat:c, depth }) => {
+            const n = activeDocs.filter(d => CategoriesRepo.resolveId(cats, d.category) === c.id).length;
+            const total = CategoriesRepo.countIn(activeDocs, cats, c.id);
             return `
-            <div class="rowitem">
+            <div class="rowitem" style="padding-left:${12 + depth * 20}px">
+              ${depth ? '<span class="tree-guide" aria-hidden="true">↳</span>' : ''}
               <span class="rowchip ${catChipClass(cats, c.id)}">${ic(c.icon, 17)}</span>
               <span class="r-main">
                 <span class="r-title" style="display:flex;align-items:center;gap:8px">${esc(c.label)}${c.custom ? '<span class="badge muted" style="font-size:.62rem">Perso.</span>' : ''}</span>
-                <span class="r-sub">${n} document${n > 1 ? 's' : ''}</span>
+                <span class="r-sub">${n} document${n > 1 ? 's' : ''}${total > n ? ' · ' + total + ' avec sous-dossiers' : ''}</span>
               </span>
-              ${c.id !== 'autres' ? '<button class="btn btn-danger" data-delcat="' + c.id + '" style="padding:7px 11px" aria-label="Supprimer la catégorie">' + ic('trash', 14) + '</button>' : ''}
+              <span class="tree-actions">
+                <button class="btn btn-ghost" data-addsub="${esc(c.id)}" aria-label="Ajouter un sous-dossier dans ${esc(c.label)}">${ic('plus', 14)}</button>
+                ${c.custom ? '<button class="btn btn-ghost" data-editcat="' + esc(c.id) + '" aria-label="Modifier ' + esc(c.label) + '">' + ic('pencil', 14) + '</button>' : ''}
+                ${c.id !== 'autres' ? '<button class="btn btn-danger" data-delcat="' + esc(c.id) + '" aria-label="Supprimer ' + esc(c.label) + '">' + ic('trash', 14) + '</button>' : ''}
+              </span>
             </div>`;
           }).join('')}
         </div>
-        ${removedDefaults.length ? '<button class="btn btn-outline" id="btnResetCats">Rétablir les catégories d\u2019origine</button>' : ''}
-        <form id="addCatForm" style="display:flex;flex-direction:column;gap:10px">
-          <input name="label" placeholder="Nom de la nouvelle catégorie…" required maxlength="40"
-            style="border:1.5px solid var(--line);border-radius:12px;padding:10px 13px">
-          <div>
-            <p style="font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:8px">Icône de la catégorie</p>
-            <div class="iconpicker" id="iconPicker">
-              ${PICKER_ICONS.map(n => '<button type="button" class="ipick' + (n === 'folder' ? ' active' : '') + '" data-icon="' + n + '" aria-label="' + n + '">' + ic(n, 19) + '</button>').join('')}
-            </div>
-          </div>
-          <button class="btn btn-primary" type="submit">${ic('plus', 15)} Créer la catégorie</button>
-        </form>
+        <button class="btn btn-primary" id="btnNewFolder">${ic('plus', 15)} Nouveau dossier</button>
+        ${removedDefaults.length ? '<button class="btn btn-outline" id="btnResetCats">Rétablir les dossiers d’origine</button>' : ''}
+        ${Cloud.isSignedIn() && FolderSync.isUnavailable() ? '<p style="font-size:.78rem;color:var(--warn)">Les dossiers ne sont pas encore synchronisés entre appareils : relancez le script <strong>supabase/setup.sql</strong> dans Supabase (une table a été ajoutée).</p>' : ''}
       </div>
     </div>
   `;
@@ -3988,7 +5542,7 @@ async function bindSettingsView(){
       const docs = await DB.allDocs();
       const packed = [];
       for (const d of docs){
-        const { file, ...meta } = d;
+        const { file, thumb, ...meta } = d;   /* la vignette PDF est recalculée à la restauration */
         packed.push({
           ...meta,
           fileBase64: file instanceof Blob ? await blobToBase64(file) : null,
@@ -4106,29 +5660,24 @@ async function bindSettingsView(){
     Router.reload();
   };
 
-  /* --- Catégories --- */
-  let selectedIcon = 'folder';
-  const picker = $('#iconPicker');
-  if (picker) picker.querySelectorAll('.ipick').forEach(b => b.onclick = () => {
-    selectedIcon = b.dataset.icon;
-    picker.querySelectorAll('.ipick').forEach(x => x.classList.toggle('active', x === b));
-  });
-
-  const addForm = $('#addCatForm');
-  if (addForm) addForm.onsubmit = async e => {
-    e.preventDefault();
-    const label = new FormData(addForm).get('label');
-    const id = await CategoriesRepo.add(label, selectedIcon);
-    if (id){ UI.toast('Catégorie créée.'); Router.reload(); }
-  };
+  /* --- Dossiers --- */
+  const newRoot = $('#btnNewFolder');
+  if (newRoot) newRoot.onclick = async () => { if (await FolderUI.open({})) Router.reload(); };
+  $$('[data-addsub]').forEach(b => b.onclick = async () => { if (await FolderUI.open({ parentId:b.dataset.addsub })) Router.reload(); });
+  $$('[data-editcat]').forEach(b => b.onclick = async () => { if (await FolderUI.open({ id:b.dataset.editcat })) Router.reload(); });
 
   $$('[data-delcat]').forEach(b => b.onclick = async () => {
+    const all = await CategoriesRepo.all();
+    const c = all.find(x => x.id === b.dataset.delcat);
+    if (!c) return;
+    const dest = CategoriesRepo.isRoot(all, c) ? 'Autres' : CategoriesRepo.labelOf(all, c.parentId);
     const ok = await UI.confirm({
-      title:'Supprimer cette catégorie ?', text:'Elle disparaîtra de l\u2019interface. Vos documents ne sont pas supprimés.',
+      title:'Supprimer « ' + c.label + ' » ?',
+      text:'Ses documents passent dans « ' + dest + ' » et ses sous-dossiers remontent d’un niveau. Aucun document n’est supprimé.',
       confirmLabel:'Supprimer', danger:true,
     });
     if (!ok) return;
-    const res = await CategoriesRepo.remove(b.dataset.delcat);
+    const res = await CategoriesRepo.remove(c.id);
     UI.toast(res.msg);
     if (res.ok) Router.reload();
   });
@@ -4136,7 +5685,7 @@ async function bindSettingsView(){
   const resetBtn = $('#btnResetCats');
   if (resetBtn) resetBtn.onclick = async () => {
     await CategoriesRepo.resetDefaults();
-    UI.toast('Catégories d\u2019origine rétablies.');
+    UI.toast('Dossiers d’origine rétablis.');
     Router.reload();
   };
 }
@@ -4193,7 +5742,7 @@ const Router = {
           renderDocList();
           this.bindDocuments(); break;
         case 'add':
-          view.innerHTML = await Views.form({}); bindFormView(null); break;
+          view.innerHTML = await Views.form({}); bindFormView(null, params); break;
         case 'edit':
           view.innerHTML = await Views.form({ id: p1 });
           bindFormView(await DB.getDoc(p1) || null); break;
@@ -4223,11 +5772,6 @@ const Router = {
     const search = $('#docSearch');
     if (search) search.addEventListener('input', () => { docState.q = search.value; renderDocList(); });
     if (search && focusDocSearchNext){ focusDocSearchNext = false; search.focus(); }
-    $$('#catChips .chip').forEach(ch => ch.onclick = () => {
-      docState.cat = ch.dataset.cat;
-      $$('#catChips .chip').forEach(c => c.classList.toggle('active', c === ch));
-      renderDocList();
-    });
     const sort = $('#docSort');
     if (sort) sort.addEventListener('change', () => { docState.sort = sort.value; renderDocList(); });
     const vGrid = $('#viewGrid'), vList = $('#viewList');

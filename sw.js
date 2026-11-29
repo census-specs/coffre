@@ -1,6 +1,6 @@
 /* MON COFFRE — service worker (hors ligne).
    Changez VERSION à chaque publication pour que les appareils récupèrent la mise à jour. */
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const CACHE = 'mon-coffre-' + VERSION;
 const SHELL = [
   './',
@@ -12,6 +12,8 @@ const SHELL = [
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
+  './vendor/pdfjs/pdf.min.mjs',
+  './vendor/pdfjs/pdf.worker.min.mjs',
 ];
 
 self.addEventListener('install', event => {

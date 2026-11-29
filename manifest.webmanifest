@@ -20,6 +20,8 @@
   "shortcuts": [
     { "name": "Ajouter un document", "short_name": "Ajouter", "url": "./#/add",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Scanner un document", "short_name": "Scanner", "url": "./#/add?scan=1",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "Mes documents", "short_name": "Documents", "url": "./#/documents",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
   ]
